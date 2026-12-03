@@ -14,7 +14,7 @@ import sys
 
 from docx import Document
 from docx.enum.section import WD_SECTION
-from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -22,6 +22,8 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from math_omml import append_math, split_math_segments  # noqa: E402
 
 
 def _default_out_dir():
@@ -115,11 +117,29 @@ def h2(doc, text):
     r.font.color.rgb = ACCENT
 
 
+def rich_runs(p, text, size=10.0, color=INK, bold=False, italic=False):
+    for is_math, seg in split_math_segments(str(text or "")):
+        if is_math:
+            append_math(p, seg, size_pt=size, color=color)
+            continue
+        for tok in re.split(r"(\*\*.+?\*\*)", seg):
+            if not tok:
+                continue
+            is_b = bold or (tok.startswith("**") and tok.endswith("**") and len(tok) > 4)
+            txt = tok[2:-2] if (tok.startswith("**") and tok.endswith("**") and len(tok) > 4) else tok
+            r = p.add_run(txt)
+            r.font.size = Pt(size)
+            if color is not None:
+                r.font.color.rgb = color
+            if is_b:
+                r.bold = True
+            if italic:
+                r.italic = True
+
+
 def para(doc, text, size=10.5, color=INK):
     p = doc.add_paragraph()
-    r = p.add_run(text)
-    r.font.size = Pt(size)
-    r.font.color.rgb = color
+    rich_runs(p, text, size=size, color=color)
     return p
 
 
@@ -127,16 +147,14 @@ def bullets(doc, items):
     for it in items:
         p = doc.add_paragraph(style="List Bullet")
         p.paragraph_format.space_after = Pt(1)
-        r = p.add_run(it)
-        r.font.size = Pt(10)
+        rich_runs(p, it, size=10)
 
 
 def numbered(doc, items):
     for it in items:
         p = doc.add_paragraph(style="List Number")
         p.paragraph_format.space_after = Pt(1)
-        r = p.add_run(it)
-        r.font.size = Pt(10)
+        rich_runs(p, it, size=10)
 
 
 def shade(cell, hexcolor):
@@ -175,13 +193,27 @@ def table(doc, headers, rows, widths=None):
         cells = tr.cells
         for i, val in enumerate(row[:len(headers)]):
             cells[i].text = ""
+            cells[i].vertical_alignment = WD_ALIGN_VERTICAL.CENTER
             p = cells[i].paragraphs[0]
-            r = p.add_run(str(val))
-            r.font.size = Pt(9)
+            if str(val).strip() != "^":
+                rich_runs(p, str(val), size=9)
     if widths:
         for i, w in enumerate(widths):
             for row in t.rows:
                 row.cells[i].width = Cm(w)
+    ncols = len(headers)
+    for ci in range(ncols):
+        idx = 1
+        while idx < len(t.rows):
+            start = idx
+            idx += 1
+            while idx < len(t.rows) and ci < len(rows[idx - 1]) and str(rows[idx - 1][ci]).strip() == "^":
+                idx += 1
+            if idx - start > 1:
+                mc = t.cell(start, ci).merge(t.cell(idx - 1, ci))
+                while len(mc.paragraphs) > 1 and not mc.paragraphs[-1].text.strip():
+                    pel = mc.paragraphs[-1]._element
+                    pel.getparent().remove(pel)
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
     return t
 
@@ -189,10 +221,7 @@ def table(doc, headers, rows, widths=None):
 def note(doc, text):
     p = doc.add_paragraph()
     p.paragraph_format.left_indent = Cm(0.3)
-    r = p.add_run(text)
-    r.font.size = Pt(9)
-    r.font.color.rgb = MUTED
-    r.italic = True
+    rich_runs(p, text, size=9, color=MUTED, italic=True)
 
 
 def sync_note(doc, sources, pages, num="六"):
@@ -218,6 +247,25 @@ def short_loc(url):
 
 def load_json(name):
     return json.load(open(os.path.join(ROOT, "src", name), encoding="utf-8"))
+
+
+def formula_box(doc, text):
+    t = doc.add_table(rows=1, cols=1)
+    t.style = "Table Grid"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    cell = t.rows[0].cells[0]
+    cell.text = ""
+    shade(cell, "F7F8FA")
+    lines = str(text or "").replace("\r\n", "\n").split("\n")
+    for idx, line in enumerate(lines):
+        p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
+        p.paragraph_format.space_before = Pt(1.5)
+        p.paragraph_format.space_after = Pt(2)
+        stripped = line.strip()
+        if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4 and stripped.find("$$", 2) == len(stripped) - 2:
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        rich_runs(p, line, size=9.5, color=INK)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
 def code_block(doc, text):
@@ -269,9 +317,7 @@ def homework_blocks(doc, blocks):
         elif t == "q":
             p = doc.add_paragraph()
             p.paragraph_format.space_before = Pt(6)
-            r = p.add_run(b.get("text", ""))
-            r.bold = True
-            r.font.size = Pt(10)
+            rich_runs(p, b.get("text", ""), size=10, color=INK, bold=True)
         elif t == "answer":
             para(doc, b.get("text", ""))
         elif t == "bullet":
@@ -284,14 +330,13 @@ def homework_blocks(doc, blocks):
                 p.paragraph_format.left_indent = Cm(0.6)
             else:
                 p = doc.add_paragraph(style="List Bullet")
-            r = p.add_run(txt)
-            r.font.size = Pt(9.5)
+            rich_runs(p, txt, size=9.5)
         elif t == "p":
             para(doc, b.get("text", ""), size=9.5, color=MUTED)
         elif t == "note":
             note(doc, b.get("text", ""))
         elif t == "formula":
-            code_block(doc, b.get("text", ""))
+            formula_box(doc, b.get("text", ""))
         elif t == "matrix":
             matrix_table(doc, b.get("rows") or [], b.get("caption"))
         elif t == "table":

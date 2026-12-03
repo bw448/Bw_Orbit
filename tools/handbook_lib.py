@@ -16,6 +16,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
+from math_omml import append_math, split_math_segments
 
 INK = RGBColor(0x00, 0x00, 0x00)
 MUTED = RGBColor(0x33, 0x33, 0x33)
@@ -325,33 +326,37 @@ def p(doc, text="", size=10.2, color=INK, bold=False, italic=False, align=None,
 
 
 def add_rich(par, text, size=10, color=INK, bold=False, italic=False):
-    """Add text with **bold**, `code` and [[accent]] inline markers."""
+    """Add text with $math$, **bold**, `code`, [[accent]], ^{sup}, _{sub} inline markers."""
     if text is None:
         text = ""
-    tokens = re.split(r"(\*\*.+?\*\*|`.+?`|\[\[.+?\]\]|\^\{[^}]*\}|_\{[^}]*\})", str(text))
-    for tok in tokens:
-        if not tok:
+    for is_math, seg in split_math_segments(str(text)):
+        if is_math:
+            append_math(par, seg, size_pt=size, color=color)
             continue
-        if tok.startswith("**") and tok.endswith("**") and len(tok) > 4:
-            r = par.add_run(tok[2:-2])
-            set_run_font(r, size=size, bold=True, color=color, italic=italic)
-        elif tok.startswith("`") and tok.endswith("`") and len(tok) > 2:
-            r = par.add_run(tok[1:-1])
-            set_run_font(r, name=CODE_FONT, size=max(size - 1, 7.5), color=color)
-        elif tok.startswith("[[") and tok.endswith("]]"):
-            r = par.add_run(tok[2:-2])
-            set_run_font(r, size=size, bold=True, color=color, italic=italic)
-        elif tok.startswith("^{") and tok.endswith("}"):
-            r = par.add_run(tok[2:-1])
-            set_run_font(r, size=max(size - 1, 7.5), bold=bold, color=color, italic=italic)
-            r.font.superscript = True
-        elif tok.startswith("_{") and tok.endswith("}"):
-            r = par.add_run(tok[2:-1])
-            set_run_font(r, size=max(size - 1, 7.5), bold=bold, color=color, italic=italic)
-            r.font.subscript = True
-        else:
-            r = par.add_run(tok)
-            set_run_font(r, size=size, bold=bold, color=color, italic=italic)
+        tokens = re.split(r"(\*\*.+?\*\*|`.+?`|\[\[.+?\]\]|\^\{[^}]*\}|_\{[^}]*\})", seg)
+        for tok in tokens:
+            if not tok:
+                continue
+            if tok.startswith("**") and tok.endswith("**") and len(tok) > 4:
+                r = par.add_run(tok[2:-2])
+                set_run_font(r, size=size, bold=True, color=color, italic=italic)
+            elif tok.startswith("`") and tok.endswith("`") and len(tok) > 2:
+                r = par.add_run(tok[1:-1])
+                set_run_font(r, name=CODE_FONT, size=max(size - 1, 7.5), color=color)
+            elif tok.startswith("[[") and tok.endswith("]]"):
+                r = par.add_run(tok[2:-2])
+                set_run_font(r, size=size, bold=True, color=color, italic=italic)
+            elif tok.startswith("^{") and tok.endswith("}"):
+                r = par.add_run(tok[2:-1])
+                set_run_font(r, size=max(size - 1, 7.5), bold=bold, color=color, italic=italic)
+                r.font.superscript = True
+            elif tok.startswith("_{") and tok.endswith("}"):
+                r = par.add_run(tok[2:-1])
+                set_run_font(r, size=max(size - 1, 7.5), bold=bold, color=color, italic=italic)
+                r.font.subscript = True
+            else:
+                r = par.add_run(tok)
+                set_run_font(r, size=size, bold=bold, color=color, italic=italic)
 
 
 def bullets(doc, items, size=10.0, level=0):
@@ -413,23 +418,32 @@ def table(doc, headers, rows, widths=None, size=8.6, header_fill=None,
                 shade_cell(cell, "FAFAFC")
             par = cell.paragraphs[0]
             par.paragraph_format.space_after = Pt(0)
-            par.paragraph_format.line_spacing = 1.14
+            par.paragraph_format.line_spacing = 1.18
             if align_center and i in align_center:
                 par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            add_rich(par, val, size=size, bold=(first_col_bold and i == 0))
+            if str(val).strip() != "^":
+                add_rich(par, val, size=size, bold=(first_col_bold and i == 0))
         if keep_together and ridx < len(rows) - 1:
             keep_row_with_next(tr, True)
     if widths:
         set_col_widths(t, widths)
-    if merge_first_col:
+    for ci in range(ncols):
         idx = 1
         while idx < len(t.rows):
             start = idx
             idx += 1
-            while idx < len(t.rows) and str(rows[idx - 1][0]).strip() == "":
-                idx += 1
+            while idx < len(t.rows):
+                rv = rows[idx - 1][ci] if ci < len(rows[idx - 1]) else ""
+                s_rv = str(rv).strip()
+                if s_rv == "^" or (merge_first_col and ci == 0 and s_rv == ""):
+                    idx += 1
+                else:
+                    break
             if idx - start > 1:
-                t.cell(start, 0).merge(t.cell(idx - 1, 0))
+                mc = t.cell(start, ci).merge(t.cell(idx - 1, ci))
+                while len(mc.paragraphs) > 1 and not mc.paragraphs[-1].text.strip():
+                    pel = mc.paragraphs[-1]._element
+                    pel.getparent().remove(pel)
     spacer = doc.add_paragraph()
     spacer.paragraph_format.space_after = Pt(2)
     spacer.paragraph_format.line_spacing = 0.6
@@ -454,6 +468,33 @@ def code(doc, text, size=7.8):
         set_run_font(r, name=CODE_FONT, size=size, color=RGBColor(0x2C, 0x2C, 0x30))
         r._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "等线")
     return par
+
+
+def math_box(doc, text, size=9.2):
+    """Shaded textbook formula box supporting native Word OMML equations."""
+    t = doc.add_table(rows=1, cols=1)
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+    set_table_borders(t, "D2D2D7", 4)
+    cell = t.rows[0].cells[0]
+    cell.text = ""
+    cell.width = Cm(16.6)
+    cell_margins(cell, 90, 90, 140, 130)
+    shade_cell(cell, "F7F8FA")
+    add_left_border(cell, "0B6E99", sz=18)
+    lines = str(text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    for idx, line in enumerate(lines):
+        par = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
+        par.paragraph_format.space_before = Pt(1.5)
+        par.paragraph_format.space_after = Pt(2)
+        par.paragraph_format.line_spacing = 1.32
+        stripped = line.strip()
+        if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4 and stripped.find("$$", 2) == len(stripped) - 2:
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        add_rich(par, line, size=size, color=INK)
+    spacer = doc.add_paragraph()
+    spacer.paragraph_format.space_after = Pt(2)
+    spacer.paragraph_format.line_spacing = 0.6
 
 
 def callout(doc, title, lines, accent, fill=None, size=9.4):

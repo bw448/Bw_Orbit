@@ -493,3 +493,36 @@ body{background:var(--paper);color:var(--ink)}
 
 /* merged satellite cells in homework tables */
 .hw-table td[rowspan]{vertical-align:middle;font-weight:600;color:var(--ink)}
+.hw-table.has-span{border:1px solid var(--line)}
+.hw-table.has-span th,.hw-table.has-span td{border:1px solid var(--line-soft);vertical-align:middle;line-height:1.7}
+.hw-table td strong{color:var(--ink);font-weight:600}
+
+/* textbook math typesetting */
+.hw-math-box{font-family:var(--sans);font-size:14px;line-height:1.95;background:#fbfbfd;border:1px solid var(--line-soft);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0;white-space:normal;overflow-x:auto}
+.hw-math-line{margin:4px 0;color:var(--ink)}
+.hw-math-line.is-display{text-align:center;margin:8px 0;padding:2px 0}
+.m-eq{display:inline-flex;align-items:center;flex-wrap:nowrap;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:1.05em;line-height:1.2;color:var(--ink);vertical-align:middle;margin:0 .12em}
+.m-eq.m-display{font-size:1.12em;margin:.2em .18em}
+.m-var{font-style:italic;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif}
+.m-bf{font-style:normal;font-weight:700;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif}
+.m-up{font-style:normal;font-family:var(--sans);font-size:.88em}
+.m-sym{font-style:normal}
+.m-op{margin:0 .22em;font-style:normal}
+.m-cdot{margin:0 .12em;font-weight:600}
+.m-sp{display:inline-block;width:.18em}
+.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.15;font-size:.92em}
+.m-num{display:inline-flex;align-items:center;padding:0 .26em .12em;border-bottom:1.25px solid currentColor;text-align:center;white-space:nowrap}
+.m-den{display:inline-flex;align-items:center;padding:.12em .26em 0;text-align:center;white-space:nowrap}
+.m-sub,.m-sup{font-size:.72em;line-height:0;vertical-align:baseline;position:relative}
+.m-sub{bottom:-.28em;margin-left:.03em}
+.m-sup{top:-.46em;margin-left:.03em}
+.m-subsup{display:inline-flex;flex-direction:column;font-size:.7em;line-height:1;vertical-align:middle;margin-left:.04em}
+.m-subsup sup,.m-subsup sub{position:static;font-size:1em;line-height:1.05}
+.m-sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em}
+.m-rad{font-size:1.18em;line-height:1;padding-right:.04em;align-self:center}
+.m-sqrt-bar{display:inline-flex;align-items:center;border-top:1.2px solid currentColor;padding:.14em .18em 0}
+@media(max-width:600px){
+  .hw-math-box{padding:12px 13px;font-size:13px}
+  .hw-math-line.is-display{text-align:left}
+  .m-eq{max-width:100%}
+}

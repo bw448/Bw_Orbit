@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="760" height="272" role="img" aria-label="3×3 均值平滑模板示意图">
+  <rect x="0" y="0" width="760" height="272" rx="14" fill="#ffffff"/>
+
+  <!-- Top title -->
+  <text x="22" y="30" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#1d1d1f">3×3 均值平滑模板</text>
+  <text x="150" y="30" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#6e6e73">空间域均值滤波核（所有像元权重相等）</text>
+
+  <!-- Left panel: 3x3 sliding window -->
+  <rect x="20" y="44" width="280" height="210" rx="12" fill="#fbfbfd" stroke="#e5e5ea" stroke-width="1.2"/>
+  <text x="160" y="64" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#6e6e73">3×3 滑动窗口权重网格</text>
+  <rect x="88" y="74" width="48" height="48" fill="#ffffff" stroke="#c7c7cc" stroke-width="1.25"/>
+  <text x="112.0" y="93.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">1</text><line x1="103.0" y1="97.0" x2="121.0" y2="97.0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="112.0" y="110.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">9</text>
+  <rect x="136" y="74" width="48" height="48" fill="#ffffff" stroke="#c7c7cc" stroke-width="1.25"/>
+  <text x="160.0" y="93.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">1</text><line x1="151.0" y1="97.0" x2="169.0" y2="97.0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="160.0" y="110.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">9</text>
+  <rect x="184" y="74" width="48" height="48" fill="#ffffff" stroke="#c7c7cc" stroke-width="1.25"/>
+  <text x="208.0" y="93.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">1</text><line x1="199.0" y1="97.0" x2="217.0" y2="97.0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="208.0" y="110.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">9</text>
+  <rect x="88" y="122" width="48" height="48" fill="#ffffff" stroke="#c7c7cc" stroke-width="1.25"/>
+  <text x="112.0" y="141.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">1</text><line x1="103.0" y1="145.0" x2="121.0" y2="145.0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="112.0" y="158.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">9</text>
+  <rect x="136" y="122" width="48" height="48" fill="#eef6ff" stroke="#0071e3" stroke-width="2"/>
+  <text x="160.0" y="141.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="700" fill="#0071e3">1</text><line x1="151.0" y1="145.0" x2="169.0" y2="145.0" stroke="#0071e3" stroke-width="1.35" stroke-linecap="round"/><text x="160.0" y="158.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="700" fill="#0071e3">9</text>
+  <rect x="184" y="122" width="48" height="48" fill="#ffffff" stroke="#c7c7cc" stroke-width="1.25"/>
+  <text x="208.0" y="141.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">1</text><line x1="199.0" y1="145.0" x2="217.0" y2="145.0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="208.0" y="158.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">9</text>
+  <rect x="88" y="170" width="48" height="48" fill="#ffffff" stroke="#c7c7cc" stroke-width="1.25"/>
+  <text x="112.0" y="189.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">1</text><line x1="103.0" y1="193.0" x2="121.0" y2="193.0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="112.0" y="206.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">9</text>
+  <rect x="136" y="170" width="48" height="48" fill="#ffffff" stroke="#c7c7cc" stroke-width="1.25"/>
+  <text x="160.0" y="189.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">1</text><line x1="151.0" y1="193.0" x2="169.0" y2="193.0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="160.0" y="206.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">9</text>
+  <rect x="184" y="170" width="48" height="48" fill="#ffffff" stroke="#c7c7cc" stroke-width="1.25"/>
+  <text x="208.0" y="189.0" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">1</text><line x1="199.0" y1="193.0" x2="217.0" y2="193.0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="208.0" y="206.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="500" fill="#1d1d1f">9</text>
+  <rect x="136" y="122" width="48" height="48" fill="none" stroke="#0071e3" stroke-width="2.1"/>
+  <text x="160" y="241" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#0071e3">蓝框为中心像元 (i, j)</text>
+
+  <!-- Right panel: matrix expression -->
+  <rect x="320" y="44" width="420" height="210" rx="12" fill="#fbfbfd" stroke="#e5e5ea" stroke-width="1.2"/>
+  <text x="530" y="64" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#6e6e73">等价数学矩阵表示</text>
+
+  <!-- H = (1/9) -->
+  <text x="353" y="152" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="19" font-style="italic" font-weight="700" fill="#1d1d1f">H</text>
+  <text x="377" y="152" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="18" fill="#1d1d1f">=</text>
+  <text x="401" y="141" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="14" font-weight="500" fill="#1d1d1f">1</text><line x1="391.5" y1="145" x2="410.5" y2="145" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="401" y="159" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="14" font-weight="500" fill="#1d1d1f">9</text>
+
+  <!-- First matrix [1 ... 1] -->
+  <path d="M 430 92 L 422 92 L 422 200 L 430 200" fill="none" stroke="#1d1d1f" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M 512 92 L 520 92 L 520 200 L 512 200" fill="none" stroke="#1d1d1f" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+  <text x="443" y="116" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+  <text x="471" y="116" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+  <text x="499" y="116" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+  <text x="443" y="151" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+  <text x="471" y="151" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+  <text x="499" y="151" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+  <text x="443" y="186" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+  <text x="471" y="186" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+  <text x="499" y="186" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="16" fill="#1d1d1f">1</text>
+
+  <!-- = -->
+  <text x="543" y="152" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="18" fill="#1d1d1f">=</text>
+
+  <!-- Second matrix [1/9 ... 1/9] -->
+  <path d="M 572 84 L 563 84 L 563 208 L 572 208" fill="none" stroke="#1d1d1f" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M 698 84 L 707 84 L 707 208 L 698 208" fill="none" stroke="#1d1d1f" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+  <text x="593" y="101" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="584.5" y1="105" x2="601.5" y2="105" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="593" y="117.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+  <text x="635" y="101" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="626.5" y1="105" x2="643.5" y2="105" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="635" y="117.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+  <text x="677" y="101" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="668.5" y1="105" x2="685.5" y2="105" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="677" y="117.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+  <text x="593" y="141" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="584.5" y1="145" x2="601.5" y2="145" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="593" y="157.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+  <text x="635" y="141" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="626.5" y1="145" x2="643.5" y2="145" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="635" y="157.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+  <text x="677" y="141" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="668.5" y1="145" x2="685.5" y2="145" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="677" y="157.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+  <text x="593" y="181" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="584.5" y1="185" x2="601.5" y2="185" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="593" y="197.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+  <text x="635" y="181" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="626.5" y1="185" x2="643.5" y2="185" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="635" y="197.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+  <text x="677" y="181" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">1</text><line x1="668.5" y1="185" x2="685.5" y2="185" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/><text x="677" y="197.5" text-anchor="middle" font-family="'DejaVu Serif', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="500" fill="#1d1d1f">9</text>
+
+  <text x="530" y="241" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#6e6e73">窗口内 9 个像元亮度相加 ÷ 9，赋给中心像元 (i, j)</text>
+</svg>

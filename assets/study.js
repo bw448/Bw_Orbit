@@ -283,7 +283,7 @@
     var q = s.queue[s.idx], body = state.el.body, pct = Math.round(s.idx / s.queue.length * 100);
     var h = '<div class="study-sub">' + s.title + ' · ' + (s.idx + 1) + ' / ' + s.queue.length + '</div><div class="study-progress"><i style="width:' + pct + '%"></i></div><div class="study-quiz">' +
       '<div class="mono" style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:16px">' + typeName(q.type) + ' · ' + esc(q.tag || '') + '</div>' +
-      '<div class="study-qtext ' + (/\n/.test(q.q) ? 'code' : '') + '">' + esc(q.q) + '</div>';
+      '<div class="study-qtext ' + (/\n/.test(q.q) ? 'code' : '') + '">' + (window.OrbitMath ? window.OrbitMath.format(q.q) : esc(q.q)) + '</div>';
     if (q.type === 'single' || q.type === 'multiple') {
       var answerIdx = q.type === 'multiple'
         ? (Array.isArray(q.a) ? q.a : [q.a])
@@ -294,7 +294,7 @@
         if (on) cls += ' sel';
         if (s.done && answerIdx.indexOf(i) >= 0) cls += ' ok';
         if (s.done && on && answerIdx.indexOf(i) < 0) cls += ' bad';
-        return '<button type="button" class="' + cls + '" data-opt="' + i + '" ' + (s.done ? 'disabled' : '') + '><span class="k">' + String.fromCharCode(65 + i) + '</span><span>' + esc(o) + '</span></button>';
+        return '<button type="button" class="' + cls + '" data-opt="' + i + '" ' + (s.done ? 'disabled' : '') + '><span class="k">' + String.fromCharCode(65 + i) + '</span><span>' + (window.OrbitMath ? window.OrbitMath.format(o) : esc(o)) + '</span></button>';
       }).join('') + '</div>';
     } else if (q.type === 'fill') {
       h += '<input class="study-input" id="studyFill" placeholder="输入答案" ' + (s.done ? 'disabled' : '') + ' value="' + esc(s.selected || '') + '">';
@@ -357,11 +357,12 @@
     if (q.type === 'single') ans = q.options[q.a];
     else if (q.type === 'multiple') ans = q.a.map(function (i) { return q.options[i]; }).join('；');
     else if (q.type === 'fill') ans = (q.a || []).join(' / ');
+    var fmtS = function (x) { return window.OrbitMath ? window.OrbitMath.format(x) : esc(x); };
     if (q.type === 'short') {
-      if (s.revealed) return '<div class="study-feedback"><b>参考答案</b><br>' + esc(q.a) + '<br><span class="' + (s.correct ? 'ok' : 'bad') + '">已记录：' + (s.correct ? '答对' : '没答全') + '</span></div>';
-      return '<div class="study-feedback"><b>参考答案</b><br>' + esc(q.a) + '<div class="study-actions"><button class="study-btn" data-act="selfOk">我答对了</button><button class="study-btn" data-act="selfNo">没答全</button></div></div>';
+      if (s.revealed) return '<div class="study-feedback"><b>参考答案</b><br>' + fmtS(q.a) + '<br><span class="' + (s.correct ? 'ok' : 'bad') + '">已记录：' + (s.correct ? '答对' : '没答全') + '</span></div>';
+      return '<div class="study-feedback"><b>参考答案</b><br>' + fmtS(q.a) + '<div class="study-actions"><button class="study-btn" data-act="selfOk">我答对了</button><button class="study-btn" data-act="selfNo">没答全</button></div></div>';
     }
-    return '<div class="study-feedback">' + (s.correct ? '<span class="ok">正确</span>' : '<span class="bad">再想想</span> · 正确答案：<b>' + esc(ans) + '</b>') + '<br>' + esc(q.e || '') + '</div>';
+    return '<div class="study-feedback">' + (s.correct ? '<span class="ok">正确</span>' : '<span class="bad">再想想</span> · 正确答案：<b>' + fmtS(ans) + '</b>') + '<br>' + fmtS(q.e || '') + '</div>';
   }
   function finishQuiz() {
     var s = state.quiz;

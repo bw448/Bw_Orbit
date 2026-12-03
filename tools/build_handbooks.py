@@ -26,7 +26,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from handbook_lib import (  # noqa: E402
     INK, MUTED, FAINT, WHITE, BODY_FONT, CODE_FONT,
-    h1, h2, h3, p, p_plain, bullets, numbered, table, code, callout, note, quote,
+    h1, h2, h3, p, p_plain, bullets, numbered, table, code, math_box, callout, note, quote,
     make_document, md_to_doc, add_rich,
 )
 import handbook_content as C  # noqa: E402
@@ -232,7 +232,7 @@ def render_homework_blocks(doc, blocks):
             note(doc, b.get("text", ""))
         elif t == "formula":
             last_par = None
-            code(doc, b.get("text", ""))
+            math_box(doc, b.get("text", ""), size=9.1)
         elif t == "matrix":
             last_par = None
             render_matrix(doc, b.get("rows") or [], b.get("caption"))
@@ -357,9 +357,9 @@ def build_remote():
                 ["地形起伏", "产生投影差，像片各部分比例尺不同", "地形起伏无影响"],
             ], widths=[3.0, 7.4, 6.6], size=8.4)
             bullets(doc, [
-                "像片比例尺：1/m = f/H（f 焦距，H 航高）；地面起伏时 1/m = f/(H₀±h)。",
+                r"像片比例尺：$\frac{1}{m} = \frac{f}{H}$（$f$ 为焦距，$H$ 为航高）；地面起伏时 $\frac{1}{m} = \frac{f}{H_0 \pm h}$。",
                 "平均比例尺：以各点平均高程为起始面；主比例尺：由像主点航高计算，可概略代表整张航片。",
-                "光机扫描总视场：L=2H·tan φ（L 扫描带地面宽度，H 平台高度）；瞬时视场 2θ 决定空间分辨率。",
+                r"光机扫描总视场：$L = 2H \cdot \tan\varphi$（$L$ 为扫描带地面宽度，$H$ 为平台高度）；瞬时视场 $2\theta$ 决定空间分辨率。",
                 "摄影胶片物理特性：感光度、光学密度、反差与反差系数、灰雾度、宽容度、解像力（线对/毫米）。",
                 "扫描成像三类：光机扫描（红外扫描仪、多光谱扫描仪 MSS、专题制图仪 TM）、固体自扫描（CCD 线阵列）、高光谱成像光谱扫描。",
                 "雷达按工作方式分成像雷达（真实孔径侧视雷达、合成孔径侧视雷达）与非成像雷达；脉冲式雷达由发射机、转换开关、天线、接收机、显示器组成。",
