@@ -65,8 +65,9 @@ GitHub Pages 从 `main` 根目录构建；push 后等 10—30 秒。
   - 输出同时写到桌面 `地信大二上\复习汇总\`；DOCX 中间件在 `.work/handbooks/docx/`
   - 内容源：`tools/handbook_content*.py` + 网站 `src/*.json`；改题库后重跑即可刷新
 - 遥感：`remote.html`
-  - 原有七套作业 / 90 题固定不动
-  - `remote.html#notes`：从老师复习 PDF 补的 61 条讲义补充
+  - 2026-12-03 重构对齐《遥感导论》（梅安新等）8 章课本目录与第 1—8 次标准作业（章、次并存、双向互链），共 106 题（作业主干 90 题 + 教材补全 16 题）、92 条中英术语
+  - `remote.html?tab=homeworks`：按“第 1—8 次”顺序浏览全部标准作业（含红外扫描仪流程图、加减色法示意图、均值/中值/Roberts 矩阵计算）
+  - `remote.html#notes`：从老师复习 PDF 整理的 61 条讲义补充（已按《遥感导论》8 章目录对齐）
   - `remote.html#appendix`：教材附录 3/4 共 807 条，背诵卡 / 英中互测 / 附录错题本
 - 自然地理 / 概率论：`nature-geo.html` / `probability.html`
   - 在课程模板里新增 `#practice`：80 / 60 道自编自测题 + 共享错题本面板

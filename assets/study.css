@@ -130,7 +130,7 @@
 .course-tabs a b{font-family:var(--mono);font-size:10px;font-weight:500;opacity:.62}
 .course-tabs a.active b{opacity:.72}
 .course-tabs-spacer{height:58px}
-@media(max-width:760px){.course-tabs{justify-content:center;flex-wrap:wrap;overflow:visible;gap:5px;padding:7px 12px}.course-tabs a{padding:9px 13px;font-size:13px}.course-tabs-spacer{height:58px}}
+@media(max-width:760px){.course-tabs{justify-content:center;flex-wrap:wrap;overflow:visible;gap:5px;padding:7px 12px}.course-tabs a{padding:8px 11px;font-size:12.5px}.course-tabs-spacer{height:58px}}
 
 .course-tabs ~ .course-section{padding-top:clamp(34px,4vw,54px);scroll-margin-top:calc(48px + var(--tabs-h,58px) + 10px)}
 .course-tabs ~ .section{padding-top:clamp(34px,4vw,54px);scroll-margin-top:calc(48px + var(--tabs-h,58px) + 10px)}

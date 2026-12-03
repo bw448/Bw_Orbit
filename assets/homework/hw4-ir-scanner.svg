@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 288" width="900" height="288" role="img" aria-label="红外扫描仪成像过程流程图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="288" rx="14" fill="#ffffff"/>
+
+  <!-- Subtle title -->
+  <text x="24" y="30" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#6e6e73">红外扫描仪成像过程流程图</text>
+
+  <!-- Cooling box above Detector -->
+  <rect x="374" y="24" width="72" height="34" rx="8" fill="#eef6ff" stroke="#0071e3" stroke-width="1.5"/>
+  <text x="410" y="46" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#0071e3">制冷</text>
+  <line x1="410" y1="58" x2="410" y2="95" stroke="#0071e3" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Signal type labels (光 / 电 / 光) above arrows -->
+  <rect x="331" y="91" width="26" height="22" rx="6" fill="#f5f5f7"/>
+  <text x="344" y="107" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#0071e3">光</text>
+
+  <rect x="463" y="91" width="26" height="22" rx="6" fill="#f5f5f7"/>
+  <text x="476" y="107" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#0071e3">电</text>
+
+  <rect x="583" y="91" width="26" height="22" rx="6" fill="#f5f5f7"/>
+  <text x="596" y="107" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#0071e3">光</text>
+
+  <!-- Main chain nodes -->
+  <!-- 0: 地物红外辐射 -->
+  <rect x="20" y="99" width="118" height="54" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+  <text x="79" y="131" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">地物红外辐射</text>
+
+  <!-- 1: 地物光学扫描系统 -->
+  <rect x="174" y="99" width="146" height="54" rx="10" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.6"/>
+  <text x="247" y="131" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">地物光学扫描系统</text>
+
+  <!-- 2: 探测器 -->
+  <rect x="368" y="99" width="84" height="54" rx="10" fill="#eef6ff" stroke="#0071e3" stroke-width="1.6"/>
+  <text x="410" y="131" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">探测器</text>
+
+  <!-- 3: 氖灯 -->
+  <rect x="500" y="99" width="72" height="54" rx="10" fill="#eef6ff" stroke="#0071e3" stroke-width="1.6"/>
+  <text x="536" y="131" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">氖灯</text>
+
+  <!-- 4: 成像光学扫描系统 -->
+  <rect x="620" y="99" width="146" height="54" rx="10" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.6"/>
+  <text x="693" y="131" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">成像光学扫描系统</text>
+
+  <!-- 5: 胶卷 -->
+  <rect x="802" y="99" width="78" height="54" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+  <text x="841" y="131" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">胶卷</text>
+
+  <!-- Main horizontal arrows -->
+  <line x1="138" y1="126" x2="170" y2="126" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="320" y1="126" x2="364" y2="126" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="452" y1="126" x2="496" y2="126" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="572" y1="126" x2="616" y2="126" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="766" y1="126" x2="798" y2="126" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Synchronization control system below: both optical scan systems point to it -->
+  <rect x="394" y="212" width="152" height="48" rx="10" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="1.6"/>
+  <text x="470" y="241" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">同步控制系统</text>
+
+  <!-- Left branch: 地物光学扫描系统 -> 同步控制系统 -->
+  <path d="M 247 153 L 247 236 L 390 236" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <!-- Right branch: 成像光学扫描系统 -> 同步控制系统 -->
+  <path d="M 693 153 L 693 236 L 550 236" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr)"/>
+</svg>

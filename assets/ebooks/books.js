@@ -54,7 +54,7 @@ window.ORBIT_EBOOKS = [
     webSize: "26.9 MB",
     pagesDir: "assets/ebooks/pages/remote/",
     cover: "assets/ebooks/covers/remote.jpg",
-    desc: "遥感课程的教材主线；和 Orbit 的七章知识脉络、90 道题互相配合。"
+    desc: "遥感课程的教材主线；严格按原书 8 章目录，和 Orbit 的 8 次标准作业、106 道题互相配合。"
   },
   {
     id: "arcgis",

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 426" width="880" height="426" role="img" aria-label="加色法与减色法原理示意图">
+  <defs>
+    <clipPath id="add-t"><circle cx="220" cy="166" r="80"/></clipPath>
+    <clipPath id="add-bl"><circle cx="180.2" cy="235.0" r="80"/></clipPath>
+    <clipPath id="add-br"><circle cx="259.8" cy="235.0" r="80"/></clipPath>
+    <clipPath id="sub-t"><circle cx="660" cy="166" r="80"/></clipPath>
+    <clipPath id="sub-bl"><circle cx="620.2" cy="235.0" r="80"/></clipPath>
+    <clipPath id="sub-br"><circle cx="699.8" cy="235.0" r="80"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="880" height="426" rx="14" fill="#ffffff"/>
+
+  <!-- Two subtle panel cards -->
+  <rect x="18" y="16" width="404" height="394" rx="12" fill="#fbfbfd" stroke="#e5e5ea" stroke-width="1.2"/>
+  <rect x="458" y="16" width="404" height="394" rx="12" fill="#fbfbfd" stroke="#e5e5ea" stroke-width="1.2"/>
+
+  <!-- Left panel headers -->
+  <text x="220" y="48" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">（a）加色法原理示意图</text>
+  <text x="220" y="70" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#6e6e73">加法三原色：红（R）、绿（G）、蓝（B）色光叠加</text>
+
+  <!-- Right panel headers -->
+  <text x="660" y="48" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">（b）减色法原理示意图</text>
+  <text x="660" y="70" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#6e6e73">减法三原色：黄（Y）、品红（M）、青（C）滤光片/颜料相减</text>
+
+  
+  <g>
+    <!-- Base circles -->
+    <circle cx="220" cy="166" r="80" fill="#e6392e"/>
+    <circle cx="180.2" cy="235.0" r="80" fill="#22a747"/>
+    <circle cx="259.8" cy="235.0" r="80" fill="#1e6ae1"/>
+
+    <!-- Pairwise overlaps -->
+    <circle cx="180.2" cy="235.0" r="80" fill="#ffe824" clip-path="url(#add-t)"/>
+    <circle cx="259.8" cy="235.0" r="80" fill="#e33bc0" clip-path="url(#add-t)"/>
+    <circle cx="259.8" cy="235.0" r="80" fill="#18d0e3" clip-path="url(#add-bl)"/>
+
+    <!-- Center triple overlap -->
+    <g clip-path="url(#add-t)">
+      <circle cx="259.8" cy="235.0" r="80" fill="#ffffff" clip-path="url(#add-bl)"/>
+    </g>
+
+    <!-- Crisp circle outlines -->
+    <circle cx="220" cy="166" r="80" fill="none" stroke="rgba(29,29,31,0.22)" stroke-width="1.3"/>
+    <circle cx="180.2" cy="235.0" r="80" fill="none" stroke="rgba(29,29,31,0.22)" stroke-width="1.3"/>
+    <circle cx="259.8" cy="235.0" r="80" fill="none" stroke="rgba(29,29,31,0.22)" stroke-width="1.3"/>
+
+    <!-- Labels -->
+    <text x="220" y="134" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#ffffff">红</text>
+    <text x="148.2" y="263.0" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#ffffff">绿</text>
+    <text x="291.8" y="263.0" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#ffffff">蓝</text>
+
+    <text x="174" y="196" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#1d1d1f">黄</text>
+    <text x="267" y="196" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff">品红</text>
+    <text x="220" y="273" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#1d1d1f">青</text>
+
+    <text x="220" y="220" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">白</text>
+  </g>
+  
+  <g>
+    <!-- Base circles -->
+    <circle cx="660" cy="166" r="80" fill="#ffe824"/>
+    <circle cx="620.2" cy="235.0" r="80" fill="#e33bc0"/>
+    <circle cx="699.8" cy="235.0" r="80" fill="#18d0e3"/>
+
+    <!-- Pairwise overlaps -->
+    <circle cx="620.2" cy="235.0" r="80" fill="#e6392e" clip-path="url(#sub-t)"/>
+    <circle cx="699.8" cy="235.0" r="80" fill="#22a747" clip-path="url(#sub-t)"/>
+    <circle cx="699.8" cy="235.0" r="80" fill="#1e6ae1" clip-path="url(#sub-bl)"/>
+
+    <!-- Center triple overlap -->
+    <g clip-path="url(#sub-t)">
+      <circle cx="699.8" cy="235.0" r="80" fill="#1d1d1f" clip-path="url(#sub-bl)"/>
+    </g>
+
+    <!-- Crisp circle outlines -->
+    <circle cx="660" cy="166" r="80" fill="none" stroke="rgba(29,29,31,0.22)" stroke-width="1.3"/>
+    <circle cx="620.2" cy="235.0" r="80" fill="none" stroke="rgba(29,29,31,0.22)" stroke-width="1.3"/>
+    <circle cx="699.8" cy="235.0" r="80" fill="none" stroke="rgba(29,29,31,0.22)" stroke-width="1.3"/>
+
+    <!-- Labels -->
+    <text x="660" y="134" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">黄</text>
+    <text x="588.2" y="263.0" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#ffffff">品红</text>
+    <text x="731.8" y="263.0" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">青</text>
+
+    <text x="614" y="196" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff">红</text>
+    <text x="707" y="196" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff">绿</text>
+    <text x="660" y="273" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">蓝</text>
+
+    <text x="660" y="220" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#ffffff">黑</text>
+  </g>
+
+  <!-- Formula footers -->
+  <text x="220" y="368" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="500" fill="#1d1d1f">红+绿=黄　红+蓝=品红　绿+蓝=青</text>
+  <text x="220" y="391" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#0071e3">红 + 绿 + 蓝 = 白（等量混合）</text>
+
+  <text x="660" y="368" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="500" fill="#1d1d1f">黄+品红=红　黄+青=绿　品红+青=蓝</text>
+  <text x="660" y="391" text-anchor="middle" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#0071e3">黄 + 品红 + 青 = 黑（依次吸收）</text>
+</svg>

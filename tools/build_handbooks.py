@@ -21,6 +21,9 @@ TOOLS = os.path.join(ROOT, "tools")
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
+from docx.shared import Cm, Pt
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from handbook_lib import (  # noqa: E402
     INK, MUTED, FAINT, WHITE, BODY_FONT, CODE_FONT,
     h1, h2, h3, p, p_plain, bullets, numbered, table, code, callout, note, quote,
@@ -31,7 +34,26 @@ import handbook_content as C  # noqa: E402
 SRC = os.path.join(ROOT, "src")
 WORK = os.path.join(ROOT, ".work", "handbooks")
 DOCX_DIR = os.path.join(WORK, "docx")
-PDF_DIR = os.path.expanduser(r"~\Desktop\地信大二上\复习汇总")
+
+
+def _desktop_sub(rel):
+    if os.name == "nt":
+        return os.path.expanduser(os.path.join("~", "Desktop", rel))
+    wsl_desk = "/mnt/c/Users/Lenovo/Desktop"
+    if os.path.isdir(wsl_desk):
+        return os.path.join(wsl_desk, rel.replace("\\", "/"))
+    return os.path.join(WORK, "pdf")
+
+
+def _to_win_path(path):
+    p_norm = os.path.abspath(path)
+    m = re.match(r"^/mnt/([a-zA-Z])/(.*)$", p_norm)
+    if m:
+        return m.group(1).upper() + ":\\" + m.group(2).replace("/", "\\")
+    return p_norm
+
+
+PDF_DIR = _desktop_sub(os.path.join("地信大二上", "复习汇总"))
 SITE_DIR = os.path.join(ROOT, "assets", "handbooks")
 PS1 = os.path.join(WORK, "docx2pdf.ps1")
 
@@ -147,11 +169,46 @@ def short_q(doc, idx, item, kind="fill", size=8.9):
         p_plain(doc, "解析：%s" % expl, size=size - 1.0, color=MUTED, space_after=5, indent=0.35)
 
 
+def render_matrix(doc, rows, caption=None):
+    if not rows:
+        return
+    cols = max(len(r) for r in rows)
+    t = doc.add_table(rows=len(rows), cols=cols)
+    t.style = "Table Grid"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    col_w = Cm(min(1.6, 15.0 / max(1, cols)))
+    for ri, row in enumerate(rows):
+        for ci, val in enumerate(row):
+            cell = t.rows[ri].cells[ci]
+            cell.width = col_w
+            cell.text = ""
+            par = cell.paragraphs[0]
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            par.paragraph_format.space_before = Pt(2)
+            par.paragraph_format.space_after = Pt(2)
+            run = par.add_run(str(val))
+            run.font.name = CODE_FONT
+            run.font.size = Pt(8.5)
+    if caption:
+        par = doc.add_paragraph()
+        par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        par.paragraph_format.space_before = Pt(2)
+        par.paragraph_format.space_after = Pt(4)
+        r = par.add_run(caption)
+        r.font.size = Pt(8.2)
+        r.font.color.rgb = MUTED
+    else:
+        doc.add_paragraph().paragraph_format.space_after = Pt(2)
+
+
 def render_homework_blocks(doc, blocks):
     last_par = None  # 表格前的"……如下表："要跟表头一起走
     for b in blocks or []:
         t = b.get("type")
-        if t == "h2":
+        if t == "part":
+            last_par = None
+            h3(doc, "【" + b.get("text", "") + "】")
+        elif t == "h2":
             last_par = None
             h3(doc, b.get("text", ""))
         elif t == "q":
@@ -176,6 +233,9 @@ def render_homework_blocks(doc, blocks):
         elif t == "formula":
             last_par = None
             code(doc, b.get("text", ""))
+        elif t == "matrix":
+            last_par = None
+            render_matrix(doc, b.get("rows") or [], b.get("caption"))
         elif t == "table":
             rows = b.get("rows") or []
             if rows and last_par is not None:
@@ -189,11 +249,16 @@ def render_homework_blocks(doc, blocks):
                       merge_first_col=b.get("merge_first_col", False),
                       keep_together=kt)
         elif t == "image":
-            src = b.get("src", "")
+            last_par = None
+            src = b.get("png") or b.get("src", "")
             path = os.path.join(ROOT, src.replace("/", os.sep))
             if os.path.exists(path):
                 try:
-                    doc.add_picture(path, width=None)
+                    par = doc.add_paragraph()
+                    par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    par.paragraph_format.space_before = Pt(4)
+                    par.paragraph_format.space_after = Pt(2)
+                    par.add_run().add_picture(path, width=Cm(15.0))
                 except Exception:
                     pass
 
@@ -254,33 +319,37 @@ def part_checklist(doc, title, items, accent):
 
 # ---------------------------------------------------------------------------
 def build_remote():
-    meta = C.REMOTE_META
-    doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
-        ("科目", "遥感导论 · 大二上"),
-        ("适用", "期末复习 / 打印背诵 / 考前速查"),
-        ("数据", "Orbit remote.html；7 套作业；老师 30 页手写复习；90 题；807 条附录"),
-        ("版本", "v1.0 · " + C.TODAY),
-    ], meta["running"])
-    note(doc, "遥感分册答案校订来源：老师 PPT 截图（遥感10.30 PDF）、教材《遥感导论》（梅安新等）、30 页真实手写复习、老师复习讲义；四处交叉比对，未联网搜索。", size=8.5)
-    part_exam(doc, C.REMOTE_EXAM)
-
-    h1(doc, "第二部分 知识体系：8 章一条线")
     from content import DATA
     notes = load("notes.json")
-    homework = load("homework.json")["chapters"]
+    hw_data = load("homework.json")
+    assignments = hw_data.get("assignments") or []
+    gloss = parse_glossary()
+    qtotal = sum(len(c.get("questions", [])) for c in DATA["chapters"]) + len(DATA["supplement"].get("questions", []))
+    meta = C.REMOTE_META
+    doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
+        ("科目", "遥感导论 · 大二上（梅安新等《遥感导论》8 章目录）"),
+        ("适用", "期末复习 / 打印背诵 / 考前速查"),
+        ("数据", "Orbit remote.html；8 章目录 × %d 次标准作业；老师 30 页手写复习；%d 题；%d 条术语；807 条附录" % (len(assignments), qtotal, len(gloss))),
+        ("版本", "v2.0 · " + C.TODAY),
+    ], meta["running"])
+    note(doc, "遥感分册严格按《遥感导论》（梅安新等）8 章目录编排，并与课堂第 1—8 次标准作业双向对照；答案与教材、老师 PPT 及 30 页手写笔记交叉校订。", size=8.5)
+    part_exam(doc, C.REMOTE_EXAM)
+
+    h1(doc, "第二部分 知识体系：《遥感导论》8 章一条线")
     for ch in DATA["chapters"]:
-        h2(doc, "%02d %s（%s）" % (ch["id"], ch["title"], ch.get("en", "")))
+        hws = ch.get("homeworks") or []
+        hw_tag = "第 %s 次作业" % "、".join(str(x) for x in hws) if hws else ""
+        h2(doc, "%02d %s（%s%s）" % (ch["id"], ch["title"], ch.get("en", ""), (" · " + hw_tag) if hw_tag else ""))
+        if ch.get("sections"):
+            note(doc, "课本节次：" + ch["sections"], size=8.4)
         p(doc, ch.get("desc", ""), size=9.5, color=MUTED)
         h3(doc, "课堂主线")
         bullets(doc, ch.get("points", []), size=9.3)
-        nt = next((x for x in notes if x.get("title") == ch["title"]), None)
+        nt = next((x for x in notes if x.get("id") == ch["id"]), None)
         if nt:
             h3(doc, "老师复习补充（30 页手写稿）")
             bullets(doc, nt.get("points", []), size=9.1)
-        hw = next((x for x in homework if x["chapter"] == ch["id"]), None)
-        if hw and hw.get("status") == "soon":
-            note(doc, "本章本站暂无作业题；以上知识点与讲义补充必须自己过 PPT，尤其是辐射校正、几何校正、彩色合成、NDVI。")
-        if ch["id"] == 4:
+        if ch["id"] == 3:
             h3(doc, "PPT 10.30 重点：像片投影、比例尺与扫描")
             table(doc, ["项目", "中心投影", "正射投影"], [
                 ["投影方式", "投影中心一点发出，比例尺随航高/投影距离变化", "平行投影，比例尺与投影距离无关"],
@@ -364,18 +433,14 @@ def build_remote():
         h3(doc, title)
         bullets(doc, items, size=9.2)
 
-    h1(doc, "第四部分 分章作业原文（1—8）")
-    p(doc, "作业相当于老师划重点：先遮住答案自己写，再对照。第五章本站暂无作业，用讲义补充代替。", size=9.5)
-    for hw in homework:
-        cn = "一二三四五六七八"[hw["chapter"] - 1]
-        h2(doc, "第%s章作业 · %s" % (cn, hw.get("subtitle", "")))
-        if hw.get("status") == "soon":
-            p(doc, "本章作业尚未录入。请按第二部分第 5 章的知识点和讲义补充复习。", color=MUTED)
-            continue
+    h1(doc, "第四部分 按次收录：第 1—8 次标准作业（附对应章节）")
+    p(doc, "按课堂布置次序收录全部 8 次标准作业，并注明对应《遥感导论》章节；先遮住答案自己写，再对照。", size=9.5)
+    for hw in assignments:
+        h2(doc, "%s · %s（对应%s）" % (hw.get("title", ""), hw.get("subtitle", ""), hw.get("chapterLabel", "")))
         render_homework_blocks(doc, hw.get("blocks", []))
 
-    h1(doc, "第五部分 90 题自测（附答案）", page_break=False)
-    p(doc, "先遮住答案做，再对照解析；错题回到对应章节，不要只抄答案。本部分含单选、多选、填空、简答；多选题已标“（多选）”，答案列出全部正确选项。第 5 章无题库，见知识体系第 5 章。", size=9.3)
+    h1(doc, "第五部分 %d 题自测（附答案）" % qtotal, page_break=False)
+    p(doc, "先遮住答案做，再对照解析；错题回到对应章节，不要只抄答案。本部分含单选、多选、填空、简答；多选题已标“（多选）”，答案列出全部正确选项，全书 8 章均已覆盖。", size=9.3)
     for ch in DATA["chapters"]:
         qs = ch.get("questions", [])
         if not qs:
@@ -389,9 +454,8 @@ def build_remote():
         for i, q in enumerate(sup["questions"], 1):
             mcq(doc, i, q, size=8.7)
 
-    h1(doc, "第六部分 中英术语 75 条（英中互测）")
-    gloss = parse_glossary()
-    p(doc, "遮住英文说中文、遮住中文拼英文；重点记拼写。共 %d 条。" % len(gloss), size=9.5)
+    h1(doc, "第六部分 中英术语 %d 条（英中互测）" % len(gloss))
+    p(doc, "遮住英文说中文、遮住中文拼英文；重点记拼写。共 %d 条（按《遥感导论》8 章目录归类）。" % len(gloss), size=9.5)
     rows = [[str(g["ch"]), g["zh"], g["en"], g["zh_def"]] for g in gloss]
     table(doc, ["章", "中文", "English", "中文释义"], rows, widths=[1.0, 3.0, 4.2, 8.8], size=7.9)
 
@@ -947,9 +1011,10 @@ BUILDERS = {
 
 
 def convert(docx_path, pdf_path):
-    cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", PS1,
-           "-Docx", docx_path, "-Pdf", pdf_path]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    ps_bin = "powershell" if os.name == "nt" else "powershell.exe"
+    cmd = [ps_bin, "-NoProfile", "-InputFormat", "None", "-ExecutionPolicy", "Bypass", "-File", _to_win_path(PS1),
+           "-Docx", _to_win_path(docx_path), "-Pdf", _to_win_path(pdf_path)]
+    r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=600)
     if r.returncode != 0:
         raise RuntimeError("Word convert failed: %s\n%s\n%s" % (docx_path, r.stdout, r.stderr))
     return r.stdout.strip()
@@ -959,7 +1024,9 @@ def main():
     os.makedirs(DOCX_DIR, exist_ok=True)
     os.makedirs(PDF_DIR, exist_ok=True)
     os.makedirs(SITE_DIR, exist_ok=True)
-    wanted = sys.argv[1:] or list(BUILDERS)
+    args = [a for a in sys.argv[1:] if a != "--docx-only"]
+    docx_only = "--docx-only" in sys.argv[1:]
+    wanted = args or list(BUILDERS)
     report = []
     for key in wanted:
         if key not in BUILDERS:
@@ -972,6 +1039,9 @@ def main():
         pdf_path = os.path.join(PDF_DIR, meta["file"])
         doc.save(docx_path)
         print("docx", docx_path, os.path.getsize(docx_path))
+        if docx_only:
+            report.append({"key": key, "file": meta["file"], "docx": os.path.getsize(docx_path)})
+            continue
         out = convert(docx_path, pdf_path)
         print("pdf", pdf_path, os.path.getsize(pdf_path), out)
         site_path = os.path.join(SITE_DIR, meta["site"])

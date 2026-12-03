@@ -22,7 +22,18 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-OUT_DIR = os.path.expanduser(r"~\Desktop\地信大二上\系统整理好的复习资料")
+
+
+def _default_out_dir():
+    if os.name == "nt":
+        return os.path.expanduser(r"~\Desktop\地信大二上\系统整理好的复习资料")
+    wsl_out = "/mnt/c/Users/Lenovo/Desktop/地信大二上/系统整理好的复习资料"
+    if os.path.isdir("/mnt/c/Users/Lenovo/Desktop"):
+        return wsl_out
+    return os.path.join(ROOT, ".work", "summaries")
+
+
+OUT_DIR = _default_out_dir()
 TODAY = datetime.date.today().isoformat()
 
 INK = RGBColor(0x1D, 0x1D, 0x1F)
@@ -220,10 +231,40 @@ def code_block(doc, text):
     r._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "等线")
 
 
+def matrix_table(doc, rows, caption=None):
+    if not rows:
+        return
+    cols = max(len(r) for r in rows)
+    t = doc.add_table(rows=len(rows), cols=cols)
+    t.style = "Table Grid"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    col_w = Cm(min(1.6, 14.5 / max(1, cols)))
+    for ri, row in enumerate(rows):
+        for ci, val in enumerate(row):
+            cell = t.rows[ri].cells[ci]
+            cell.width = col_w
+            cell.text = ""
+            p = cell.paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            r = p.add_run(str(val))
+            r.font.name = "Consolas"
+            r.font.size = Pt(9)
+    if caption:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r = p.add_run(caption)
+        r.font.size = Pt(8.5)
+        r.font.color.rgb = MUTED
+    else:
+        doc.add_paragraph().paragraph_format.space_after = Pt(0)
+
+
 def homework_blocks(doc, blocks):
     for b in blocks or []:
         t = b.get("type")
-        if t == "h2":
+        if t == "part":
+            h2(doc, "【" + b.get("text", "") + "】")
+        elif t == "h2":
             h2(doc, b.get("text", ""))
         elif t == "q":
             p = doc.add_paragraph()
@@ -251,16 +292,20 @@ def homework_blocks(doc, blocks):
             note(doc, b.get("text", ""))
         elif t == "formula":
             code_block(doc, b.get("text", ""))
+        elif t == "matrix":
+            matrix_table(doc, b.get("rows") or [], b.get("caption"))
         elif t == "table":
             rows = b.get("rows") or []
             if rows:
                 table(doc, rows[0], rows[1:])
         elif t == "image":
-            src = b.get("src", "")
+            src = b.get("png") or b.get("src", "")
             path = os.path.join(ROOT, src.replace("/", os.sep))
             if os.path.exists(path):
                 try:
-                    doc.add_picture(path, width=Cm(13.5))
+                    p = doc.add_paragraph()
+                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    p.add_run().add_picture(path, width=Cm(13.8))
                 except Exception:
                     pass
 
@@ -268,69 +313,67 @@ def homework_blocks(doc, blocks):
 # ---------- 1. remote sensing ----------
 def doc_remote():
     from content import DATA
-    homework = load_json("homework.json")["chapters"]
+    homework = load_json("homework.json").get("assignments") or []
     notes = load_json("notes.json")
     glossary = open(os.path.join(ROOT, "assets", "glossary.js"), encoding="utf-8").read()
     gcount = len(re.findall(r"\{ch:\d+,", glossary))
-    qtotal = sum(len(c.get("questions", [])) for c in DATA["chapters"]) + len(DATA["supplement"].get("questions", []))
+    q_ch = sum(len(c.get("questions", [])) for c in DATA["chapters"])
+    q_sup = len(DATA["supplement"].get("questions", []))
+    qtotal = q_ch + q_sup
 
-    doc = new_doc("遥感导论 · 期末复习总纲", "大二上 · 遥感 · 90 题 / 8 章 / 7 套作业")
+    doc = new_doc("遥感导论 · 期末复习总纲", "大二上 · 遥感 · %d 题 / 8 章课本目录 × %d 次标准作业" % (qtotal, len(homework)))
     h1(doc, "一、课程与考试总览")
     table(doc, ["项目", "内容"], [
-        ["课程", "遥感导论（大二上）"],
-        ["网站模块", "remote.html"],
-        ["题库", "%d 题：作业主干 74 题 ＋ 教材补全 16 题" % qtotal],
-        ["作业", "8 章；已完成 7 套，第五章“遥感图像处理”待补"],
+        ["课程", "遥感导论（大二上 · 梅安新等教材）"],
+        ["网站模块", "remote.html（课本章节与作业次序并存）"],
+        ["题库", "%d 题：作业主干 %d 题 ＋ 教材补全 %d 题" % (qtotal, q_ch, q_sup)],
+        ["章节与作业", "严格按《遥感导论》8 章目录；第 1—8 次标准作业全部上线"],
         ["中英术语", "%d 条，支持搜索、按章筛选、随机一条" % gcount],
-        ["讲义补充", "%d 条，来自老师复习 PDF，按章折叠" % sum(len(x.get("points", [])) for x in notes)],
+        ["讲义补充", "%d 条，来自老师 30 页复习 PDF，按新 8 章对齐" % sum(len(x.get("points", [])) for x in notes)],
     ])
-    para(doc, "复习顺序：先把每章知识脉络读成一条线，再重做作业，最后刷题补术语。作业相当于老师的划重点；"
+    para(doc, "复习顺序：先把《遥感导论》8 章知识脉络读成一条线，再按第 1—8 次顺序重做标准作业，最后刷题补术语。作业相当于老师的划重点；"
               "但仍有约 30% 的题不在作业里，需要过 PPT 和教材。")
 
-    h1(doc, "二、章节框架")
+    h1(doc, "二、课本章节框架（严格按《遥感导论》1—8 章目录）")
     for c in DATA["chapters"]:
-        hw = next((h for h in homework if h["chapter"] == c["id"]), None)
-        hw_status = "待补" if (hw and hw.get("status") == "soon") else ("已完成" if hw else "—")
-        h2(doc, "%02d %s（作业：%s；本章题：%d）" % (c["id"], c["title"], hw_status, len(c.get("questions", []))))
+        hws = c.get("homeworks") or []
+        hw_str = "第 %s 次作业" % "、".join(str(x) for x in hws)
+        h2(doc, "%02d %s（对应%s；本章题：%d）" % (c["id"], c["title"], hw_str, len(c.get("questions", []))))
+        if c.get("sections"):
+            note(doc, "课本节次：" + c["sections"])
         bullets(doc, c.get("points", [])[:5])
 
-    h1(doc, "三、题库与作业覆盖")
+    h1(doc, "三、题库与作业对照")
     rows = []
     for c in DATA["chapters"]:
-        hw = next((h for h in homework if h["chapter"] == c["id"]), None)
-        rows.append([c["title"], len(c.get("questions", [])),
-                     "待补" if (hw and hw.get("status") == "soon") else "已录入"])
-    rows.append(["教材补全", len(DATA["supplement"].get("questions", [])), "独立标签"])
-    table(doc, ["章节", "题量", "作业状态"], rows)
-    para(doc, "第五章目前没有作业与题目；知识脉络和术语可以先看。补齐第五章作业后，把 docx 放进“课程资料/遥感/作业分章”，"
-              "运行同步脚本，题库与这份总纲会一起更新。")
+        hws = c.get("homeworks") or []
+        hw_str = "第 %s 次" % "、".join(str(x) for x in hws)
+        rows.append(["第 %d 章 %s" % (c["id"], c["title"]), hw_str, len(c.get("questions", [])), "已录入"])
+    rows.append(["教材补全", "跨章补充", q_sup, "独立标签"])
+    table(doc, ["《遥感导论》章节", "对应作业次序", "题量", "状态"], rows)
 
     h1(doc, "四、复习路线")
     numbered(doc, [
-        "按章过知识脉络：每章能用自己的话说明“研究什么—为什么—怎么用”。",
-        "重做七套作业：遮住答案写一遍，特别是英汉互译、名词解释和计算题。",
-        "刷 90 题并整理错题：单选/多选自动判分，填空与简答按参考答案自评。",
-        "考前背 75 条中英术语 + 807 条教材附录（先附录 3 缩写，再附录 4 英汉词汇），重点看英中对应。",
+        "按《遥感导论》8 章过知识脉络：每章能用自己的话说明“研究什么—原理是什么—怎么用”。",
+        "按次重做第 1—8 次标准作业：遮住答案写一遍，特别是英汉互译、名词解释、流程图、加减色法与滤波矩阵计算。",
+        "刷 %d 题并整理错题：单选/多选自动判分，填空与简答按参考答案自评。" % qtotal,
+        "考前背 %d 条中英术语 + 807 条教材附录（先附录 3 缩写，再附录 4 英汉词汇），重点看英中对应。" % gcount,
         "用模拟卷限时一次，检查时间分配和术语拼写。",
     ])
 
     h1(doc, "五、资料清单")
     table(doc, ["资料", "用途", "位置"], [
-        ["遥感导论教材 PDF", "补作业之外的 30%", "assets/ebooks/remote-sensing-intro.pdf"],
-        ["七套作业原文", "划重点、计算题", "课程资料/遥感/作业分章；本文件第六节"],
+        ["遥感导论教材 PDF", "补作业之外的 30%", "assets/ebooks/download/remote.pdf"],
+        ["第 1—8 次标准作业", "划重点、计算题、图示", "remote.html?tab=homeworks；本文件第六节"],
         ["老师复习讲义补充", "61 条遗漏知识点", "remote.html#notes"],
-        ["中英术语表", "75 条", "remote.html#glossary"],
-        ["教材附录 3/4", "807 条英中词汇 / 缩写", "remote.html#appendix"],
-        ["遥感.pdf（原始）", "完整教材/扫描", "课程资料/遥感/原始/遥感.pdf"],
+        ["中英术语表", "%d 条" % gcount, "remote.html?tab=glossary"],
+        ["教材附录 3/4", "807 条英中词汇 / 缩写", "remote.html?tab=appendix"],
+        ["遥感.pdf（原始）", "30 页复习笔记与 PPT", "课程资料/遥感/原始/遥感.pdf"],
     ])
-    h1(doc, "六、分章作业原文（1—8）")
-    para(doc, "按章保存作业原文、答案与表格，方便离线背诵；第五章补齐后，这一节会自动出现。")
+    h1(doc, "六、按次收录：第 1—8 次作业标准答案（附对应章节）")
+    para(doc, "严格按“第 1 次—第 8 次”顺序保存完整标准答案、示意图、矩阵计算与表格，并标明对应的《遥感导论》章节。")
     for hw in homework:
-        status = "待补" if hw.get("status") == "soon" else "已完成"
-        h2(doc, "第%s章作业 · %s（%s）" % ("一二三四五六七八"[hw["chapter"] - 1], hw.get("subtitle", ""), status))
-        if hw.get("status") == "soon":
-            para(doc, "本章作业尚未录入；知识脉络和中英术语可以先看。", color=MUTED)
-            continue
+        h2(doc, "%s · %s（对应%s）" % (hw.get("title", ""), hw.get("subtitle", ""), hw.get("chapterLabel", "")))
         homework_blocks(doc, hw.get("blocks", []))
 
     sync_note(doc, ["src/content.py", "src/homework.json", "src/notes.json", "assets/glossary.js", "assets/rs-appendix-data.js"], ["remote.html"], num="七")
@@ -607,7 +650,19 @@ def write_index(names):
 
 
 def main():
-    os.makedirs(OUT_DIR, exist_ok=True)
+    out_dir = OUT_DIR
+    args = sys.argv[1:]
+    if "--out" in args:
+        idx = args.index("--out")
+        out_dir = args[idx + 1]
+        args = args[:idx] + args[idx + 2:]
+    os.makedirs(out_dir, exist_ok=True)
+    if args and args[0] == "remote":
+        fname, doc = doc_remote()
+        path = os.path.join(out_dir, fname)
+        doc.save(path)
+        print("written", path)
+        return
     jobs = [doc_remote(), doc_python(), doc_arcgis(), doc_maogai()]
     jobs.append(doc_course(
         "nature-geo", "自然地理学复习总纲.docx",
@@ -621,7 +676,7 @@ def main():
         extra_rows=[["原题优先级", "老师 PPT 上的题 > 2022—2023 期末卷 > 教材习题"]]))
     names = []
     for fname, doc in jobs:
-        path = os.path.join(OUT_DIR, fname)
+        path = os.path.join(out_dir, fname)
         doc.save(path)
         names.append(fname)
         print("written", path)

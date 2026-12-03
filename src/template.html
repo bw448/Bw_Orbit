@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>Orbit · 遥感复习 / Remote Sensing</title>
-<meta name="description" content="Orbit 遥感复习：七章知识脉络、完整作业、90 道题、中英术语表；选中文字即可翻译或追问。A bilingual remote-sensing study space for GIS undergraduates.">
+<meta name="description" content="Orbit 遥感复习：严格按《遥感导论》8 章目录与第 1—8 次作业并存，106 道题、92 条中英术语、807 条教材附录；选中文字即可翻译或追问。A bilingual remote-sensing study space for GIS undergraduates.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='3' fill='%230071e3'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%231d1d1f' stroke-width='1.2'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="assets/orbit.css">
@@ -21,13 +21,13 @@
 <div class="scroll-progress"><i id="scrollBar"></i></div>
 <header class="nav">
   <a class="brand" href="index.html" aria-label="Orbit 遥感"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="2.6" fill="currentColor"/><ellipse cx="16" cy="16" rx="13.5" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.1" transform="rotate(-24 16 16)"/><ellipse cx="16" cy="16" rx="13.5" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".5" transform="rotate(34 16 16)"/></svg><span class="brand-word">Orbit</span><span class="brand-sub">遥感</span></a>
-  <nav class="gn-links" aria-label="学期模块"><a href="semesters.html">学习内容</a><a href="opensource.html">开源项目</a><a class="active" href="sem2-1.html">大二上</a><a href="sem2-2.html">大二下</a><a href="sem3-1.html">大三上</a><a href="sem3-2.html">大三下</a><a href="ebook.html">电子书</a><a href="?tab=glossary">术语</a><a href="?tab=appendix">附录</a><a href="#notes">补充</a>
+  <nav class="gn-links" aria-label="学期模块"><a href="semesters.html">学习内容</a><a href="opensource.html">开源项目</a><a class="active" href="sem2-1.html">大二上</a><a href="sem2-2.html">大二下</a><a href="sem3-1.html">大三上</a><a href="sem3-2.html">大三下</a><a href="ebook.html">电子书</a><a href="?tab=homeworks">作业</a><a href="?tab=glossary">术语</a><a href="?tab=appendix">附录</a><a href="#notes">补充</a>
       <a href="competitions.html">竞赛</a>
       <a href="guide.html">使用指南</a>
       <a href="bw-talk.html">BW有话说</a>
     </nav>
   <div class="nav-right">
-    <span class="nav-progress" id="navProgress">已答 <b>0</b> / 90</span>
+    <span class="nav-progress" id="navProgress">已答 <b>0</b> / 106</span>
     <button class="btn btn-accent btn-small" onclick="go('#exam')">模拟卷</button>
   </div>
 </header>
@@ -35,6 +35,7 @@
 <main id="home">
   <nav class="course-tabs" aria-label="课程栏目">
     <a class="active" href="?tab=chapters">章节</a>
+    <a href="?tab=homeworks">作业</a>
     <a href="?tab=modes">刷法</a>
     <a href="?tab=glossary">术语</a>
     <a href="?tab=appendix">附录</a>
@@ -50,20 +51,21 @@
       </div>
       <div class="hero-lower">
       <div class="hero-copy">
-        <p class="lede">7 章遥感作业，70% 的考点；教材补全，补齐剩下的 30%。选中任意一句，就能查英文、问原理。</p>
-        <p class="hero-en">A bilingual remote-sensing desk: read the chapter, ask the sentence, keep the progress.</p>
+        <p class="lede">严格按《遥感导论》8 章目录编排，并与第 1—8 次作业双向对照；作业主干 + 教材补全。选中任意一句，就能查英文、问原理。</p>
+        <p class="hero-en">A bilingual remote-sensing desk: textbook chapters 01—08 paired with assignments 01—08.</p>
         <div class="hero-actions">
-          <button class="btn btn-accent" onclick="go('#chapter-1')">开始复习</button>
+          <button class="btn btn-accent" onclick="go('#chapters')">按章节复习</button>
+          <button class="btn btn-ghost" onclick="go('#homeworks')">按次看作业</button>
           <a class="btn btn-ghost" href="assets/handbooks/remote-handbook-2026-11.pdf" download>复习手册 PDF</a>
           <a class="btn btn-ghost" href="#glossary">查中英术语</a>
           <a class="btn btn-ghost" href="#appendix">背教材附录</a>
         </div>
         <div class="hero-meta">
-          <span><b id="statChapters">7</b> 章已上线</span>
-          <span><b id="statQuestions">90</b> 道题</span>
-          <span><b>75</b> 条术语</span>
+          <span><b id="statChapters">8</b> 章全部上线</span>
+          <span><b id="statHomeworks">8</b> 次作业</span>
+          <span><b id="statQuestions">106</b> 道题</span>
+          <span><b id="statGlossary">92</b> 条术语</span>
           <span><b>807</b> 条附录</span>
-          <span><b>05</b> 章待补</span>
         </div>
       </div>
       <div class="hero-orbit" aria-hidden="true">
@@ -84,9 +86,9 @@
               <circle cx="280" cy="280" r="2.4" fill="#e9e2d6"/>
             </svg>
             <div class="orbital-scan"></div>
-            <span class="orbital-label l1">Orbit / 05</span>
+            <span class="orbital-label l1">Orbit / 08</span>
             <span class="orbital-label l2">39.9°N · 116.4°E</span>
-            <span class="orbital-label l3">SENSOR / SCAN 08</span>
+            <span class="orbital-label l3">HW 01—08 / CH 01—08</span>
           </div>
       </div>
       </div>
@@ -98,8 +100,8 @@
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>REMOTE SENSING <b>·</b> 70 / 30 <b>·</b> CHAPTERS 01—08 <b>·</b> MOCK EXAM <b>·</b> WRONG ANSWERS <b>·</b> PYTHON 599 <b>·</b></span>
-      <span>REMOTE SENSING <b>·</b> 70 / 30 <b>·</b> CHAPTERS 01—08 <b>·</b> MOCK EXAM <b>·</b> WRONG ANSWERS <b>·</b> PYTHON 599 <b>·</b></span>
+      <span>REMOTE SENSING <b>·</b> 8 CHAPTERS × 8 HOMEWORKS <b>·</b> 106 QUESTIONS <b>·</b> MOCK EXAM <b>·</b> WRONG ANSWERS <b>·</b> PYTHON 599 <b>·</b></span>
+      <span>REMOTE SENSING <b>·</b> 8 CHAPTERS × 8 HOMEWORKS <b>·</b> 106 QUESTIONS <b>·</b> MOCK EXAM <b>·</b> WRONG ANSWERS <b>·</b> PYTHON 599 <b>·</b></span>
     </div>
   </div>
 
@@ -109,13 +111,26 @@
     <div class="section-inner">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Chapters</div>
-          <h2>八章，<br>七章已上线。</h2>
+          <div class="eyebrow">Textbook Chapters · 《遥感导论》目录</div>
+          <h2>严格按课本，<br>八章全上线。</h2>
         </div>
-        <p class="lede">点开一章：先看知识脉络，再刷本章题；点每一行右侧的“深聊”，可以把一个知识点一直问下去。第五章题目还没补，但知识脉络和术语可以先看。</p>
+        <p class="lede">严格依据梅安新《遥感导论》教材目录组织第 1—8 章；每章标注对应的作业次序。点开一章：先看知识脉络，再看对应作业或刷本章题；也可以直接滑到下方按第 1—8 次顺序看作业。</p>
       </div>
       <div class="chapter-list" id="chapterList"></div>
-      <button type="button" class="notes-banner" onclick="go('#notes')"><span><b>讲义补充</b><em>从老师复习 PDF 补入的遗漏知识点，不动原有作业题库。</em></span><span class="arr">查看补充 →</span></button>
+      <button type="button" class="notes-banner" onclick="go('#notes')"><span><b>讲义补充（61 条）</b><em>从老师 30 页复习讲义整理，按《遥感导论》8 章目录对齐。</em></span><span class="arr">查看补充 →</span></button>
+    </div>
+  </section>
+
+  <section class="section" id="homeworks">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Assignments · 按作业次序</div>
+          <h2>八次作业，<br>与章节并存。</h2>
+        </div>
+        <p class="lede">按课堂布置的“第 1 次—第 8 次”顺序完整收录标准答案（含图示、矩阵计算与英汉互译）；每次作业均标明对应《遥感导论》章节，支持双向跳转。</p>
+      </div>
+      <div class="chapter-list" id="homeworkList"></div>
     </div>
   </section>
 
@@ -129,7 +144,7 @@
         <p class="lede">先按章打底，再混合刷；模拟卷看时间，错题本看漏洞，收藏夹留疑点，知识卡补脉络。所有记录都汇到同一个进度。</p>
       </div>
       <div class="modes">
-        <button class="mode" onclick="go('#chapters')"><svg class="mode-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M26 8 44 18 26 28 8 18z"/><path d="M8 26l18 10 18-10"/><path d="M8 34l18 10 18-10"/></svg><span class="idx">01 / CHAPTERS</span><h3>章节刷题</h3><p>按七章顺序，先看知识脉络，再刷本章题。</p><span class="go">↗</span></button>
+        <button class="mode" onclick="go('#chapters')"><svg class="mode-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M26 8 44 18 26 28 8 18z"/><path d="M8 26l18 10 18-10"/><path d="M8 34l18 10 18-10"/></svg><span class="idx">01 / CHAPTERS</span><h3>章节刷题</h3><p>按《遥感导论》8 章顺序，先看知识脉络，再刷本章题。</p><span class="go">↗</span></button>
         <button class="mode" onclick="go('#practice-all')"><svg class="mode-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 18h10l16 16h10"/><path d="M38 28l6 6-6 6"/><path d="M8 34h10l16-16h10"/><path d="M38 12l6 6-6 6"/></svg><span class="idx">02 / MIXED</span><h3>综合刷题</h3><p>全库随机抽题，打乱章节边界，练考场切换。</p><span class="go">↗</span></button>
         <button class="mode" onclick="go('#exam')"><svg class="mode-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="9" y="8" width="24" height="32" rx="3"/><path d="M15 16h12M15 22h8"/><circle cx="35" cy="34" r="9"/><path d="M35 29v5l3 2"/></svg><span class="idx">03 / MOCK</span><h3>模拟卷</h3><p>20 题、30 分钟，交卷后看分数与错题。</p><span class="go">↗</span></button>
         <button class="mode" onclick="go('#wrong-view')"><svg class="mode-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="26" cy="26" r="17"/><path d="M20 20l12 12M32 20 20 32"/></svg><span class="idx">04 / WRONG</span><h3>错题本</h3><p>答错的题自动收进来，按章回看、重做。</p><span class="go">↗</span></button>
@@ -147,13 +162,13 @@
           <div class="eyebrow">Glossary / 术语表</div>
           <h2>先认词，<br>再读文。</h2>
         </div>
-        <p class="lede">75 条遥感核心术语：中文、英文、英文释义和中文解释。点任意一条直接打开；也可以按章节筛。术语表不需要 Key。</p>
+        <p class="lede">92 条遥感核心术语（按《遥感导论》8 章目录归类）：中文、英文、英文释义和中文解释。点任意一条直接打开；也可以按章节筛。术语表不需要 Key。</p>
       </div>
       <div class="rs-glossary">
         <div class="rs-gbar">
           <label class="rs-gsearch">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-            <input id="glossarySearch" type="search" placeholder="搜索中文 / English，如 大气窗口、NDVI" autocomplete="off" aria-label="搜索术语">
+            <input id="glossarySearch" type="search" placeholder="搜索中文 / English，如 大气窗口、NDVI、K-L" autocomplete="off" aria-label="搜索术语">
           </label>
           <div class="rs-gchips" id="glossaryChips"></div>
           <div style="display:flex;align-items:center;gap:10px">
@@ -187,7 +202,7 @@
           <div class="eyebrow">Coverage</div>
           <h2>70 分来自作业，<br>30 分来自补全。</h2>
         </div>
-        <p class="lede">不是把教材整本搬上来。先覆盖作业里的高频考点，再补教材里作业没覆盖、但期末可能出现的部分。</p>
+        <p class="lede">不是把教材整本搬上来。先覆盖全部 8 次作业的核心考点，再补教材里作业没覆盖、但期末可能出现的部分。</p>
       </div>
       <div class="coverage-grid">
         <div>
@@ -199,7 +214,7 @@
             <div class="bar"><i style="width:70%"></i><b style="left:70%;width:30%"></b></div>
             <div class="bar-labels"><span>HOMEWORK / NOTES</span><span>TEXTBOOK GAP FILL</span></div>
           </div>
-          <p class="lede" style="font-size:13.5px;margin-top:24px">第五章遥感图像处理暂不生成题目，先留出位置；补全包目前覆盖其余章节的教材重点。</p>
+          <p class="lede" style="font-size:13.5px;margin-top:24px">全书 8 章与第 1—8 次作业已全部补齐；共 106 道题（作业主干 90 题 + 教材补全 16 题）。</p>
         </div>
         <div class="coverage-list" id="coverageList"></div>
       </div>
@@ -219,7 +234,7 @@
         <div>
           <p class="lede" style="margin-top:0">题不在多，在于每个选项都知道为什么。刷错的题会自动进入错题列表，下次优先出现。</p>
           <div class="q-actions">
-            <button class="btn btn-accent" onclick="go('#chapter-2')">进入第二章</button>
+            <button class="btn btn-accent" onclick="go('#chapter-4')">进入第 4 章图像处理</button>
             <button class="btn btn-ghost" onclick="go('#exam')">开一张模拟卷</button>
           </div>
         </div>
@@ -235,7 +250,7 @@
         <p style="margin-top:12px">为地信专业而建 · 从大二到毕业<br>教材依据：《遥感导论》梅安新等<br><a href="https://github.com/bw448/Bw_Orbit">GitHub · 源码与说明 / Source &amp; README</a></p>
       </div>
       <div class="right">
-        <p>第五章 · 遥感图像处理 · 待补<br>2026 · Orbit v0.2 · 中英双语<br>Select a sentence. Translate or ask.</p>
+        <p>8 章课本目录 · 8 次标准作业 · 全部上线<br>2026 · Orbit v0.3 · 中英双语<br>Select a sentence. Translate or ask.</p>
       </div>
     </div>
   </footer>
@@ -254,6 +269,7 @@ document.body.classList.add('rs-page');
 const DATA = __DATA__;
 const HOMEWORK = __HOMEWORK__;
 const NOTES = __NOTES__;
+const ASSIGNMENTS = HOMEWORK.assignments || [];
 window.RS_CHAPTERS = DATA.chapters.map(c => ({ id:c.id, num:c.num, title:c.title, en:c.en }));
 
 /* ---------- state ---------- */
@@ -281,6 +297,20 @@ function saveStore(){
 }
 function qById(id){ return ALL.find(q => q.id === id); }
 function chapterOf(q){ return DATA.chapters.find(c => c.questions.some(x => x.id === q.id)) || DATA.supplement; }
+function homeworksForChapter(chId){
+  return ASSIGNMENTS.filter(a => (a.chapters || []).includes(Number(chId)));
+}
+function hwHashForChapter(hw, chId){
+  if (hw.index === 8 && (chId === 7 || chId === 8)) return '#homework-8-ch' + chId;
+  return '#homework-' + hw.index;
+}
+function chapterHwBadge(c){
+  const hws = homeworksForChapter(c.id);
+  if (!hws.length) return '';
+  if (c.id === 7) return '对应第 8 次作业（上）';
+  if (c.id === 8) return '对应第 8 次作业（下）';
+  return '对应第 ' + hws.map(h => h.index).join('、') + ' 次作业';
+}
 function answeredCount(){ return Object.keys(store.answers).length; }
 function updateProgress(){
   const n = answeredCount(), total = ALL.length;
@@ -290,7 +320,12 @@ function updateProgress(){
   if (sq) sq.textContent = total;
   const sc = document.getElementById('statChapters');
   if (sc) sc.textContent = DATA.chapters.filter(c => c.status === 'ready').length;
+  const sh = document.getElementById('statHomeworks');
+  if (sh) sh.textContent = ASSIGNMENTS.length;
+  const sg = document.getElementById('statGlossary');
+  if (sg && Array.isArray(window.RS_GLOSSARY)) sg.textContent = window.RS_GLOSSARY.length;
   renderChapterList();
+  renderHomeworkList();
   renderCoverageList();
 }
 function isBookmarked(id){ return (store.bookmarks||[]).includes(id); }
@@ -352,11 +387,25 @@ function renderChapterList(){
   if (!el) return;
   el.innerHTML = DATA.chapters.map(c => {
     const done = c.questions.filter(q => store.answers[q.id]).length;
-    const meta = c.status === 'soon' ? '待补' : (c.questions.length + ' 题 · ' + done + '/' + c.questions.length);
-    return '<button class="chapter-row ' + (c.status === 'soon' ? 'soon' : '') + '" onclick="go(\'#chapter-' + c.id + '\')">' +
-      '<span class="n">' + c.num + '</span>' +
-      '<span class="t">' + c.title + '</span>' +
+    const meta = c.questions.length + ' 题 · ' + done + '/' + c.questions.length;
+    const hwTag = chapterHwBadge(c);
+    return '<button class="chapter-row" onclick="go(\'#chapter-' + c.id + '\')">' +
+      '<span class="n">' + c.num + ' 章</span>' +
+      '<span class="t">' + esc(c.title) + (hwTag ? '<span class="sub">' + esc(hwTag) + '</span>' : '') + '</span>' +
       '<span class="m">' + meta + '</span>' +
+      '<span class="arrow">→</span></button>';
+  }).join('');
+}
+function renderHomeworkList(){
+  const el = document.getElementById('homeworkList');
+  if (!el) return;
+  el.innerHTML = ASSIGNMENTS.map(a => {
+    const qCount = (a.blocks || []).filter(b => b.type === 'q').length;
+    const meta = qCount + ' 题 · 节次 ' + (a.sections || '');
+    return '<button class="chapter-row" onclick="go(\'#homework-' + a.index + '\')">' +
+      '<span class="n">' + a.num + ' 次</span>' +
+      '<span class="t">' + esc(a.title) + ' · ' + esc(a.subtitle) + '<span class="sub">对应 ' + esc(a.chapterLabel) + '</span></span>' +
+      '<span class="m">' + esc(meta) + '</span>' +
       '<span class="arrow">→</span></button>';
   }).join('');
 }
@@ -365,8 +414,8 @@ function renderCoverageList(){
   if (!el) return;
   el.innerHTML = DATA.chapters.map(c => {
     const done = c.questions.filter(q => store.answers[q.id]).length;
-    const s = c.status === 'soon' ? '待补' : (done + '/' + c.questions.length);
-    return '<div class="cov-row ' + (c.status === 'soon' ? 'soon' : '') + '"><span class="n">' + c.num + '</span><span class="t">' + c.title + '</span><span class="s">' + s + '</span></div>';
+    const s = done + '/' + c.questions.length;
+    return '<div class="cov-row"><span class="n">' + c.num + '</span><span class="t">' + esc(c.title) + '</span><span class="s">' + s + '</span></div>';
   }).join('');
 }
 function renderStats(){
@@ -374,9 +423,7 @@ function renderStats(){
 }
 
 /* ---------- demo ---------- */
-// The home demo is a one-click single-choice card. Pick a single question
-// explicitly; don't pin it to a fixed index that may be a multi question.
-const demoQuestion = DATA.chapters[3].questions.find(q => q.type === 'single') || DATA.chapters[3].questions[0];
+const demoQuestion = DATA.chapters[3].questions.find(q => q.type === 'single') || DATA.chapters[0].questions[0];
 let demoState = { q: demoQuestion, done:false, selected:null };
 function renderDemo(){
   const q = demoState.q;
@@ -431,7 +478,7 @@ function route(){
   let m;
   if (h === '#notes') { showNotes(); return; }
   if ((m = h.match(/^#chapter-(\d+)$/))) { showChapter(m[1]); return; }
-  if ((m = h.match(/^#homework-(\d+)$/))) { showHomework(m[1]); return; }
+  if ((m = h.match(/^#homework-(\d+)(?:-ch(\d+))?$/))) { showHomework(m[1], m[2] ? Number(m[2]) : null); return; }
   if ((m = h.match(/^#practice-(.+)$/))) { startPractice(m[1]); return; }
   if (h === '#exam') { showExam(); return; }
   if (h === '#coverage-view') { showCoverage(); return; }
@@ -468,36 +515,72 @@ function hwTable(rows){
   });
   return html + '</table></div>';
 }
-function showHomework(id){
+function hwMatrix(rows, caption){
+  var html = '<div class="hw-matrix-wrap"><table class="hw-matrix">';
+  (rows || []).forEach(function(row){
+    html += '<tr>';
+    row.forEach(function(cell){
+      html += '<td>' + esc(cell || '') + '</td>';
+    });
+    html += '</tr>';
+  });
+  html += '</table>';
+  if (caption) html += '<p class="hw-cap">' + esc(caption) + '</p>';
+  return html + '</div>';
+}
+function showHomework(id, focusChapter){
   var n = Number(id);
-  var hw = (HOMEWORK.chapters || []).find(function(c){ return c.chapter === n; });
+  var hw = ASSIGNMENTS.find(function(a){ return a.index === n; });
   if (!hw || !hw.blocks || !hw.blocks.length) {
-    showView('<div class="chapter-head"><div class="chapter-num">' + String(n).padStart(2,'0') + '</div><div><div class="eyebrow">HOMEWORK ' + String(n).padStart(2,'0') + '</div><h1>第五章作业</h1><p class="lede">第五章遥感图像处理先留空，题库补齐后再装订。</p></div></div><div class="q-actions" style="margin-top:36px"><button class="btn btn-accent" onclick="go(\'#chapter-' + n + '\')">返回章节目录</button></div>', 'HOMEWORK ' + String(n).padStart(2,'0'));
+    showView('<div class="chapter-head"><div class="chapter-num">' + String(n).padStart(2,'0') + '</div><div><div class="eyebrow">HOMEWORK ' + String(n).padStart(2,'0') + '</div><h1>未找到该次作业</h1></div></div><div class="q-actions" style="margin-top:36px"><button class="btn btn-accent" onclick="go(\'#homeworks\')">返回作业列表</button></div>', 'HOMEWORK ' + String(n).padStart(2,'0'));
     return;
   }
   var blocks = hw.blocks.map(function(b){
+    if (b.type === 'part') return '<div class="hw-part"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>' + esc(b.text) + '</div>';
     if (b.type === 'h2') return '<h2 class="hw-h2">' + esc(b.text) + '</h2>';
     if (b.type === 'q') return '<h3 class="hw-q">' + esc(b.text) + '</h3>';
     if (b.type === 'answer') return '<p class="hw-a">' + esc(b.text) + '</p>';
     if (b.type === 'bullet') return '<p class="hw-b">' + esc(b.text) + '</p>';
     if (b.type === 'note') return '<p class="hw-note">' + esc(b.text) + '</p>';
     if (b.type === 'formula') return '<pre class="hw-formula">' + esc(b.text) + '</pre>';
-    if (b.type === 'image') return '<figure class="hw-fig"><img src="' + b.src + '" alt=""></figure>';
+    if (b.type === 'image') return '<figure class="hw-fig"><img src="' + esc(b.src) + '" alt="' + esc(b.alt || '') + '"></figure>';
+    if (b.type === 'matrix') return hwMatrix(b.rows || [], b.caption);
     if (b.type === 'table') return hwTable(b.rows || []);
-    if (/^[图表]\\s/.test(b.text || '')) return '<p class="hw-cap">' + esc(b.text) + '</p>';
+    if (/^[图表]\s/.test(b.text || '')) return '<p class="hw-cap">' + esc(b.text) + '</p>';
     return '<p class="hw-p">' + esc(b.text) + '</p>';
   }).join('');
-  var qtext = hw.blocks.filter(function(b){ return b.type === 'q' || b.type === 'h2'; }).map(function(b){ return b.text; }).join('\
-').slice(0, 6000);
-  window.ORBIT_CONTEXT = { module:'遥感', chapter:n, homework:true, title:hw.title, text:qtext };
-  showView('<div class="hw-head"><div class="eyebrow">CHAPTER ' + String(n).padStart(2,'0') + ' · HOMEWORK</div>' +
-    '<h1>' + hw.title + '</h1><p class="hw-sub">' + hw.subtitle + ' · 完整题目与答案</p>' +
-    '<div class="chapter-tabs"><a href="#chapter-' + n + '">知识脉络</a><span class="on">完整作业</span><a href="#practice-' + n + '">刷题</a></div></div>' +
+  var qtext = hw.blocks.filter(function(b){ return b.type === 'q' || b.type === 'h2'; }).map(function(b){ return b.text; }).join('\n').slice(0, 6000);
+  var chIds = hw.chapters || [];
+  var primaryCh = focusChapter || chIds[0] || 1;
+  window.ORBIT_CONTEXT = { module:'遥感', homework:n, chapters:chIds, title:hw.title + ' · ' + hw.subtitle, text:qtext };
+
+  var chTabs = chIds.map(function(cid){
+    return '<a href="#chapter-' + cid + '">第 ' + cid + ' 章脉络</a>';
+  }).join('');
+  var pracTabs = chIds.map(function(cid){
+    return '<a href="#practice-' + cid + '">第 ' + cid + ' 章刷题</a>';
+  }).join('');
+
+  var navBtns = '';
+  if (n > 1) navBtns += '<button class="btn btn-ghost" onclick="go(\'#homework-' + (n - 1) + '\')">← 第 ' + (n - 1) + ' 次作业</button>';
+  if (n < ASSIGNMENTS.length) navBtns += '<button class="btn btn-ghost" onclick="go(\'#homework-' + (n + 1) + '\')">第 ' + (n + 1) + ' 次作业 →</button>';
+
+  showView('<div class="hw-head"><div class="eyebrow">HOMEWORK ' + hw.num + ' · ' + esc(hw.chapterLabel) + '</div>' +
+    '<h1>' + esc(hw.title) + '</h1><p class="hw-sub">' + esc(hw.subtitle) + ' · 对应教材节次 ' + esc(hw.sections || '') + ' · 标准答案</p>' +
+    '<div class="chapter-tabs">' + chTabs + '<span class="on">' + esc(hw.title) + '</span>' + pracTabs + '</div></div>' +
     '<article class="hw">' + blocks + '</article>' +
     '<p class="rs-select-hint" style="max-width:820px;margin:22px auto 0"><b>读到这里：</b>选中任意术语或句子，点“译”看英文和释义，点“问”继续追问。不会打断阅读。</p>' +
-    '<div class="hw-actions"><button class="btn btn-ghost" onclick="RSAI.discussHomework(' + n + ')">串讲这一章</button>' +
-    '<button class="btn btn-accent" onclick="go(\'#practice-' + n + '\')">去做本章题</button>' +
-    '<button class="btn btn-ghost" onclick="go(\'#chapter-' + n + '\')">返回章节</button></div>', 'HOMEWORK ' + String(n).padStart(2,'0'));
+    '<div class="hw-actions"><button class="btn btn-ghost" onclick="RSAI.discussHomework(' + n + ')">串讲本次作业</button>' +
+    '<button class="btn btn-accent" onclick="go(\'#practice-' + primaryCh + '\')">去做第 ' + primaryCh + ' 章题</button>' +
+    navBtns +
+    '<button class="btn btn-ghost" onclick="go(\'#homeworks\')">返回作业列表</button></div>', 'HOMEWORK ' + hw.num);
+
+  if (focusChapter) {
+    setTimeout(function(){
+      var target = document.getElementById('hw' + n + '-ch' + focusChapter);
+      if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+    }, 60);
+  }
 }
 
 
@@ -511,15 +594,15 @@ function showNotes(){
       '<span class="count">' + (n.points || []).length + ' 条</span></summary>' +
       '<div class="note-points">' + pts +
       '<div class="note-actions"><a href="#chapter-' + n.id + '">去看本章知识脉络 →</a>' +
-      (n.id === 5 ? '' : '<a href="#practice-' + n.id + '">去做本章题 →</a>') +
+      '<a href="#practice-' + n.id + '">去做本章题 →</a>' +
       '<a href="#glossary" onclick="setTimeout(function(){RSAI.glossaryFor(' + n.id + ')},80);return true;">查本章术语 →</a></div></div></details>';
   }).join('');
   showView(
     '<div class="notes-head"><div class="eyebrow">LECTURE NOTES · SUPPLEMENT</div>' +
-    '<h1>讲义补充</h1><p class="lede">从老师复习讲义里补入的知识点，专门补现有作业题库没有覆盖的细节。原有七套作业题保持不动，这里只是加一层阅读材料。</p>' +
+    '<h1>讲义补充</h1><p class="lede">从老师 30 页复习讲义里整理的知识点，已严格按《遥感导论》第 1—8 章目录对齐，方便和作业对照查漏。</p>' +
     '<span class="notes-source">SOURCE / 遥感.pdf · 30 页复习讲义</span></div>' +
     '<div class="notes-list">' + groups + '</div>' +
-    '<div class="note-foot">这些是补充阅读，不是新的作业题；刷题仍按原来的七章题库进行。带“去看本章知识脉络”可回到原章节。</div>',
+    '<div class="note-foot">带“去看本章知识脉络”可回到对应教材章节，并一键进入对应作业与刷题。</div>',
     'LECTURE NOTES'
   );
 }
@@ -528,35 +611,38 @@ function showNotes(){
 function showChapter(id){
   const c = CH[id];
   if (!c) { go('#chapters'); return; }
-  const points = c.points.map((p, i) => '<li><b>' + String(i+1).padStart(2,'0') + '</b><span>' + p + '</span><button type="button" class="point-ask" onclick="RSAI.discussPoint(this)">深聊</button></li>').join('');
+  const points = c.points.map((p, i) => '<li><b>' + String(i+1).padStart(2,'0') + '</b><span>' + esc(p) + '</span><button type="button" class="point-ask" onclick="RSAI.discussPoint(this)">深聊</button></li>').join('');
   const done = c.questions.filter(q => store.answers[q.id]).length;
-  if (c.status === 'soon') {
-    showView(
-      '<div class="chapter-head"><div class="chapter-num">' + c.num + '</div><div>' +
-      '<div class="eyebrow">CHAPTER ' + c.num + ' · ' + c.en + '</div>' +
-      '<h1>' + c.title + '</h1><p class="lede">' + c.desc + '</p></div></div>' +
-      '<div class="chapter-grid"><div><div class="block-title">知识脉络 · 待补</div>' +
-      '<ul class="points">' + points + '</ul></div>' +
-      '<aside class="side-note"><div class="count">05<small>CHAPTER / SOON</small></div>' +
-      '<div class="soon-note"><b>WAITING</b><p>第五章遥感图像处理先留空。颜色合成、辐射校正、几何校正、图像增强、K-L/K-T 变换与信息复合会在下一版补入。</p></div>' +
-      '<p class="rs-chapter-hint">题目还没补，但术语已经可以查：选中任意一句，点“译”或“问”。</p>' +
-      '<div class="q-actions"><button class="btn btn-ghost btn-wide" onclick="RSAI.glossaryFor(5)">本章术语</button>' +
-      '<button class="btn btn-ghost btn-wide" onclick="go(\'#chapters\')">返回章节</button></div></aside></div>',
-      'CHAPTER ' + c.num
-    );
-    return;
-  }
+  const hws = homeworksForChapter(c.id);
+  const hwBadge = chapterHwBadge(c);
+  const hwTabsHTML = hws.map(hw => {
+    const href = hwHashForChapter(hw, c.id);
+    const lbl = (hw.index === 8 && c.id === 7) ? '第 8 次作业（第 7 章）'
+      : (hw.index === 8 && c.id === 8) ? '第 8 次作业（第 8 章）'
+      : hw.title;
+    return '<a href="' + href + '">' + esc(lbl) + '</a>';
+  }).join('');
+  const hwBtnsHTML = hws.map(hw => {
+    const href = hwHashForChapter(hw, c.id);
+    const lbl = (hw.index === 8 && c.id === 7) ? '查看第 8 次作业（第 7 章）'
+      : (hw.index === 8 && c.id === 8) ? '查看第 8 次作业（第 8 章）'
+      : '查看' + hw.title;
+    return '<button class="btn btn-ghost btn-wide" onclick="go(\'' + href + '\')">' + esc(lbl) + '</button>';
+  }).join('');
+
   showView(
     '<div class="chapter-head"><div class="chapter-num">' + c.num + '</div><div>' +
-    '<div class="eyebrow">CHAPTER ' + c.num + ' · ' + c.en + '</div>' +
-    '<h1>' + c.title + '</h1><p class="lede">' + c.desc + '</p></div></div>' +
-    '<div class="chapter-tabs"><span class="on">知识脉络</span><a href="#homework-' + c.id + '">完整作业</a><a href="#practice-' + c.id + '">刷题</a></div>' +
+    '<div class="eyebrow">CHAPTER ' + c.num + ' · ' + esc(c.en) + (hwBadge ? ' · ' + esc(hwBadge) : '') + '</div>' +
+    '<h1>' + esc(c.title) + '</h1><p class="lede">' + esc(c.desc) + '</p>' +
+    (c.sections ? '<p class="chapter-sec-list">课本节次：' + esc(c.sections) + '</p>' : '') +
+    '</div></div>' +
+    '<div class="chapter-tabs"><span class="on">知识脉络</span>' + hwTabsHTML + '<a href="#practice-' + c.id + '">刷题</a></div>' +
     '<div class="chapter-grid"><div><div class="block-title">知识脉络</div>' +
     '<ul class="points">' + points + '</ul></div>' +
     '<aside class="side-note"><div class="count">' + c.questions.length + '<small>QUESTIONS / ' + done + ' ANSWERED</small></div>' +
     '<p>本章题目标签：作业主干' + (c.questions.some(q => q.hot) ? ' + 高频' : '') + '。答错的题会自动进入错题列表。</p>' +
     '<div class="q-actions"><button class="btn btn-accent btn-wide" onclick="go(\'#practice-' + c.id + '\')">开始本章刷题</button>' +
-    '<button class="btn btn-ghost btn-wide" onclick="go(\'#homework-' + c.id + '\')">查看完整作业</button>' +
+    hwBtnsHTML +
     '<button class="btn btn-ghost btn-wide" onclick="RSAI.glossaryFor(' + c.id + ')">本章术语</button>' +
     '<button class="btn btn-ghost btn-wide" onclick="go(\'#chapters\')">返回章节</button></div>' +
     '<p class="rs-chapter-hint">选中任意一句 → 译 / 问；点每个知识点右侧“深聊”，可以继续追问机制、区别和例子。</p></aside></div>',
@@ -675,7 +761,6 @@ function revealShort(){
   session.done = true; session.correct = null;
   const box = document.getElementById('shortBox');
   session.selected = box ? box.value : '';
-  // short answers are self-assessed; show reference, then two buttons
   const wrap = document.querySelector('#view .q-wrap');
   if (!wrap) return;
   const old = wrap.querySelector('.self-grade');
@@ -743,7 +828,7 @@ function showExam(){
   if (examTimer) { clearInterval(examTimer); examTimer = null; }
   showView(
     '<div class="exam-setup"><div class="eyebrow">MOCK EXAM</div><h1>一张卷，<br>二十道题。</h1>' +
-    '<p class="lede" style="margin-top:22px">从七章和教材补全里随机抽题，30 分钟。交卷后看分数、错题和解析。</p>' +
+    '<p class="lede" style="margin-top:22px">从全部 8 章和教材补全里随机抽题，30 分钟。交卷后看分数、错题和解析。</p>' +
     '<div class="exam-facts"><div class="exam-fact"><div class="k">Questions</div><div class="v">20</div></div>' +
     '<div class="exam-fact"><div class="k">Time</div><div class="v">30:00</div></div>' +
     '<div class="exam-fact"><div class="k">Pool</div><div class="v">' + EXAM_POOL.length + '</div></div></div>' +
@@ -850,7 +935,7 @@ function submitExam(auto){
     let ok = false;
     if (q.type === 'single' || q.type === 'multiple') ok = isCorrect(q, a.choice);
     else if (q.type === 'fill') ok = isCorrect(q, a.choice);
-    else ok = null; // short answers self-assessed, not auto-graded
+    else ok = null;
     if (ok === true) correct++;
     if (ok === false) wrong.push(q);
     if (ok !== null) record(q, ok, a.choice);
@@ -876,12 +961,12 @@ function showCoverage(){
   const rows = DATA.chapters.map(c => {
     const done = c.questions.filter(q => store.answers[q.id]).length;
     const rate = c.questions.length ? Math.round(done / c.questions.length * 100) : 0;
-    return '<tr class="' + (c.status === 'soon' ? 'soon' : '') + '"><td>' + c.num + '</td><td>' + c.title + '</td><td class="num">' + (c.status === 'soon' ? '待补' : c.questions.length) + '</td><td class="num">' + (c.status === 'soon' ? '—' : done) + '</td><td class="num">' + (c.status === 'soon' ? '—' : rate + '%') + '</td></tr>';
+    return '<tr><td>' + c.num + '</td><td>' + esc(c.title) + '</td><td class="num">' + c.questions.length + '</td><td class="num">' + done + '</td><td class="num">' + rate + '%</td></tr>';
   }).join('');
   const s = DATA.supplement;
   const sdone = s.questions.filter(q => store.answers[q.id]).length;
   showView(
-    '<div class="chapter-head"><div class="chapter-num">70</div><div><div class="eyebrow">COVERAGE MAP</div><h1>覆盖地图</h1><p class="lede">作业与笔记是 70% 的主干；教材补全是 30% 的缺口。第五章遥感图像处理先留空，后续补入。</p></div></div>' +
+    '<div class="chapter-head"><div class="chapter-num">70</div><div><div class="eyebrow">COVERAGE MAP</div><h1>覆盖地图</h1><p class="lede">全书 8 章与第 1—8 次作业已全部上线；作业主干 90 题 + 教材补全 16 题，共 106 题。</p></div></div>' +
     '<div class="table-wrap"><table class="cov-table"><thead><tr><th>No.</th><th>Chapter</th><th>Questions</th><th>Answered</th><th>Rate</th></tr></thead><tbody>' + rows +
     '<tr><td>30</td><td>教材补全</td><td class="num">' + s.questions.length + '</td><td class="num">' + sdone + '</td><td class="num">' + Math.round(sdone / s.questions.length * 100) + '%</td></tr>' +
     '</tbody></table></div>' +
@@ -930,7 +1015,7 @@ function showStatsView(){
   const chapters = DATA.chapters.map(c => {
     const done = c.questions.filter(q => store.answers[q.id]).length;
     const pct = c.questions.length ? Math.round(done / c.questions.length * 100) : 0;
-    return '<div class="stat"><div class="k">' + c.num + ' · ' + c.title + '</div><div class="v">' + (c.status === 'soon' ? '—' : done) + '<small>/ ' + (c.status === 'soon' ? '待补' : c.questions.length) + '</small></div><div class="barline"><i style="width:' + pct + '%"></i></div></div>';
+    return '<div class="stat"><div class="k">' + c.num + ' · ' + esc(c.title) + '</div><div class="v">' + done + '<small>/ ' + c.questions.length + '</small></div><div class="barline"><i style="width:' + pct + '%"></i></div></div>';
   }).join('');
   window.ORBIT_CONTEXT = { module:'遥感', stats:{ answered:n, total:total, accuracy:rate, wrong:wrong, saved:saved } };
   showView('<div class="chapter-head"><div class="chapter-num">' + rate + '</div><div><div class="eyebrow">PROGRESS</div><h1>进度</h1><p class="lede">所有模块共用一份记录：章节、综合、模拟卷、错题、收藏。</p></div></div>' +
@@ -943,10 +1028,10 @@ function showStatsView(){
 }
 function showCards(){
   const cards = [...DATA.chapters, DATA.supplement].map(c => {
-    const pts = c.points.map(p => '<p>' + p + '</p>').join('');
-    return '<div class="kcard"><div class="n">' + c.num + ' · ' + c.en + (c.status === 'soon' ? ' · 待补' : '') + '</div><h3>' + c.title + '</h3>' + pts + '</div>';
+    const pts = c.points.map(p => '<p>' + esc(p) + '</p>').join('');
+    return '<div class="kcard"><div class="n">' + c.num + ' · ' + esc(c.en) + '</div><h3>' + esc(c.title) + '</h3>' + pts + '</div>';
   }).join('');
-  showView('<div class="chapter-head"><div class="chapter-num">' + String(DATA.chapters.length + 1).padStart(2,'0') + '</div><div><div class="eyebrow">KNOWLEDGE CARDS</div><h1>知识卡</h1><p class="lede">每章一张卡，考前快速过一遍。第五章先留空，后续补入图像处理。</p></div></div><div class="card-grid">' + cards + '</div><div class="q-actions" style="margin-top:30px"><button class="btn btn-accent" onclick="go(\'#modes\')">去刷题</button></div>', 'KNOWLEDGE CARDS');
+  showView('<div class="chapter-head"><div class="chapter-num">' + String(DATA.chapters.length + 1).padStart(2,'0') + '</div><div><div class="eyebrow">KNOWLEDGE CARDS</div><h1>知识卡</h1><p class="lede">严格按《遥感导论》8 章目录，每章一张卡，考前快速过一遍。</p></div></div><div class="card-grid">' + cards + '</div><div class="q-actions" style="margin-top:30px"><button class="btn btn-accent" onclick="go(\'#modes\')">去刷题</button></div>', 'KNOWLEDGE CARDS');
 }
 
 /* ---------- motion ---------- */
@@ -1005,7 +1090,6 @@ function initMotion(){
 function initDemo(){
   const el = document.getElementById('demoQuestion');
   if (!el) return;
-  const q = demoState.q;
   el.addEventListener('click', e => {
     const b = e.target.closest('.opt');
     if (!b || demoState.done) return;
@@ -1024,14 +1108,15 @@ function boot(){
 boot();
 </script>
 
-<script src="assets/glossary.js?v=4"></script>
+<script src="assets/glossary.js?v=5"></script>
 <script src="assets/rs-appendix-data.js?v=2"></script>
 <script src="assets/rs-appendix.js?v=6"></script>
-<script src="assets/rs-ai.js?v=8"></script>
+<script src="assets/rs-ai.js?v=9"></script>
 <script src="assets/study.js?v=2"></script>
 
 <script>window.ORBIT_TABS = {course:'遥感', tabs:[
-  {id:'chapters', label:'章节', sections:['chapters','coverage','demo'], hero:true},
+  {id:'chapters', label:'章节', sections:['chapters','homeworks','coverage','demo'], hero:true},
+  {id:'homeworks', label:'作业', sections:['homeworks']},
   {id:'modes', label:'刷法', sections:['modes']},
   {id:'glossary', label:'术语', sections:['glossary']},
   {id:'appendix', label:'附录', sections:['appendix']}
