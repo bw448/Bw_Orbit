@@ -47,6 +47,11 @@ def check_arcgis():
         elif x.get("type") == "single":
             if not isinstance(x.get("answer"), int) or not 0 <= x["answer"] < len(x.get("options", [])):
                 err("arcgis %s bad answer index" % qid)
+        elif x.get("type") == "multi":
+            opts = x.get("options", [])
+            ans = x.get("answer")
+            if not isinstance(ans, list) or not ans or any(not isinstance(i, int) or not 0 <= i < len(opts) for i in ans):
+                err("arcgis %s bad multi answer" % qid)
         elif x.get("type") == "judge":
             if not isinstance(x.get("answer"), bool):
                 err("arcgis %s judge answer not bool" % qid)
@@ -56,7 +61,8 @@ def check_arcgis():
         for x in d.get(arr, []):
             if not x.get("q") or not x.get("answer"):
                 err("arcgis %s %s missing q/answer" % (name, x.get("id")))
-    print("arcgis:", len(d.get("bank", [])), "objective,", len(d.get("short", [])), "short,", len(d.get("analysis", [])), "analysis,", len(d.get("terms", [])), "terms")
+    multi_n = sum(1 for x in d.get("bank", []) if x.get("type") == "multi")
+    print("arcgis:", len(d.get("bank", [])), "objective (multi=%d)," % multi_n, len(d.get("short", [])), "short,", len(d.get("analysis", [])), "analysis,", len(d.get("terms", [])), "terms")
 
 
 def check_maogai():
@@ -172,6 +178,13 @@ def check_python():
     t = load("python_topics.json")
     if t and sum(t.get("counts", {}).values()) != 599:
         warn("python_topics counts sum %d != 599" % sum(t.get("counts", {}).values()))
+    g = load("python_guide.json")
+    if g and g.get("recall"):
+        rec_items = [it for grp in g["recall"].get("groups", []) for it in grp.get("items", [])]
+        for it in rec_items:
+            if not it.get("q") or not it.get("answer"):
+                err("python_guide recall missing q/answer: %r" % (it.get("num"),))
+        print("python recall:", len(rec_items), "items")
 
 
 def check_links():

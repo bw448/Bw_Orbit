@@ -36,6 +36,7 @@
 <main class="pg-page" data-ai-subject="Python">
   <nav class="course-tabs" aria-label="知识地图栏目">
     <a class="active" href="?tab=exam">考试说明</a>
+    <a href="?tab=recall">往年回忆<b>22</b></a>
     <a href="?tab=map">知识模块</a>
     <a href="?tab=coverage">题库覆盖</a>
     <a href="?tab=plan">5 天路线</a>
@@ -48,12 +49,14 @@
       <p class="pg-lede">题库是按十套卷组织的，适合刷题，不适合建立结构。这一页把老师课件里的类与对象、函数作用域、Pandas、Matplotlib、GeoPandas、GDAL 重新排成一条线，并标出题库覆盖不到的部分。</p>
       <div class="pg-chips">
         <span class="pg-chip"><b>599</b> 道题</span>
+        <span class="pg-chip"><b>22</b> 道往年回忆</span>
         <span class="pg-chip"><b>100</b> 分结构</span>
         <span class="pg-chip"><b>10</b> 个知识模块</span>
         <span class="pg-chip">题库不动 · 只加导航</span>
       </div>
       <div class="pg-actions">
         <a class="btn-primary" href="python.html">去刷 599 题</a>
+        <a class="btn-secondary" href="?tab=recall">看前一年真题回忆</a>
         <a class="btn-secondary" href="?tab=map">看知识地图</a>
       </div>
     </div>
@@ -68,6 +71,17 @@
       </div>
       <div class="py-exam" id="pyExam"></div>
       <div class="py-notes"><ul id="pyExamNotes"></ul></div>
+    </div>
+  </section>
+
+  <section class="pg-section alt" id="recall">
+    <div class="pg-shell">
+      <div class="pg-head">
+        <div><div class="pg-k">Previous Exam Recall · 22</div><h2>前一年回忆版，<br>对题库摸底。</h2></div>
+        <p>收录前一年期末考题回忆版（单选 4 + 不定项 8 + 填空 10），逐题给出参考答案、解析及与 10 套 599 题库的对应关系，重点标出题库未覆盖的 GDAL 盲区。</p>
+      </div>
+      <div class="pg-map-tools"><button type="button" class="pg-btn" id="pyRecallToggle">先遮住答案自测</button></div>
+      <div id="pyRecall"></div>
     </div>
   </section>
 
@@ -123,10 +137,11 @@
 
 <script>window.PYGUIDE = __PYGUIDE__;</script>
 <script>window.PYTOPICS = __PYTOPICS__;</script>
-<script src="assets/python-guide.js?v=3"></script>
+<script src="assets/python-guide.js?v=4"></script>
 <script src="assets/course-ai.js?v=3" defer></script>
 <script>window.ORBIT_TABS = {course:'Python 知识地图', tabs:[
   {id:'exam', label:'考试说明', sections:['exam'], hero:true},
+  {id:'recall', label:'往年回忆', count:'22', sections:['recall']},
   {id:'map', label:'知识模块', sections:['map']},
   {id:'coverage', label:'题库覆盖', sections:['coverage']},
   {id:'plan', label:'5 天路线', sections:['plan']},

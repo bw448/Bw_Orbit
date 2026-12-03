@@ -39,6 +39,26 @@
 .py-notes{margin-top:22px;border-left:3px solid #b8791f;background:rgba(233,162,59,.06);border-radius:0 10px 10px 0;padding:14px 16px}
 .py-notes ul{margin:0;padding-left:18px;font-size:12px;line-height:1.9;color:var(--muted)}
 
+/* previous-year recall exam */
+.py-rec-banner{margin-top:20px;padding:14px 16px;border-left:3px solid #b8791f;background:#fff;border-radius:0 12px 12px 0;border-top:1px solid var(--line-soft);border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);font-size:12.5px;line-height:1.85;color:var(--ink)}
+.py-rec-group{margin-top:28px}
+.py-rec-group h3{font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px}
+.py-rec-list{display:grid;gap:10px}
+.py-rec-card{border:1px solid var(--line-soft);border-radius:14px;background:#fff;padding:15px 17px}
+.py-rec-card.gap{border-color:rgba(197,138,0,.45);background:#fffdf7}
+.py-rec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.py-rec-num{font-family:var(--mono);font-size:10px;color:#8a5a12;font-weight:600}
+.py-rec-ref{font-size:10.5px;color:var(--muted);background:var(--paper-alt);border-radius:999px;padding:2px 9px}
+.py-rec-ref.gap{background:rgba(197,138,0,.14);color:#8a5a12;font-weight:600}
+.py-rec-q{font-size:13.5px;font-weight:500;line-height:1.75;color:var(--ink)}
+.py-rec-opts{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.85;color:var(--muted);list-style:none}
+.py-rec-opts li{margin-left:-18px}
+.py-rec-ans{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-soft);font-size:12px;line-height:1.8;color:var(--muted)}
+.py-rec-ans b{display:block;color:#1d7a4a;font-size:12.5px;margin-bottom:2px}
+.py-rec-ans p{margin:0}
+#pyRecall.hide-ans .py-rec-ans{filter:blur(5px);cursor:pointer;user-select:none}
+#pyRecall.hide-ans .py-rec-card.revealed .py-rec-ans{filter:none}
+
 /* map */
 .pg-map-tools{display:flex;justify-content:flex-end;margin-top:18px}
 .pg-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:11.5px;color:var(--muted)}
@@ -123,4 +143,4 @@
 .course-tabs a:hover{color:var(--ink);border-color:var(--line)}
 .course-tabs a.active{background:var(--ink);border-color:var(--ink);color:#fff}
 .course-tabs ~ .pg-section{padding-top:clamp(34px,4vw,54px);scroll-margin-top:calc(48px + var(--tabs-h,58px) + 10px)}
-@media(max-width:760px){.course-tabs{justify-content:center;flex-wrap:wrap;overflow:visible;gap:5px;padding:7px 12px}.course-tabs a{padding:9px 13px;font-size:13px}}
+@media(max-width:760px){.course-tabs{justify-content:center;flex-wrap:wrap;overflow:visible;gap:5px;padding:7px 12px}.course-tabs a{padding:8px 11px;font-size:12.5px}}

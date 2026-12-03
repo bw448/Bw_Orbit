@@ -29,6 +29,38 @@
     notes.innerHTML = (G.exam.notes || []).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
   }
 
+  /* previous-year recall exam */
+  var recallEl = byId('pyRecall');
+  if (recallEl && G.recall) {
+    var R = G.recall;
+    var groupsHTML = (R.groups || []).map(function (gr) {
+      var cards = (gr.items || []).map(function (it) {
+        var opts = (it.options || []).length
+          ? '<ul class="py-rec-opts">' + it.options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>'
+          : '';
+        return '<article class="py-rec-card' + (it.gap ? ' gap' : '') + '">' +
+          '<div class="py-rec-head"><span class="py-rec-num">第 ' + esc(it.num) + ' 题</span>' +
+          '<span class="py-rec-ref' + (it.gap ? ' gap' : '') + '">' + esc(it.bankRef || '') + '</span></div>' +
+          '<div class="py-rec-q">' + esc(it.q) + '</div>' + opts +
+          '<div class="py-rec-ans"><b>参考答案：' + esc(it.answer) + '</b><p>' + esc(it.explain || '') + '</p></div>' +
+          '</article>';
+      }).join('');
+      return '<div class="py-rec-group"><h3>' + esc(gr.name) + '</h3><div class="py-rec-list">' + cards + '</div></div>';
+    }).join('');
+    recallEl.innerHTML = '<div class="py-rec-banner">' + esc(R.summary || '') + '</div>' + groupsHTML;
+    var toggleBtn = byId('pyRecallToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        var hide = recallEl.classList.toggle('hide-ans');
+        toggleBtn.textContent = hide ? '显示全部答案' : '先遮住答案自测';
+      });
+    }
+    recallEl.addEventListener('click', function (e) {
+      var card = e.target.closest('.py-rec-card');
+      if (card && recallEl.classList.contains('hide-ans')) card.classList.toggle('revealed');
+    });
+  }
+
   /* knowledge map */
   var map = byId('pyMap');
   if (map) {

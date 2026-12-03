@@ -487,13 +487,13 @@ def doc_python():
     types = Counter(q["type"] for q in qs)
     papers = Counter(q["paper"] for q in qs)
 
-    doc = new_doc("Python 地理数据处理与分析 · 期末复习总纲", "大二上 · 599 题题库 ＋ 知识地图")
+    doc = new_doc("Python 地理数据处理与分析 · 期末复习总纲", "大二上 · 599 题题库 ＋ 前一年回忆 22 题 ＋ 知识地图")
     h1(doc, "一、考试说明")
     table(doc, ["题型", "题量", "分值", "说明"],
           [[x["name"], "%d 题" % x["n"], "%d 分" % x["total"], x["note"]] for x in guide["exam"]["items"]])
     para(doc, "总分 %d 分。老师原话：考试题比复习题简单得多；程序设计题会给出逐行提示，基本几行代码。"
               "复习重点是 Matplotlib、Pandas、GeoPandas、类、GDAL 的基本用法。" % guide["exam"]["total"])
-    bullets(doc, guide["exam"].get("notes", [])[:3])
+    bullets(doc, guide["exam"].get("notes", [])[:4])
 
     h1(doc, "二、知识框架")
     for layer in guide["layers"]:
@@ -507,7 +507,7 @@ def doc_python():
     h1(doc, "三、题库结构与覆盖")
     table(doc, ["题型", "题量"], [
         ["单项选择题", types.get("single", 0)],
-        ["多项选择题", types.get("multiple", 0)],
+        ["不定项选择题", types.get("multiple", 0)],
         ["填空题", sum(1 for q in qs if q["section"] == "三、填空题")],
         ["程序代码阅读题", sum(1 for q in qs if q["section"] == "四、程序代码阅读题")],
         ["程序设计题", sum(1 for q in qs if q["section"] == "五、程序设计题")],
@@ -522,17 +522,32 @@ def doc_python():
     para(doc, "注意：Matplotlib 仅约 2 题，GeoPandas、GDAL 基本为 0；这不是题库遗漏，而是十套卷按语言与 OOP 组织。"
               "这三块必须回到课件和 notebook 亲手跑代码。")
 
-    para(doc, "网站新增两个入口：知识地图每个模块的“做这一块”直接进入该主题题集；模拟卷新增“真实结构 100 分卷”（20 单选 + 10 多选 + 10 填空 + 3 代码阅读 + 3 程序设计）。")
+    para(doc, "网站新增两个入口：知识地图每个模块的“做这一块”直接进入该主题题集；模拟卷新增“真实结构 100 分卷”（20 单选 + 10 不定项 + 10 填空 + 3 代码阅读 + 3 程序设计）。")
 
-    h1(doc, "四、复习路线")
+    recall = guide.get("recall")
+    if recall:
+        h1(doc, "四、前一年期末真题回忆版（22 题）")
+        note(doc, recall.get("summary", ""))
+        for grp in recall.get("groups", []):
+            h2(doc, grp["name"])
+            r_rows = []
+            for it in grp.get("items", []):
+                tag = "[盲区·必看] " if it.get("gap") else ""
+                stem = tag + it["q"]
+                if it.get("options"):
+                    stem += " ／ " + "；".join(it["options"])
+                r_rows.append([it["num"], stem, it["answer"], "%s（%s）" % (it.get("explain", ""), it.get("bankRef", ""))])
+            table(doc, ["#", "题目", "答案", "解析与题库比对"], r_rows, widths=[0.9, 7.6, 2.0, 5.0])
+
+    h1(doc, "五、复习路线")
     numbered(doc, [p[1] + "：" + p[2] for p in guide["plan"]])
 
-    h1(doc, "五、原始资料")
+    h1(doc, "六、原始资料")
     table(doc, ["资料", "用途"], [[s[0], s[1]] for s in guide["sources"]])
     para(doc, "原始文件位置：课程资料/Python/原始/（Python地理处理、python(面向对象开发)-BW）。"
-              "题库与十套卷仍在 python.html；知识地图在 python-guide.html。")
+              "题库与十套卷仍在 python.html；知识地图与回忆版在 python-guide.html。")
     sync_note(doc, ["src/python_questions.json", "src/python_guide.json", "src/python_topics.json"],
-              ["python.html", "python-guide.html"])
+              ["python.html", "python-guide.html"], num="七")
     return "Python地理处理复习总纲.docx", doc
 
 
@@ -542,59 +557,92 @@ def doc_arcgis():
     a = load_json("arcgis_bank.json")
     from collections import Counter
     bank_types = Counter(x["type"] for x in a["bank"])
-    doc = new_doc("ArcGIS 空间分析 · 期末复习总纲", "大二上 · GIS 空间分析 · 80 道客观题 ＋ 模板")
+    doc = new_doc("ArcGIS 空间分析 · 期末复习总纲", "大二上 · GIS 空间分析 · %d 道客观题（含不定项）＋ 考前重点 ＋ 模板" % len(a["bank"]))
     h1(doc, "一、考试与复习总览")
     table(doc, ["项目", "内容"], [["网站模块", "arcgis.html"]] + [[x[0], x[1]] for x in a["exam"]])
     para(doc, c.get("intro", ""))
 
-    h1(doc, "二、题库与模板（本次新增）")
+    h1(doc, "二、题库与模板")
     table(doc, ["内容", "数量", "说明"], [
         ["填空题", bank_types.get("fill", 0), "扫描件 25 页，自评"],
-        ["单项选择题", bank_types.get("single", 0), "自动判分"],
+        ["单项选择题", bank_types.get("single", 0), "原扫描件单选，自动判分"],
+        ["不定项专项", bank_types.get("multi", 0), "2026 考前重点（ArcScene/ArcGlobe 等）"],
         ["判断题", bank_types.get("judge", 0), "判断＋改正理由"],
         ["简答题", len(a["short"]), "按点自评"],
-        ["分析题", len(a["analysis"]), "按步骤自评"],
+        ["分析题", len(a["analysis"]), "含气温随海拔变化插值"],
         ["名词解释", len(a["terms"]), "含英文与记忆骨架"],
         ["中英词汇", len(a["vocab"]), "必背 12 条"],
         ["底层算法", len(a["algorithms"]), "文字原理＋注释代码"],
         ["实操流程", len(a["workflows"]), "六个综合实验"],
         ["论述模板", len(a["essay"]["types"]), "三类实验＋五条金句"],
     ])
-    note(doc, "题库来自课程扫描件《一填空题》25 页；答案以原扫描件为准，个别表述保留了原件的写法。")
+    note(doc, "题库主体来自课程扫描件《一填空题》25 页；2026-12 据老师最新通知更新选择题为“不定项选择题”，并补入表面创建与管理、ArcScene vs ArcGlobe 对比及气温随海拔变化插值。")
 
-    h1(doc, "三、章节框架")
+    hi = a.get("highlights")
+    if hi:
+        h1(doc, "三、最新考前重点（2026-12 老师划重点）")
+        note(doc, hi.get("alert", ""))
+        surf = hi.get("surface", {})
+        if surf:
+            h2(doc, surf.get("title", "一、表面创建与管理"))
+            bullets(doc, surf.get("points", []))
+        cmp_d = hi.get("compare", {})
+        if cmp_d:
+            h2(doc, cmp_d.get("title", "二、ArcScene 与 ArcGlobe 功能比较"))
+            bullets(doc, cmp_d.get("summary", []))
+            table(doc, ["功能 / 工具条", "ArcScene", "ArcGlobe"], cmp_d.get("rows", []), widths=[6.8, 3.8, 4.9])
+        a08 = next((x for x in a.get("analysis", []) if x.get("id") == "ag-a08"), None)
+        if a08:
+            h2(doc, "三、" + a08["q"])
+            bullets(doc, a08["answer"])
+            if a08.get("tip"):
+                note(doc, "思路：" + a08["tip"])
+
+    h1(doc, "四、章节框架")
     for i, s in enumerate(c.get("sections", []), 1):
         h2(doc, "%02d %s" % (i, s["title"]))
         bullets(doc, s.get("points", []))
 
-    h1(doc, "四、复习路线")
+    h1(doc, "五、复习路线")
     numbered(doc, [p[1] + "：" + p[2] for p in a["plan"]])
 
-    h1(doc, "五、资料清单")
+    h1(doc, "六、资料清单")
     table(doc, ["资料", "说明", "位置"], [[r[0], r[1], short_loc(r[2])] for r in a["resources"]])
-    para(doc, "题库已在 arcgis.html#quiz；本文件用于打印客观题答案、算法和模板。")
+    para(doc, "题库已在 arcgis.html#quiz；本文件用于打印客观题答案、考前对比表、算法和模板。")
 
-    h1(doc, "六、客观题 80 道（附答案）")
-    para(doc, "填空 30 道：先遮住右列自己写，再对照答案；判断题的“改正”列就是考场要写的理由。")
-    h2(doc, "填空题 30 道")
+    fills = [i for i in a["bank"] if i["type"] == "fill"]
+    singles = [i for i in a["bank"] if i["type"] == "single"]
+    multis = [i for i in a["bank"] if i["type"] == "multi"]
+    judges = [i for i in a["bank"] if i["type"] == "judge"]
+    h1(doc, "七、客观题 %d 道（附答案）" % len(a["bank"]))
+    para(doc, "填空 %d 道：先遮住右列自己写，再对照答案；不定项 %d 道为 2026 新题型专项；判断题的“改正”列就是考场要写的理由。" % (len(fills), len(multis)))
+    h2(doc, "填空题 %d 道" % len(fills))
     rows = []
-    for x in [i for i in a["bank"] if i["type"] == "fill"]:
+    for x in fills:
         rows.append([x["id"].replace("ag-f", ""), x["q"].replace("____", "______"), " / ".join(x["answers"])])
     table(doc, ["#", "题干", "答案"], rows, widths=[1.0, 10.5, 4.0])
-    h2(doc, "单项选择题 20 道")
+    h2(doc, "单项选择题 %d 道" % len(singles))
     rows = []
-    for x in [i for i in a["bank"] if i["type"] == "single"]:
+    for x in singles:
         opts = "；".join("ABCD"[j] + " " + o for j, o in enumerate(x["options"]))
         rows.append([x["id"].replace("ag-s", ""), x["q"] + " ／ " + opts,
                      "ABCD"[x["answer"][0]] if isinstance(x["answer"], list) else "ABCD"[x["answer"]]])
     table(doc, ["#", "题干", "答案"], rows, widths=[1.0, 11.5, 2.0])
-    h2(doc, "判断题 30 道")
+    if multis:
+        h2(doc, "不定项选择题专项 %d 道（2026 新题型重点）" % len(multis))
+        rows = []
+        for x in multis:
+            opts = "；".join("ABCD"[j] + " " + o for j, o in enumerate(x["options"]))
+            ans_str = "".join("ABCD"[k] for k in x["answer"])
+            rows.append([x["id"].replace("ag-m", ""), x["q"] + " ／ " + opts, ans_str, x.get("explain", "")])
+        table(doc, ["#", "题干与选项", "答案", "解析"], rows, widths=[0.9, 8.2, 1.4, 5.0])
+    h2(doc, "判断题 %d 道" % len(judges))
     rows = []
-    for x in [i for i in a["bank"] if i["type"] == "judge"]:
+    for x in judges:
         rows.append([x["id"].replace("ag-j", ""), "对" if x["answer"] else "错", x["q"], x["explain"]])
     table(doc, ["#", "判断", "题干", "改正/解析"], rows, widths=[1.0, 1.2, 7.0, 6.3])
 
-    h1(doc, "七、算法与实操速记")
+    h1(doc, "八、算法与实操速记")
     for algo in a["algorithms"]:
         h2(doc, "算法 · " + algo["title"])
         para(doc, algo["principle"])
@@ -605,7 +653,7 @@ def doc_arcgis():
         numbered(doc, wf["steps"])
         para(doc, "考场写法： " + wf["exam"])
 
-    sync_note(doc, ["src/courses.json", "src/arcgis_bank.json"], ["arcgis.html"], num="八")
+    sync_note(doc, ["src/courses.json", "src/arcgis_bank.json"], ["arcgis.html"], num="九")
     return "ArcGIS空间分析复习总纲.docx", doc
 
 
@@ -657,11 +705,22 @@ def main():
         out_dir = args[idx + 1]
         args = args[:idx] + args[idx + 2:]
     os.makedirs(out_dir, exist_ok=True)
-    if args and args[0] == "remote":
-        fname, doc = doc_remote()
-        path = os.path.join(out_dir, fname)
-        doc.save(path)
-        print("written", path)
+    if args:
+        single_map = {
+            "remote": doc_remote,
+            "python": doc_python,
+            "arcgis": doc_arcgis,
+            "maogai": doc_maogai,
+        }
+        for key in args:
+            fn = single_map.get(key)
+            if not fn:
+                print("unknown target:", key)
+                continue
+            fname, doc = fn()
+            path = os.path.join(out_dir, fname)
+            doc.save(path)
+            print("written", path)
         return
     jobs = [doc_remote(), doc_python(), doc_arcgis(), doc_maogai()]
     jobs.append(doc_course(

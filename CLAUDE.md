@@ -82,13 +82,13 @@ GitHub Pages 从 `main` 根目录构建；push 后等 10—30 秒。
   - `#paper-full-N` 整卷看
   - `assets/papers/`：十套 PDF / Word + 合集
 - Python 知识地图：`python-guide.html`
-  - 考试结构（来自 `考试.txt`）、10 个知识模块、题库主题覆盖、5 天路线
+  - 考试结构（来自 `考试.txt`）、10 个知识模块、题库主题覆盖、5 天路线，以及前一年期末真题回忆版 22 题（`?tab=recall`，含与 599 题库比对及 `gdal.Open()` 盲区提示）
   - 数据：`src/python_guide.json` + `src/python_topics.json`
 - 四个课程模块：
   - `nature-geo.html` 自然地理学
   - `maogai.html` 毛概（1063 题系统题库 + 97 道真题 + 256 条高频考点 + 39 组易混对比）
   - `probability.html` 概率论
-  - `arcgis.html` ArcGIS（80 道客观题 + 18 条名词解释 + 算法/实操/简答/分析/论述）
+  - `arcgis.html` ArcGIS（85 道客观题含不定项专项 + 考前重点 ArcScene/ArcGlobe 16 项对比 + 18 条名词解释 + 算法/实操/简答/8 道分析含气温随海拔插值/论述）
 - 竞赛顶层模块：`competitions.html`（赛事 / 备考 / 技能 / 资料）
 - 电子书：`ebook.html`（5 本教材 + PDF.js 阅读器；全页图片阅读 + 整本压缩版下载）
 - BW有话说：

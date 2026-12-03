@@ -35,6 +35,28 @@
       '<p class="score-note">简答、实验、论述三项为按总分 100 推算的示意值（简答区间 20—25 分），具体以卷面为准。</p>';
   }
 
+  /* latest exam highlights (surface creation + ArcScene vs ArcGlobe) */
+  var hi = byId('agHighlights');
+  if (hi && A.highlights) {
+    var H = A.highlights;
+    var badge = function (val) {
+      var ok = String(val || '').indexOf('不支持') !== 0;
+      return '<span class="ag-cmp-pill ' + (ok ? 'yes' : 'no') + '">' + esc(val) + '</span>';
+    };
+    var rowsHTML = ((H.compare && H.compare.rows) || []).map(function (r) {
+      return '<tr><td>' + esc(r[0]) + '</td><td>' + badge(r[1]) + '</td><td>' + badge(r[2]) + '</td></tr>';
+    }).join('');
+    hi.innerHTML =
+      '<div class="ag-hi-alert"><b>考试变动</b><span>' + esc(H.alert || '') + '</span></div>' +
+      '<div class="ag-hi-card"><div class="essay-k">' + esc(H.surface.title) + '</div>' +
+      '<ul class="ag-hi-list">' + (H.surface.points || []).map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('') + '</ul>' +
+      '<div class="ag-hi-links"><a href="?tab=qa">去看分析题 08：气温随海拔变化插值完整步骤 ›</a><a href="?tab=quiz">去做 6 道最新不定项专项题 ›</a></div></div>' +
+      '<div class="ag-hi-card"><div class="essay-k">' + esc(H.compare.title) + '</div>' +
+      '<ul class="ag-hi-summary">' + ((H.compare && H.compare.summary) || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+      '<div class="ag-cmp-wrap"><table class="ag-cmp-table"><thead><tr><th>功能 / 工具条</th><th>ArcScene</th><th>ArcGlobe</th></tr></thead><tbody>' +
+      rowsHTML + '</tbody></table></div></div>';
+  }
+
   /* quiz */
   if (byId('agQuiz') && window.OrbitQuiz) {
     window.OrbitQuiz.mount(byId('agQuiz'), { id: 'arcgis', items: A.bank, perPage: 8 });

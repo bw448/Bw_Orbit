@@ -777,7 +777,7 @@ def build_python():
     doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
         ("科目", "Python 地理数据处理与分析 · 大二上"),
         ("适用", "期末复习 / 代码阅读 / 程序设计"),
-        ("数据", "Orbit python.html + python-guide.html；599 题；考试.txt"),
+        ("数据", "Orbit python.html + python-guide.html；前一年回忆 22 题；599 题；考试.txt"),
         ("版本", "v1.0 · " + C.TODAY),
     ], meta["running"])
     part_exam(doc, C.PY_EXAM)
@@ -815,12 +815,28 @@ def build_python():
         h3(doc, title)
         code(doc, snippet, size=7.5)
 
+    recall = guide.get("recall")
+    if recall:
+        h1(doc, "第四部分 前一年期末真题回忆版（22 题）")
+        callout(doc, "与 10 套 599 题库比对结论", [recall.get("summary", "")], accent=meta["accent"], size=9.0)
+        for grp in recall.get("groups", []):
+            h2(doc, grp["name"])
+            for it in grp.get("items", []):
+                tag = "【题库未覆盖·必看】" if it.get("gap") else ""
+                p(doc, "%s第 %s 题. %s" % (tag, it["num"], it["q"]), size=9.2, bold=True, space_after=1.5)
+                if it.get("options"):
+                    for opt in it["options"]:
+                        p(doc, "    " + opt, size=8.6, space_after=1)
+                p(doc, "参考答案：%s    （%s）" % (it["answer"], it.get("bankRef", "")), size=8.6, color=INK, space_after=1)
+                if it.get("explain"):
+                    p(doc, "解析：" + it["explain"], size=8.4, color=MUTED, space_after=4)
+
     qs = load("python_questions.json")
-    h1(doc, "第四部分 599 题库（按题型）")
+    h1(doc, "第五部分 599 题库（按题型）")
     p(doc, "单选/多选只列题干、选项与答案；填空/代码阅读/程序设计给参考答案和精简解析。"
            "完整交互、错题本与整卷模式在 python.html。", size=9.4)
     for sec, label in (("一、单项选择题", "一、单项选择题（300 题）"),
-                       ("二、不定项选择题", "二、多项选择题（原卷称不定项，150 题）"),
+                       ("二、不定项选择题", "二、不定项选择题（150 题）"),
                        ("三、填空题", "三、填空题（50 题）"),
                        ("四、程序代码阅读题", "四、程序代码阅读题（50 题）"),
                        ("五、程序设计题", "五、程序设计题（49 题）")):
@@ -836,23 +852,39 @@ def build_python():
             else:
                 short_q(doc, i, q, size=8.5)
 
-    part_checklist(doc, "第五部分 考前清单", C.PY_CHECKLIST, meta["accent"])
+    part_checklist(doc, "第六部分 考前清单", C.PY_CHECKLIST, meta["accent"])
     return meta, doc
 
 
 # ---------------------------------------------------------------------------
 def build_arcgis():
     meta = C.AG_META
+    a = load("arcgis_bank.json")
     doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
         ("科目", "ArcGIS 空间分析 · 大二上"),
-        ("适用", "期末复习 / 算法 / 实操流程"),
-        ("数据", "Orbit arcgis.html；79 道客观题；18 个名词；4 个算法；6 个实操"),
-        ("版本", "v1.0 · " + C.TODAY),
+        ("适用", "期末复习 / 不定项专项 / 算法 / 实操流程"),
+        ("数据", "Orbit arcgis.html；%d 道客观题（含不定项）；18 名词；4 算法；6 实操；%d 分析" % (len(a["bank"]), len(a["analysis"]))),
+        ("版本", "v1.1 · " + C.TODAY),
     ], meta["running"])
     part_exam(doc, C.AG_EXAM)
 
-    h1(doc, "第二部分 PPT 分章要点")
-    p(doc, "按老师 PPT 的章节顺序，把可能直接出名词解释、简答、判断和实验题的内容写成正文。", size=9.4)
+    h1(doc, "第二部分 最新考前重点与 PPT 分章要点")
+    hi = a.get("highlights")
+    if hi:
+        callout(doc, hi.get("title", "最新考前重点"), [hi.get("alert", "")], accent=meta["accent"], size=9.1)
+        surf = hi.get("surface", {})
+        if surf:
+            h2(doc, surf.get("title", "一、表面创建与管理"))
+            bullets(doc, surf.get("points", []), size=9.0)
+        cmp_d = hi.get("compare", {})
+        if cmp_d:
+            h2(doc, cmp_d.get("title", "二、ArcScene 与 ArcGlobe 功能比较"))
+            bullets(doc, cmp_d.get("summary", []), size=8.9)
+            table(doc, ["功能 / 工具条", "ArcScene", "ArcGlobe"], cmp_d.get("rows", []),
+                  widths=[7.2, 4.2, 5.6], size=8.1)
+
+    h2(doc, "PPT 分章主线（第 1、2、6、7、8、9、10 章）")
+    p(doc, "按老师 PPT 的章节顺序，把可能直接出名词解释、不定项、简答、判断和实验题的内容写成正文。", size=9.2)
     h3(doc, "第 1 章 ArcGIS 概述")
     bullets(doc, [
         "ArcGIS 是制图、分析、数据管理和开发平台；支持 shapefile、文件地理数据库、CAD、栅格，以及 SQL Server、Oracle、PostgreSQL 等企业库和大数据/云存储。",
@@ -896,7 +928,6 @@ def build_arcgis():
         "地统计分析：空间统计的分支，关注空间变异性和结构性，以半变异函数为基本工具；常用空间自相关、半变异函数拟合、克里格插值、空间预测。",
     ], size=9.0)
 
-    a = load("arcgis_bank.json")
     h1(doc, "第三部分 名词解释：18 个必背 + 12 条中英词汇", page_break=False)
     p(doc, "按“英文全称 → 中文定义 → 核心特征”写；下面每条都给了记忆骨架。", size=9.4)
     note(doc, "前 6 条（地理配准、矢量数据、空间分析、DEM、专题图、投影变换）来自扫描件“应急提分版”标准答法；"
@@ -948,27 +979,36 @@ def build_arcgis():
             bullets(doc, wf["notes"], size=8.8)
         p(doc, "考场写法：" + wf["exam"], size=9.1)
 
-    h1(doc, "第六部分 79 道客观题（附答案）", page_break=False)
+    h1(doc, "第六部分 %d 道客观题（附答案）" % len(a["bank"]), page_break=False)
     note(doc, "口径说明：f17/f18 的“缓冲/叠置/网络”是教材三分法；老师 PPT 第 7 章按“邻域分析、叠置分析、网络分析、追踪分析”四类。两种口径都能解释，考试遇到分类题以老师 PPT/题目为准。", size=8.4)
-    h2(doc, "一、填空题 30 道")
     fill = [x for x in a["bank"] if x["type"] == "fill"]
+    h2(doc, "一、填空题 %d 道" % len(fill))
     table(doc, ["#", "题干", "答案"],
           [[str(i), x["q"].replace("____", "______"), " / ".join(x["answers"])] for i, x in enumerate(fill, 1)],
           widths=[1.0, 10.6, 5.4], size=7.9)
-    h2(doc, "二、单项选择题 20 道")
     singles = [x for x in a["bank"] if x["type"] == "single"]
+    h2(doc, "二、单项选择题 %d 道（原扫描件单选）" % len(singles))
     rows = []
     for i, x in enumerate(singles, 1):
         opts = "；".join("ABCD"[j] + ". " + o for j, o in enumerate(x["options"]))
         rows.append([str(i), x["q"] + " ／ " + opts, "ABCD"[x["answer"]]])
     table(doc, ["#", "题干", "答案"], rows, widths=[1.0, 13.6, 2.4], size=7.7)
-    h2(doc, "三、判断题 29 道")
+    multis = [x for x in a["bank"] if x["type"] == "multi"]
+    if multis:
+        h2(doc, "三、不定项选择题专项 %d 道（2026 新题型重点）" % len(multis))
+        rows = []
+        for i, x in enumerate(multis, 1):
+            opts = "；".join("ABCD"[j] + ". " + o for j, o in enumerate(x["options"]))
+            ans_str = "".join("ABCD"[k] for k in x["answer"])
+            rows.append([str(i), x["q"] + " ／ " + opts, ans_str, x.get("explain", "")])
+        table(doc, ["#", "题干与选项", "答案", "解析"], rows, widths=[0.8, 8.8, 1.4, 6.0], size=7.6)
     judges = [x for x in a["bank"] if x["type"] == "judge"]
+    h2(doc, "四、判断题 %d 道" % len(judges))
     rows = [[str(i), "对" if x["answer"] else "错", x["q"], x.get("explain", "")]
             for i, x in enumerate(judges, 1)]
     table(doc, ["#", "判断", "题干", "改正/解析"], rows, widths=[1.0, 1.2, 7.0, 7.8], size=7.6)
 
-    h1(doc, "第七部分 简答题 10 道 + 分析题 7 道")
+    h1(doc, "第七部分 简答题 %d 道 + 分析题 %d 道" % (len(a["short"]), len(a["analysis"])))
     for x in a["short"]:
         h3(doc, x["q"])
         bullets(doc, x["answer"], size=9.0)
