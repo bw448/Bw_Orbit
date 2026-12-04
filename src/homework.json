@@ -708,7 +708,7 @@
     },
     {
      "type": "p",
-     "text": "Rayleigh scatter is common when radiation interacts with atmospheric molecules (gas molecules) and other tiny particles (aerosols) that are much smaller in diameter that the wavelength of the interacting radiation."
+     "text": "Rayleigh scatter is common when radiation interacts with atmospheric molecules (gas molecules) and other tiny particles (aerosols) that are much smaller in diameter than the wavelength of the interacting radiation."
     },
     {
      "type": "q",
@@ -724,7 +724,7 @@
     },
     {
      "type": "p",
-     "text": "The sunlight transmission through the atmosphere is effected by absorption and scattering of atmospheric molecules and aerosols. This reduction of the sunlight's intensity is called extinction."
+     "text": "The sunlight transmission through the atmosphere is affected by absorption and scattering of atmospheric molecules and aerosols. This reduction of the sunlight's intensity is called extinction."
     },
     {
      "type": "q",
