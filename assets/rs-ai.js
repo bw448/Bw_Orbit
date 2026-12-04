@@ -479,8 +479,12 @@
       var g = G[Number(b.getAttribute('data-gi'))];
       if (g) openTerm(g);
     });
+    if (window.URLSearchParams) {
+      var initCh = new URLSearchParams(location.search).get('gch');
+      if (initCh) state.gCh = String(initCh);
+    }
     renderGList();
-    if (count) count.textContent = G.length + ' 条 · 中英对照';
+    if (count && state.gCh === 'all') count.textContent = G.length + ' 条 · 中英对照';
   }
   function renderGList() {
     var list = document.getElementById('glossaryList');
@@ -499,7 +503,8 @@
         return '<button type="button" class="rs-gterm" data-gi="' + x.i + '">' +
           '<span class="zh">' + esc(x.g.zh) + '</span>' +
           '<span class="en">' + esc(x.g.en) + '</span>' +
-          '<span class="def">' + esc(x.g.def) + '</span>' +
+          '<span class="defs"><span class="zhdef">' + esc(x.g.zhDef || '') + '</span>' +
+          '<span class="def">' + esc(x.g.def || '') + '</span></span>' +
           '<span class="ch">' + esc(String(x.g.ch).padStart(2, '0')) + '</span></button>';
       }).join('');
     }
@@ -518,12 +523,18 @@
   }
   function glossaryFor(ch) {
     if (!document.getElementById('glossary')) return;
+    state.gQ = '';
+    var search = document.getElementById('glossarySearch');
+    if (search) search.value = '';
     if (location.hash !== '#glossary') location.hash = '#glossary';
+    if (window.ORBIT_SHOW_TAB) window.ORBIT_SHOW_TAB('glossary');
+    filterGlossary(ch);
     setTimeout(function () {
+      if (window.ORBIT_SHOW_TAB) window.ORBIT_SHOW_TAB('glossary');
       filterGlossary(ch);
       var s = document.getElementById('glossary');
       if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 120);
+    }, 80);
   }
   function openTerm(g) {
     if (!g) return;

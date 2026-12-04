@@ -37,31 +37,63 @@
     }).join('');
     main.insertBefore(nav, main.firstChild);
   }
-  // Mark the active tab (the markup is static so there is no layout shift).
-  Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
-    var href = a.getAttribute('href') || '';
-    a.classList.toggle('active', href === '?tab=' + active.id);
-  });
   function syncTabsHeight() {
     var h = nav.offsetHeight || 52;
     document.documentElement.style.setProperty('--tabs-h', h + 'px');
   }
-  syncTabsHeight();
   window.addEventListener('resize', syncTabsHeight);
-
 
   var sections = Array.prototype.filter.call(main.children, function (el) {
     return el.tagName === 'SECTION';
   });
-  sections.forEach(function (sec) {
-    if (!sec.id) return;
-    sec.hidden = active.sections.indexOf(sec.id) < 0;
-  });
-
   var hero = document.querySelector('.course-hero, .comp-hero, .pg-hero, .hero');
-  if (hero) hero.hidden = !active.hero;
   var marquee = document.querySelector('.marquee');
-  if (marquee) marquee.hidden = !active.hero;
+
+  function applyTab(tab, syncUrl) {
+    if (!tab) return;
+    active = tab;
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      var href = a.getAttribute('href') || '';
+      a.classList.toggle('active', href === '?tab=' + active.id);
+    });
+    sections.forEach(function (sec) {
+      if (!sec.id) return;
+      sec.hidden = active.sections.indexOf(sec.id) < 0;
+    });
+    if (hero) hero.hidden = !active.hero;
+    if (marquee) marquee.hidden = !active.hero;
+    syncTabsHeight();
+    if (syncUrl && window.history && history.replaceState) {
+      try {
+        var next = new URLSearchParams(location.search);
+        next.set('tab', active.id);
+        history.replaceState(null, '', '?' + next.toString() + (location.hash || ''));
+      } catch (_) {}
+    }
+  }
+
+  function findTab(id) {
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].id === id) return tabs[j];
+    }
+    return null;
+  }
+
+  applyTab(active, false);
+
+  window.ORBIT_SHOW_TAB = function (id) {
+    var t = findTab(id) || tabForSection(id);
+    if (t) applyTab(t, true);
+    return t;
+  };
+
+  window.addEventListener('hashchange', function () {
+    var h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (h && (!active.sections || active.sections.indexOf(h) < 0)) {
+      var t = tabForSection(h);
+      if (t) applyTab(t, true);
+    }
+  });
 
   if (hash) {
     setTimeout(function () {

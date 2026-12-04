@@ -14,7 +14,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="assets/orbit.css">
 <link rel="stylesheet" href="assets/apple.css?v=2">
-<link rel="stylesheet" href="assets/rs-ai.css?v=6">
+<link rel="stylesheet" href="assets/rs-ai.css?v=7">
 <link rel="stylesheet" href="assets/rs-appendix.css?v=3">
 <link rel="stylesheet" href="assets/notes.css">
 <link rel="stylesheet" href="assets/study.css">
@@ -618,7 +618,7 @@ function showNotes(){
       '<div class="note-points">' + pts +
       '<div class="note-actions"><a href="#chapter-' + n.id + '">去看本章知识脉络 →</a>' +
       '<a href="#practice-' + n.id + '">去做本章题 →</a>' +
-      '<a href="#glossary" onclick="setTimeout(function(){RSAI.glossaryFor(' + n.id + ')},80);return true;">查本章术语 →</a></div></div></details>';
+      '<a href="?tab=glossary&gch=' + n.id + '#glossary" onclick="RSAI.glossaryFor(' + n.id + ');return false;">查本章术语 →</a></div></div></details>';
   }).join('');
   showView(
     '<div class="notes-head"><div class="eyebrow">LECTURE NOTES · SUPPLEMENT</div>' +
@@ -1134,7 +1134,7 @@ boot();
 <script src="assets/glossary.js?v=5"></script>
 <script src="assets/rs-appendix-data.js?v=2"></script>
 <script src="assets/rs-appendix.js?v=6"></script>
-<script src="assets/rs-ai.js?v=9"></script>
+<script src="assets/rs-ai.js?v=10"></script>
 <script src="assets/study.js?v=3"></script>
 
 <script>window.ORBIT_TABS = {course:'遥感', tabs:[
@@ -1144,7 +1144,7 @@ boot();
   {id:'glossary', label:'术语', sections:['glossary']},
   {id:'appendix', label:'附录', sections:['appendix']}
 ]};</script>
-<script src="assets/course-tabs.js"></script>
+<script src="assets/course-tabs.js?v=2"></script>
 <script src="assets/pwa.js" defer></script>
 </body>
 </html>
