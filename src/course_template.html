@@ -52,7 +52,7 @@
         <div class="course-actions">
           <a class="btn-primary" href="?tab=practice">开始刷题</a>
           <a class="course-back" href="assets/handbooks/__HANDBOOK__" download>复习手册 PDF <span>↓</span></a>
-          <a class="course-back" href="#sections">看重点 <span>↗</span></a>
+          <a class="course-back" href="?tab=sections">看重点 <span>↗</span></a>
           <a class="course-back" href="sem2-1.html">返回大二上 <span>↗</span></a>
         </div>
       </div>
@@ -85,7 +85,6 @@
         <p class="section-lede">__PRACTICE_DESC__</p>
       </div>
       <div class="quiz-shell" id="courseQuiz"></div>
-      <p class="course-download-note">手机下载：点“打开 / 下载”。如果没反应，长按按钮选择“在新标签页打开”；PDF 较大时建议连 Wi-Fi。</p>
       <p class="course-copyright">__PRACTICE_NOTE__</p>
     </div>
   </section>
@@ -117,6 +116,7 @@
         <p class="section-lede">不用把所有文件都打开。下面的资料按用途排好：教材、重点、真题、PPT 和实操。</p>
       </div>
       <div class="resource-grid" id="courseResources"></div>
+      <p class="course-download-note">手机下载：点“打开 / 下载”。如果没反应，长按按钮选择“在新标签页打开”；PDF 较大时建议连 Wi-Fi。</p>
       <p class="course-copyright">资料来自课程与老师复习材料，版权归原作者/出版社；仅用于个人复习，请勿商业传播。</p>
       <div class="course-related" id="courseLinks"></div>
     </div>
@@ -132,7 +132,7 @@
 
 <script>window.COURSE = __COURSE__;</script>
 <script>window.COURSE_BANK = __COURSE_BANK__;</script>
-<script src="assets/quiz.js?v=12"></script>
+<script src="assets/quiz.js?v=13"></script>
 <script src="assets/course.js"></script>
 <script src="assets/course-ai.js?v=3" defer></script>
 <script>window.ORBIT_TABS = {course:'__TITLE__', tabs:[
@@ -141,5 +141,5 @@
   {id:'sections', label:'重点内容', sections:['sections']},
   {id:'resources', label:'资料', sections:['resources']}
 ]};</script>
-<script src="assets/course-tabs.js"></script>
+<script src="assets/course-tabs.js?v=3"></script>
 <script src="assets/pwa.js" defer></script>

@@ -97,6 +97,24 @@ def check_maogai():
             if not x.get("q") or not x.get("points"):
                 err("maogai_essay %s missing q/points" % x.get("id"))
         print("maogai essays:", len(e.get("items", [])), "items")
+    m = load("maogai_materials.json")
+    if m:
+        rds = m.get("readings", [])
+        cases = m.get("cases", [])
+        if not rds or not cases:
+            err("maogai_materials missing readings/cases")
+        for ch in rds:
+            for it in ch.get("items", []):
+                if not it.get("title") or not it.get("excerpts"):
+                    err("maogai_materials reading %s missing title/excerpts" % it.get("id"))
+        for c in cases:
+            if not c.get("materials") or not c.get("questions"):
+                err("maogai_materials case %s missing materials/questions" % c.get("id"))
+            for q in c.get("questions", []):
+                if not q.get("q") or not q.get("points"):
+                    err("maogai_materials case %s bad question" % c.get("id"))
+        lit_n = sum(len(ch.get("items", [])) for ch in rds)
+        print("maogai materials:", lit_n, "readings,", len(cases), "cases")
 
 
 def check_course_bank(name):

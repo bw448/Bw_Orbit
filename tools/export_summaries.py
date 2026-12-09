@@ -487,7 +487,8 @@ def doc_maogai():
         ["合计可刷", meta["total"] + 100, "网站已上线", "系统题库 1065 ＋ 真题 100；单选自动判分，多选少选/错选不得分"],
     ])
     note(doc, "原资料个别题目有错字或答案争议；遇到与教材、课后题不一致的，以教材和课后题为准。")
-    para(doc, "网站另提供《大题背诵版》118 题（核心篇 47 ＋ 后半篇 71），按得分点折叠展示；本文件不重复全文，只保留章节框架和高频考点。")
+    para(doc, "2026 期末最新结构：20 单选（20 分，无多选）+ 5 简答（50 分）+ 1 材料分析（预计 30 分）；第五章不作为考点，老师建议读教材课后阅读文献备战材料分析题，作答要求“工整、关键词、清晰、多写点”。")
+    para(doc, "网站另提供《大题背诵版》118 题（maogai.html?tab=essay，默认隐藏不考的第五章）以及《课后阅读文献（31+5 篇）与材料分析题实战（2 道真题 + 8 道 30 分仿真题）》（maogai.html?tab=materials）。")
 
     h1(doc, "三、高频考点（★ 优先）")
     para(doc, "从《毛概选择题专项》整理出 %d 条考点，其中 ★ 高频 %d 条。背法：先记冒号前的关键词，再记冒号后的关键术语。" %
@@ -519,7 +520,7 @@ def doc_maogai():
     h1(doc, "七、资料清单")
     table(doc, ["资料", "说明", "位置"], [[r[0], r[1], short_loc(r[2])] for r in c.get("resources", [])])
     para(doc, "网站内提供系统题库 1065 道、真题 100 道、高频考点 256 条和易混对比 39 组；PDF 资料用于看解析和打印。")
-    sync_note(doc, ["src/courses.json", "src/maogai_bank.json", "src/maogai_special.json"], ["maogai.html"], num="八")
+    sync_note(doc, ["src/courses.json", "src/maogai_bank.json", "src/maogai_special.json", "src/maogai_materials.json"], ["maogai.html"], num="八")
     return "毛概复习总纲.docx", doc
 
 

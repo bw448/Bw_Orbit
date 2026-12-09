@@ -637,9 +637,9 @@ def build_maogai():
     meta = C.MAOGAI_META
     doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
         ("科目", "毛泽东思想和中国特色社会主义理论体系概论 · 大二上"),
-        ("适用", "期末复习 / 大题背诵 / 选择题"),
-        ("数据", "Orbit maogai.html；118 道大题；256 条考点；97 道真题；39 组易混"),
-        ("版本", "v1.0 · " + C.TODAY),
+        ("2026 题型", "20 单选（20 分无多选）+ 5 简答（50 分）+ 1 材料分析（预计 30 分）；第五章不考"),
+        ("数据", "Orbit maogai.html；31 篇考纲课后文献；10 道材料题；118 道大题；256 条考点；97 道真题"),
+        ("版本", "v2.0 · 2026-12-09"),
     ], meta["running"])
     part_exam(doc, C.MAOGAI_EXAM)
 
@@ -691,15 +691,43 @@ def build_maogai():
         if item.get("tip"):
             note(doc, "提示：" + clean(item["tip"], 300))
 
+    materials = load("maogai_materials.json")
+    h1(doc, "第四部分 课后阅读文献精读与材料分析题实战（31 篇 + 10 题）")
+    p(doc, "2026 最新通知：1 道材料分析题预计 30 分，老师重点建议读 2023 版教材课后阅读书目。本节先收录考纲内 7 章全部 31 篇课后阅读文献精读（已跳过不考的第五章），再给 2 道本校真题 + 8 道 30 分规格课后文献仿真材料分析题。", size=9.2)
+    h2(doc, "一、教材课后阅读书目精读（考纲 7 章 · 31 篇）")
+    for ch in materials.get("readings", []):
+        if ch.get("skip"):
+            continue
+        h3(doc, "%s（教材 P.%s）" % (ch.get("chapter", ""), ch.get("bookPage", "")))
+        for idx, it in enumerate(ch.get("items", []), 1):
+            p(doc, "**%d. %s**（%s）" % (idx, it.get("title", ""), it.get("time", "")), size=9.1, space_after=1.5)
+            p(doc, "主旨：%s" % it.get("core", ""), size=8.8, space_after=1.5)
+            for ex in it.get("excerpts", []):
+                p(doc, "%s：%s" % (ex.get("label", "摘录"), ex.get("text", "")), size=8.7, space_after=1.5)
+            if it.get("keywords"):
+                note(doc, "高频关键词：" + " / ".join(it["keywords"]), size=8.4)
+    h2(doc, "二、材料分析题实战（2 道真题 + 8 道 30 分课后文献仿真）")
+    for idx, c in enumerate(materials.get("cases", []), 1):
+        h3(doc, "%02d. [%s · %s] %s" % (idx, c.get("year", ""), c.get("score", ""), c.get("title", "")))
+        if c.get("relatedLit"):
+            note(doc, "对应课后文献：" + "；".join(c["relatedLit"]), size=8.4)
+        for m in c.get("materials", []):
+            p(doc, "**%s**：%s" % (m.get("label", "材料"), m.get("text", "")), size=8.8, space_after=2)
+        for q in c.get("questions", []):
+            p(doc, "**%s**" % q.get("q", ""), size=9.0, space_after=1.5)
+            bullets(doc, q.get("points", []), size=8.7)
+        if c.get("tip"):
+            note(doc, "审题与踩分提示：" + c["tip"], size=8.4)
+
     special = load("maogai_special.json")
-    h1(doc, "第四部分 256 条高频考点（★ 优先）")
-    p(doc, "背法：先记冒号前的关键词，再记冒号后的关键术语；★ 的至少过三遍。", size=9.4)
+    h1(doc, "第五部分 256 条高频考点与 39 组易混（★ 优先）")
+    p(doc, "背法：先记冒号前的关键词，再记冒号后的关键术语；★ 的至少过三遍。第五章今年不考，阅读时可跳过。", size=9.4)
     cur = None
     for pt in special["points"]:
         ch = pt.get("chapter", "")
         if ch != cur:
             cur = ch
-            h2(doc, ch)
+            h2(doc, ch + ("（今年不考）" if "第五章" in ch else ""))
         mark = "★ " if pt.get("star") else ""
         p(doc, "%s**%s**：%s" % (mark, pt.get("keyword", ""), pt.get("text", "")), size=9.0, space_after=2.5)
 
@@ -708,8 +736,8 @@ def build_maogai():
           [[x["a"], x["b"], x["diff"]] for x in special["confusions"]],
           widths=[4.2, 4.2, 8.6], size=8.3)
 
-    h1(doc, "第五部分 97 道真题选择题（2024/2025）")
-    p(doc, "先做 2025，再做 2024；多选题少选/错选不得分。", size=9.4)
+    h1(doc, "第六部分 97 道真题选择题（2024/2025 · 今年专看单选）")
+    p(doc, "今年只考 20 道单选（无多选），优先刷 2025 与 2024 历年单选真题。", size=9.4)
     real = load("maogai_special.json")["real"]
     for src, label in (("2025真题", "2025 年真题（47 题）"), ("2024真题", "2024 年真题（50 题）")):
         items = [x for x in real if x.get("source") == src]
@@ -721,7 +749,7 @@ def build_maogai():
         for i, q in enumerate(items, 1):
             mcq(doc, i, q, size=8.6)
 
-    h1(doc, "第六部分 选择题强化 300 道")
+    h1(doc, "第七部分 选择题强化 300 道（优先刷单选）")
     note(doc, "本节从 1063 道题库中选取，已去掉与前面 97 道真题重复的题；答案在题后。期末补充部分保留旧教材章节编号（第十章—第十五章），作为补充；2023 版教材以导论—第八章为准。", size=8.6)
     bank = load("maogai_bank.json")["items"]
     real = load("maogai_special.json")["real"]
@@ -761,7 +789,7 @@ def build_maogai():
                 n += 1
                 mcq_compact(doc, n, x)
 
-    h1(doc, "第七部分 答题模板与考前清单")
+    h1(doc, "第八部分 答题模板与考前清单")
     for title, items in C.MAOGAI_TEMPLATES:
         h2(doc, title)
         bullets(doc, items, size=9.2)

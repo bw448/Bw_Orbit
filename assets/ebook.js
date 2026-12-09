@@ -135,12 +135,13 @@
     loading.innerHTML = '<span>' + esc(text) + '</span>';
   }
 
-  function openBook(id) {
+  function openBook(id, initPage) {
     book = books.filter(function (b) { return b.id === id; })[0];
     if (!book) return;
     loadToken++;
-    pageNum = 1; zoom = 1;
-    if (pageJump) { pageJump.max = book.pages; pageJump.value = 1; pageJump.placeholder = '1—' + book.pages; }
+    pageNum = (initPage && isFinite(initPage)) ? Math.max(1, Math.min(book.pages, initPage)) : 1;
+    zoom = 1;
+    if (pageJump) { pageJump.max = book.pages; pageJump.value = pageNum; pageJump.placeholder = '1—' + book.pages; }
     reader.hidden = false;
     document.body.classList.add('reader-open');
     titleEl.textContent = book.title;
@@ -235,6 +236,9 @@
 
   renderCards();
   if (location.hash && location.hash.indexOf('#read-') === 0) {
-    openBook(location.hash.slice(6));
+    var raw = location.hash.slice(6);
+    var pm = raw.match(/^(.+)-p(\d+)$/);
+    if (pm) openBook(pm[1], parseInt(pm[2], 10));
+    else openBook(raw);
   }
 })();

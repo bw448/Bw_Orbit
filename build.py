@@ -121,6 +121,7 @@ def build_maogai():
     bank = json.load(open(os.path.join(ROOT, "src", "maogai_bank.json"), encoding="utf-8"))
     special = json.load(open(os.path.join(ROOT, "src", "maogai_special.json"), encoding="utf-8"))
     essay = json.load(open(os.path.join(ROOT, "src", "maogai_essay.json"), encoding="utf-8"))
+    materials = json.load(open(os.path.join(ROOT, "src", "maogai_materials.json"), encoding="utf-8"))
     for key, val in {
         "__TITLE__": course["title"],
         "__TAG__": course["tag"],
@@ -130,13 +131,14 @@ def build_maogai():
         "__INTRO__": course["intro"],
         "__NOTICE__": course["notice"],
         "__ACCENT__": course["accent"],
-        "__DESC__": "%s 大二上复习模块：考试重点、章节勾画与资料。Orbit 地信学习站。" % course["title"],
+        "__DESC__": "%s 大二上复习模块：最新期末题型、课后文献精读、材料分析题、大题背诵与题库。Orbit 地信学习站。" % course["title"],
     }.items():
         tpl = tpl.replace(key, val)
     tpl = tpl.replace("__COURSE__", js_json(course))
     tpl = tpl.replace("__MAOGAI_BANK__", js_json(bank))
     tpl = tpl.replace("__MAOGAI_SPECIAL__", js_json(special))
     tpl = tpl.replace("__MAOGAI_ESSAY__", js_json(essay))
+    tpl = tpl.replace("__MAOGAI_MATERIALS__", js_json(materials))
     html = wrap(tpl)
     out = os.path.join(ROOT, "maogai.html")
     open(out, "w", encoding="utf-8").write(html)

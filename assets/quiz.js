@@ -470,7 +470,7 @@
       }
 
       if (e.target.closest('.qreveal')) {
-        mark(it, false, { revealed: true, a: it.type === 'judge' ? (it.answer ? false : true) : (s.a || []) });
+        mark(it, false, { revealed: true, a: it.type === 'judge' ? null : (s.a || []) });
         render();
       }
     });
@@ -539,6 +539,10 @@
             Array.prototype.forEach.call(root.querySelectorAll('[data-type]'), function (b) {
               b.classList.toggle('on', b.dataset.type === 'all');
             });
+            ['wrong', 'marked', 'due'].forEach(function (k) {
+              var btn = root.querySelector('[data-act="' + k + '"]');
+              if (btn) { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); }
+            });
             var srcSel = root.querySelector('.quiz-source'); if (srcSel) srcSel.value = '';
             var chSel = root.querySelector('.quiz-chapter'); if (chSel) chSel.value = '';
             var srch = root.querySelector('.quiz-search input'); if (srch) srch.value = '';
@@ -582,7 +586,7 @@
         var qa = qw.dataset.qw;
         if (qa === 'retry') {
           filter.type = 'all'; filter.chapter = ''; filter.source = ''; filter.q = '';
-          filter.wrong = true; filter.due = false; filter.marked = false;
+          filter.wrong = true; filter.due = false; filter.marked = false; filter.random = false;
           shown = perPage;
           Array.prototype.forEach.call(root.querySelectorAll('[data-type]'), function (b) {
             b.classList.toggle('on', b.dataset.type === 'all');
@@ -590,6 +594,7 @@
           var src = root.querySelector('.quiz-source'); if (src) src.value = '';
           var ch = root.querySelector('.quiz-chapter'); if (ch) ch.value = '';
           var srch = root.querySelector('.quiz-search input'); if (srch) srch.value = '';
+          var rndB = root.querySelector('[data-act="random20"]'); if (rndB) { rndB.classList.remove('on'); rndB.setAttribute('aria-pressed', 'false'); }
           var dueB = root.querySelector('[data-act="due"]'); if (dueB) { dueB.classList.remove('on'); dueB.setAttribute('aria-pressed', 'false'); }
           var markB = root.querySelector('[data-act="marked"]'); if (markB) { markB.classList.remove('on'); markB.setAttribute('aria-pressed', 'false'); }
           var wbB = root.querySelector('[data-act="wrong"]'); if (wbB) { wbB.classList.add('on'); wbB.setAttribute('aria-pressed', 'true'); }
@@ -597,7 +602,8 @@
           render();
           listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else if (qa === 'due') {
-          filter.wrong = false; filter.due = true; filter.marked = false;
+          filter.wrong = false; filter.due = true; filter.marked = false; filter.random = false;
+          var rndD = root.querySelector('[data-act="random20"]'); if (rndD) { rndD.classList.remove('on'); rndD.setAttribute('aria-pressed', 'false'); }
           var wbD = root.querySelector('[data-act="wrong"]'); if (wbD) { wbD.classList.remove('on'); wbD.setAttribute('aria-pressed', 'false'); }
           var dueD = root.querySelector('[data-act="due"]'); if (dueD) { dueD.classList.add('on'); dueD.setAttribute('aria-pressed', 'true'); }
           markRedo(dueItems());
@@ -633,9 +639,14 @@
       }
       var qwch = e.target.closest('[data-qw-chapter]');
       if (qwch) {
-        filter.wrong = true; filter.due = false; filter.marked = false;
+        filter.wrong = true; filter.due = false; filter.marked = false; filter.random = false;
         filter.chapter = qwch.dataset.qwChapter;
         shown = perPage;
+        var chSelW = root.querySelector('.quiz-chapter'); if (chSelW) chSelW.value = filter.chapter;
+        ['random20', 'due', 'marked'].forEach(function (k) {
+          var btn = root.querySelector('[data-act="' + k + '"]');
+          if (btn) { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); }
+        });
         var wbCh = root.querySelector('[data-act="wrong"]'); if (wbCh) { wbCh.classList.add('on'); wbCh.setAttribute('aria-pressed', 'true'); }
         render();
         listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
