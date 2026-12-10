@@ -1,7 +1,31 @@
 {
  "user": "bw448",
- "synced_at": "2026-11-24T22:26:41Z",
+ "synced_at": "2026-12-10T22:45:22Z",
  "repos": [
+  {
+   "name": "novel-writing-skills",
+   "description": "Claude Code 长篇小说创作三件套：搭大纲 → 拆章节 → 写正文",
+   "stargazers_count": 4,
+   "language": "Shell",
+   "homepage": "",
+   "topics": [
+    "ai-writing",
+    "chinese-web-novel",
+    "claude-code",
+    "claude-skills",
+    "creative-writing",
+    "fiction",
+    "llm",
+    "novel-writing",
+    "storytelling",
+    "webnovel"
+   ],
+   "pushed_at": "2026-08-13T04:01:03Z",
+   "fork": false,
+   "archived": false,
+   "html_url": "https://github.com/bw448/novel-writing-skills",
+   "license": "MIT"
+  },
   {
    "name": "Bw_Orbit",
    "description": "Orbit · 地信学习站 — a bilingual remote-sensing and Python learning system for GIS undergraduates.",
@@ -17,7 +41,7 @@
     "remote-sensing",
     "static-site"
    ],
-   "pushed_at": "2026-11-19T14:55:18Z",
+   "pushed_at": "2026-12-09T10:45:20Z",
    "fork": false,
    "archived": false,
    "html_url": "https://github.com/bw448/Bw_Orbit",
@@ -46,7 +70,7 @@
     "spaced-repetition",
     "windows"
    ],
-   "pushed_at": "2026-11-19T13:05:10Z",
+   "pushed_at": "2026-12-05T08:21:34Z",
    "fork": false,
    "archived": false,
    "html_url": "https://github.com/bw448/folio",
@@ -108,30 +132,6 @@
    "fork": false,
    "archived": false,
    "html_url": "https://github.com/bw448/JARVIS-LOCAL",
-   "license": "MIT"
-  },
-  {
-   "name": "novel-writing-skills",
-   "description": "Claude Code 长篇小说创作三件套：搭大纲 → 拆章节 → 写正文",
-   "stargazers_count": 3,
-   "language": "Shell",
-   "homepage": "",
-   "topics": [
-    "ai-writing",
-    "chinese-web-novel",
-    "claude-code",
-    "claude-skills",
-    "creative-writing",
-    "fiction",
-    "llm",
-    "novel-writing",
-    "storytelling",
-    "webnovel"
-   ],
-   "pushed_at": "2026-08-13T04:01:03Z",
-   "fork": false,
-   "archived": false,
-   "html_url": "https://github.com/bw448/novel-writing-skills",
    "license": "MIT"
   },
   {
