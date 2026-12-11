@@ -1,11 +1,11 @@
 {
  "user": "bw448",
- "synced_at": "2026-12-10T22:45:22Z",
+ "synced_at": "2026-12-11T15:06:39Z",
  "repos": [
   {
    "name": "novel-writing-skills",
    "description": "Claude Code 长篇小说创作三件套：搭大纲 → 拆章节 → 写正文",
-   "stargazers_count": 4,
+   "stargazers_count": 3,
    "language": "Shell",
    "homepage": "",
    "topics": [
@@ -41,7 +41,7 @@
     "remote-sensing",
     "static-site"
    ],
-   "pushed_at": "2026-12-09T10:45:20Z",
+   "pushed_at": "2026-12-10T22:45:23Z",
    "fork": false,
    "archived": false,
    "html_url": "https://github.com/bw448/Bw_Orbit",
