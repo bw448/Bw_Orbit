@@ -57,9 +57,18 @@
       rowsHTML + '</tbody></table></div></div>';
   }
 
-  /* quiz */
+  /* quiz (lazy mounted when quiz tab opens) */
   if (byId('agQuiz') && window.OrbitQuiz) {
-    window.OrbitQuiz.mount(byId('agQuiz'), { id: 'arcgis', items: A.bank, perPage: 8 });
+    var agQuizMounted = false;
+    function mountAgQuiz() {
+      if (agQuizMounted) return;
+      var sec = byId('quiz');
+      if (sec && sec.hidden) return;
+      agQuizMounted = true;
+      window.OrbitQuiz.mount(byId('agQuiz'), { id: 'arcgis', items: A.bank, perPage: 8 });
+    }
+    window.addEventListener('orbit:tabchange', mountAgQuiz);
+    setTimeout(mountAgQuiz, 0);
   }
 
   /* terms */

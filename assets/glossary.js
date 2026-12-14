@@ -93,6 +93,7 @@ window.RS_GLOSSARY = [
   {ch:7, zh:"归一化植被指数", en:"normalized difference vegetation index (NDVI)", def:"A vegetation index calculated as (NIR - R) / (NIR + R), widely used in vegetation monitoring and crop yield estimation.", zhDef:"NDVI = (近红外 − 红) / (近红外 + 红)，最常用的植被长势监测与估产指数。"},
   {ch:7, zh:"差值植被指数", en:"difference vegetation index (DVI)", def:"A vegetation index defined as the difference between near-infrared and red band reflectance (NIR - R).", zhDef:"近红外波段与红光波段反射率之差，反映植被生物量变化。"},
   {ch:7, zh:"比值植被指数", en:"ratio vegetation index (RVI)", def:"A vegetation index defined as the ratio of near-infrared to red reflectance (NIR / R).", zhDef:"近红外波段与红光波段反射率之比，可突出植被并消除部分光照地形影响。"},
+  {ch:7, zh:"增强型植被指数", en:"enhanced vegetation index (EVI)", def:"A vegetation index defined as 2.5 × (NIR - R) / (NIR + 6R - 7.5B + 1) that incorporates the blue band to reduce atmospheric aerosol and soil background effects.", zhDef:"EVI = 2.5 × (NIR − R) / (NIR + 6R − 7.5B + 1)，引入蓝光波段削弱大气与土壤背景干扰，在高植被覆盖区不易饱和。"},
   {ch:7, zh:"正交植被指数", en:"perpendicular vegetation index (PVI)", def:"A vegetation index measuring the perpendicular distance of a pixel from the bare soil line in NIR-Red spectral space.", zhDef:"像元在近红外—红光光谱空间中到土壤线的垂直距离，可抑制土壤背景影响。"},
   {ch:7, zh:"变化检测", en:"change detection", def:"The process of identifying differences in land cover or surface conditions between images acquired at different times.", zhDef:"对比不同时相影像，识别地表覆盖或状态变化的过程。"},
 

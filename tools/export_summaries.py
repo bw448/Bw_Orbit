@@ -318,6 +318,11 @@ def homework_blocks(doc, blocks):
             p = doc.add_paragraph()
             p.paragraph_format.space_before = Pt(6)
             rich_runs(p, b.get("text", ""), size=10, color=INK, bold=True)
+        elif t == "step":
+            p = doc.add_paragraph()
+            p.paragraph_format.space_before = Pt(4)
+            p.paragraph_format.left_indent = Cm(0.25)
+            rich_runs(p, b.get("text", ""), size=9.6, color=INK, bold=True)
         elif t == "answer":
             para(doc, b.get("text", ""))
         elif t == "bullet":
@@ -331,6 +336,10 @@ def homework_blocks(doc, blocks):
             else:
                 p = doc.add_paragraph(style="List Bullet")
             rich_runs(p, txt, size=9.5)
+        elif t == "subbullet":
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Cm(1.1)
+            rich_runs(p, b.get("text", ""), size=9.2, color=MUTED)
         elif t == "p":
             para(doc, b.get("text", ""), size=9.5, color=MUTED)
         elif t == "note":

@@ -658,14 +658,19 @@
       }
     });
 
+    var searchTimer = null;
     root.addEventListener('input', function (e) {
       if (e.target.matches('.quiz-search input')) {
-        filter.q = e.target.value.trim();
-        filter.random = false;
-        var rnd = root.querySelector('[data-act="random20"]');
-        if (rnd) { rnd.classList.remove('on'); rnd.setAttribute('aria-pressed', 'false'); }
-        shown = perPage;
-        render();
+        var val = e.target.value.trim();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          filter.q = val;
+          filter.random = false;
+          var rnd = root.querySelector('[data-act="random20"]');
+          if (rnd) { rnd.classList.remove('on'); rnd.setAttribute('aria-pressed', 'false'); }
+          shown = perPage;
+          render();
+        }, 110);
       }
     });
     root.addEventListener('change', function (e) {

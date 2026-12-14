@@ -50,11 +50,20 @@
   if (quizMount && bank && bank.items && window.OrbitQuiz) {
     var total = document.getElementById('courseBankTotal');
     if (total) total.textContent = bank.items.length;
-    window.OrbitQuiz.mount(quizMount, {
-      id: 'course-' + (C._slug || 'bank'),
-      items: bank.items,
-      perPage: 8
-    });
+    var courseQuizMounted = false;
+    function mountCourseQuiz() {
+      if (courseQuizMounted) return;
+      var sec = document.getElementById('practice');
+      if (sec && sec.hidden) return;
+      courseQuizMounted = true;
+      window.OrbitQuiz.mount(quizMount, {
+        id: 'course-' + (C._slug || 'bank'),
+        items: bank.items,
+        perPage: 8
+      });
+    }
+    window.addEventListener('orbit:tabchange', mountCourseQuiz);
+    setTimeout(mountCourseQuiz, 0);
   }
 })();
 

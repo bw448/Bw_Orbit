@@ -4,7 +4,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-
 /* Mobile site menu: the desktop gn-links are hidden under 900px, so expose a
    clearly labelled button instead of leaving only the brand. */
 (function () {
@@ -38,6 +37,43 @@ if ('serviceWorker' in navigator) {
       if (!e.target.closest('.mobile-nav')) details.removeAttribute('open');
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildMobileNav);
-  else buildMobileNav();
+
+  /* Smart hover/touch prefetcher: warms SW cache for internal HTML pages before click lands. */
+  function initPrefetch() {
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /2g/i.test(conn.effectiveType || ''))) return;
+    var seen = Object.create(null);
+    seen[location.origin + location.pathname] = true;
+
+    function warm(a) {
+      if (!a || a.hasAttribute('download') || a.target === '_blank') return;
+      var raw = a.getAttribute('href') || '';
+      if (!raw || raw.charAt(0) === '#' || raw.charAt(0) === '?') return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (e) { return; }
+      if (url.origin !== location.origin) return;
+      if (!/\.html?$/i.test(url.pathname) && !url.pathname.endsWith('/')) return;
+      var key = url.origin + url.pathname;
+      if (seen[key]) return;
+      seen[key] = true;
+      fetch(key, { credentials: 'same-origin' }).catch(function () {});
+    }
+
+    document.addEventListener('pointerenter', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) warm(a);
+    }, true);
+    document.addEventListener('touchstart', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) warm(a);
+    }, { capture: true, passive: true });
+  }
+
+  function boot() {
+    buildMobileNav();
+    initPrefetch();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

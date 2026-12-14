@@ -33,7 +33,10 @@
     pm: '\u00b1',
     div: '\u00f7',
     minus: '\u2212',
-    infty: '\u221e'
+    infty: '\u221e',
+    Rightarrow: '\u21d2',
+    therefore: '\u2234',
+    quad: '\u2001'
   };
 
   var UPRIGHT_FUNCS = {
@@ -103,6 +106,32 @@
         var m = src.slice(i).match(/^[A-Za-z]+/);
         var cmd = m ? m[0] : '';
         i += cmd.length;
+        if (cmd === 'begin') {
+          var env = readBracedRaw();
+          var endTag = '\\end{' + env + '}';
+          var endIdx = src.indexOf(endTag, i);
+          if (endIdx >= 0) {
+            var inner = src.slice(i, endIdx);
+            i = endIdx + endTag.length;
+            if (env === 'bmatrix' || env === 'pmatrix' || env === 'matrix') {
+              var rows = inner.split(/\\\\/).map(function (r) { return r.trim(); }).filter(Boolean);
+              var cols = 1;
+              var parsedRows = rows.map(function (r) {
+                var cells = r.split('&').map(function (c) { return parseTex(c.trim()); });
+                if (cells.length > cols) cols = cells.length;
+                return cells;
+              });
+              var html = '<span class="m-mat"><span class="m-mat-grid" style="grid-template-columns:repeat(' + cols + ',auto)">';
+              parsedRows.forEach(function (r) {
+                for (var c = 0; c < cols; c++) {
+                  html += '<span class="m-mat-cell">' + (r[c] || '') + '</span>';
+                }
+              });
+              return html + '</span></span>';
+            }
+            return parseTex(inner);
+          }
+        }
         if (cmd === 'frac') {
           var num = parseGroupOrSingle();
           var den = parseGroupOrSingle();

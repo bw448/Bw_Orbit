@@ -52,9 +52,11 @@
   function applyTab(tab, syncUrl, push, clearHash) {
     if (!tab) return;
     active = tab;
+    window.ORBIT_ACTIVE_TAB = active.id;
     Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
       var href = a.getAttribute('href') || '';
-      a.classList.toggle('active', href === '?tab=' + active.id);
+      var dt = a.getAttribute('data-tab') || '';
+      a.classList.toggle('active', dt === active.id || href === '?tab=' + active.id);
     });
     sections.forEach(function (sec) {
       if (!sec.id) return;
@@ -68,11 +70,14 @@
         var next = new URLSearchParams(location.search);
         next.set('tab', active.id);
         var nextHash = clearHash ? '' : (location.hash || '');
-        var nextUrl = '?' + next.toString() + nextHash;
+        var nextUrl = (location.pathname || '') + '?' + next.toString() + nextHash;
         if (push && history.pushState) history.pushState(null, '', nextUrl);
         else if (history.replaceState) history.replaceState(null, '', nextUrl);
       } catch (_) {}
     }
+    try {
+      window.dispatchEvent(new CustomEvent('orbit:tabchange', { detail: { tab: active.id, sections: active.sections || [] } }));
+    } catch (_) {}
   }
 
   function findTab(id) {
@@ -90,14 +95,29 @@
     return t;
   };
 
+  function parseSamePageTabHref(href) {
+    if (!href) return null;
+    if (href.indexOf('?tab=') === 0) return href;
+    // Also intercept links pointing to the current page, e.g. "remote.html?tab=homeworks"
+    if (href.indexOf('?tab=') > 0 && href.indexOf('://') < 0 && href.charAt(0) !== '/') {
+      var page = href.split('?')[0];
+      var cur = (location.pathname || '').split('/').pop() || '';
+      if (page && cur && page.toLowerCase() === cur.toLowerCase()) {
+        return href.slice(href.indexOf('?'));
+      }
+    }
+    return null;
+  }
+
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a[href]');
     if (!a || a.target) return;
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('?tab=') === 0) {
-      var qPart = href.split('#')[0];
-      var hPart = href.indexOf('#') >= 0 ? href.slice(href.indexOf('#') + 1) : '';
+    var tabHref = parseSamePageTabHref(href);
+    if (tabHref) {
+      var qPart = tabHref.split('#')[0];
+      var hPart = tabHref.indexOf('#') >= 0 ? tabHref.slice(tabHref.indexOf('#') + 1) : '';
       var tabId = new URLSearchParams(qPart).get('tab');
       var t = findTab(tabId);
       if (!t) return;
@@ -106,7 +126,7 @@
       applyTab(t, true, true, !hPart);
       if (hPart) {
         if (window.history && history.replaceState) {
-          try { history.replaceState(null, '', qPart + '#' + hPart); } catch (_) {}
+          try { history.replaceState(null, '', (location.pathname || '') + qPart + '#' + hPart); } catch (_) {}
         }
         var target = document.getElementById(decodeURIComponent(hPart));
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });

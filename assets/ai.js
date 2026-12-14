@@ -1,43 +1,23 @@
-/* Orbit AI assistant — one DeepSeek key, integrated into study flow */
+/* Orbit AI assistant (Python & zero-python) — streaming, rich Markdown/code, wide mode, model switcher. */
 (function () {
-  var KEY = 'orbit-ai-config';
-  var DEFAULT = { provider: 'deepseek', model: 'deepseek-chat', key: '' };
-  var state = { messages: [], busy: false, el: {} };
+  'use strict';
+  var Core = window.OrbitAICore;
+  var state = { messages: [], busy: false, el: {}, activeReq: null, modelsReqId: 0, wide: false };
   var CHAT_KEY = 'orbit-ai-chat';
   var lastSelection = '';
-  function loadChat(){ try { var a = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
-  function saveChat(){ try { localStorage.setItem(CHAT_KEY, JSON.stringify(state.messages.slice(-12))); } catch(e){} }
 
-  function load() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return Object.assign({}, DEFAULT);
-      var c = JSON.parse(raw);
-      return { provider: 'deepseek', model: c.model || DEFAULT.model, key: c.key || '' };
-    } catch (e) { return Object.assign({}, DEFAULT); }
+  function loadChat() {
+    try { var a = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
-  function save(cfg) { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
+  function saveChat() {
+    try { localStorage.setItem(CHAT_KEY, JSON.stringify(state.messages.slice(-16))); } catch (e) {}
+  }
+  function load() {
+    return Core ? Core.loadConfig() : { provider: 'deepseek', baseUrl: 'https://api.deepseek.com', model: 'deepseek-chat', key: '' };
+  }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function esc(s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-  function md(s) {
-    var text = esc(s || '');
-    var codes = [];
-    text = text.replace(/```([\s\S]*?)```/g, function (_, code) {
-      codes.push(code.replace(/^\n+|\n+$/g, ''));
-      return '@@CODE' + (codes.length - 1) + '@@';
-    });
-    text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-    text = text.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-    text = text.replace(/^###\s+(.+)$/gm, '<h4>$1</h4>');
-    text = text.replace(/^##\s+(.+)$/gm, '<h4>$1</h4>');
-    text = text.replace(/^\s*[-*]\s+(.+)$/gm, '• $1');
-    text = text.replace(/\n/g, '<br>');
-    text = text.replace(/@@CODE(\d+)@@/g, function (_, i) {
-      return '<pre><code>' + codes[Number(i)] + '</code></pre>';
-    });
-    return text;
+    return Core ? Core.esc(s) : String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
   function build() {
@@ -51,34 +31,66 @@
     panel.className = 'ai-panel';
     panel.hidden = true;
     panel.innerHTML =
-      '<div class="ai-head"><div><b>AI 助教</b> <span class="st">DeepSeek</span></div>' +
-      '<div><button type="button" data-act="settings">设置</button> <button type="button" data-act="close">关闭</button></div></div>' +
-      '<div class="ai-chips"><button type="button" data-act="hint">提示</button><button type="button" data-act="explain">讲解</button><button type="button" data-act="variant">变式题</button><button type="button" data-act="select">选中解释</button><button type="button" data-act="wrong">错题分析</button><button type="button" data-act="plan">今日计划</button></div>' +
-      '<div class="ai-msgs"></div>' +
-      '<div class="ai-input"><textarea placeholder="问概念、问题目，或让 AI 解释当前题…"></textarea><button type="button" data-act="send">发送</button></div>';
+      '<div class="ai-head">' +
+        '<div><b>AI 助教</b> <span class="st" data-st>DeepSeek</span></div>' +
+        '<div class="ai-hacts">' +
+          '<button type="button" data-act="wide">宽屏</button>' +
+          '<button type="button" data-act="clearChat">清空</button>' +
+          '<button type="button" data-act="settings">设置</button>' +
+          '<button type="button" data-act="close">关闭</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ai-chips">' +
+        '<button type="button" data-act="hint">提示</button>' +
+        '<button type="button" data-act="explain">深度讲解</button>' +
+        '<button type="button" data-act="variant">变式题</button>' +
+        '<button type="button" data-act="select">选中解释</button>' +
+        '<button type="button" data-act="wrong">错题分析</button>' +
+        '<button type="button" data-act="plan">今日计划</button>' +
+      '</div>' +
+      '<div class="ai-msgs" aria-live="polite"></div>' +
+      '<div class="ai-input"><textarea rows="2" placeholder="问概念、问题目、贴报错，或持续追问…（Enter 发送）"></textarea><button type="button" data-act="send">发送</button></div>';
 
     var settings = document.createElement('div');
     settings.className = 'ai-settings';
     settings.hidden = true;
     settings.innerHTML =
-      '<div class="ai-card"><h2>AI 设置</h2>' +
-      '<p>全站共用一个 Key，默认 DeepSeek。只填 Key 即可，模型保持 deepseek-chat。</p>' +
+      '<div class="ai-card"><h2>DeepSeek 设置</h2>' +
+      '<p>全站共用一份配置。只需输入 DeepSeek API Key，系统会自动拉取官方当前全部可用模型供选择。</p>' +
       '<label>DeepSeek API Key</label><input type="password" id="aiKey" placeholder="sk-..." autocomplete="off">' +
-      '<label>模型（可选）</label><input type="text" id="aiModel" value="deepseek-chat">' +
-      '<div class="row"><button type="button" class="primary" data-act="save">保存</button>' +
-      '<button type="button" data-act="test">测试连接</button>' +
-      '<button type="button" data-act="clear">清除 Key</button>' +
-      '<button type="button" data-act="closeSettings">关闭</button></div>' +
+      '<div class="ai-mrow"><label style="margin:0">选择模型</label><button type="button" class="ai-refm" data-act="fetchModels">拉取全部模型</button></div>' +
+      '<select class="ai-select" id="aiModel"></select>' +
+      '<details class="ai-adv"><summary>高级选项（可选：自定义接口地址）</summary><input type="url" id="aiBase" value="https://api.deepseek.com"></details>' +
+      '<div class="row">' +
+        '<button type="button" class="primary" data-act="save">保存</button>' +
+        '<button type="button" data-act="test">测试连接</button>' +
+        '<button type="button" data-act="clear">清除 Key</button>' +
+        '<button type="button" data-act="closeSettings">关闭</button>' +
+      '</div>' +
       '<div class="ai-status" id="aiStatus"></div>' +
-      '<div class="note">Key 只存在本机 localStorage，不会上传到本系统之外的服务器；AI 请求直接发往 api.deepseek.com。若用 file:// 打开，建议运行 start.bat 用本地服务器访问。</div></div>';
+      '<div class="note">Key 只存在本机 localStorage，不会上传到 Orbit 以外服务器。</div></div>';
 
     document.body.appendChild(fab);
     document.body.appendChild(panel);
     document.body.appendChild(settings);
     injectHero();
-    state.el = { fab: fab, panel: panel, settings: settings, msgs: $('.ai-msgs', panel), input: $('textarea', panel), send: $('[data-act="send"]', panel), status: $('#aiStatus', settings) };
+    state.el = {
+      fab: fab, panel: panel, settings: settings,
+      msgs: $('.ai-msgs', panel), input: $('textarea', panel),
+      send: $('[data-act="send"]', panel), status: $('#aiStatus', settings),
+      st: $('[data-st]', panel), wideBtn: $('[data-act="wide"]', panel)
+    };
+    syncStatus();
     state.messages = loadChat();
-    state.messages.slice(-6).forEach(function(m){ add(m.role, m.content, m.role === 'assistant'); });
+    state.messages.slice(-8).forEach(function (m) {
+      add(m.role, m.content, m.role === 'assistant');
+    });
+  }
+
+  function syncStatus() {
+    if (!state.el.st) return;
+    var c = load();
+    state.el.st.textContent = c.model || 'deepseek-chat';
   }
 
   function injectHero() {
@@ -93,125 +105,168 @@
     actions.appendChild(b);
   }
 
-  function add(role, text, html) {
+  function add(role, text, isMd) {
     var d = document.createElement('div');
     d.className = 'ai-msg ' + role;
-    if (html) d.innerHTML = md(text);
+    if (isMd && Core) d.innerHTML = Core.renderAnswerHtml(text, '', false);
     else d.textContent = text;
     state.el.msgs.appendChild(d);
     state.el.msgs.scrollTop = state.el.msgs.scrollHeight;
     return d;
   }
-  function sys(text) { add('sys', text); }
+  function sys(text) { add('sys', text, false); }
+
+  function appendTools(msgEl, raw, finishReason) {
+    var bar = document.createElement('div');
+    bar.className = 'ai-mtools';
+    var html = '<button type="button" data-copy="1">复制</button>';
+    if (finishReason === 'length' || finishReason === 'interrupted') {
+      html += '<button type="button" class="primary" data-cont="1">' + (finishReason === 'interrupted' ? '连接中断，继续生成 →' : '继续生成剩余部分 →') + '</button>';
+    }
+    bar.innerHTML = html;
+    bar._raw = raw;
+    msgEl.appendChild(bar);
+  }
+
+  function abortActive(silent) {
+    if (state.activeReq) {
+      state.activeReq.abort(!!silent);
+      state.activeReq = null;
+    }
+  }
+  function setBusy(on) {
+    state.busy = on;
+    if (state.el.send) {
+      state.el.send.textContent = on ? '停止' : '发送';
+      state.el.send.classList.toggle('is-stop', on);
+      state.el.send.disabled = false;
+    }
+  }
 
   function open() {
     state.el.panel.hidden = false;
     state.el.settings.hidden = true;
+    syncStatus();
     if (!state.el.msgs.childElementCount) {
-      sys('全站共用一个 DeepSeek Key。点“设置”填入 Key 后即可提问。');
-      sys('刷题时会自动带入当前题目；也可以直接用上方“提示 / 讲解 / 变式题 / 错题分析 / 今日计划”。');
+      sys('全站共用一个 DeepSeek API Key，输入 Key 后可选择 DeepSeek 当前全部可用模型；刷题时自动带入当前题目与代码编辑器内容。');
     }
     var cfg = load();
     if (!cfg.key) openSettings();
     setTimeout(function () { state.el.input.focus(); }, 50);
   }
-  function close() { state.el.panel.hidden = true; }
+  function close() { abortActive(true); setBusy(false); state.el.panel.hidden = true; }
+
+  function pullModels(silent) {
+    var key = $('#aiKey', state.el.settings).value.trim();
+    var baseUrl = $('#aiBase', state.el.settings).value.trim() || 'https://api.deepseek.com';
+    var sel = $('#aiModel', state.el.settings);
+    if (!key) {
+      if (!silent) { state.el.status.textContent = '请先输入 DeepSeek API Key。'; state.el.status.className = 'ai-status bad'; }
+      return;
+    }
+    var reqId = ++state.modelsReqId;
+    if (!silent) { state.el.status.textContent = '正在拉取 DeepSeek 全部可用模型…'; state.el.status.className = 'ai-status'; }
+    Core.fetchModels({ key: key, baseUrl: baseUrl }).then(function (list) {
+      if (reqId !== state.modelsReqId) return;
+      if (!list.length) {
+        if (!silent) { state.el.status.textContent = '接口返回了空的模型列表，请检查账号权限或接口地址。'; state.el.status.className = 'ai-status bad'; }
+        return;
+      }
+      var liveModel = (sel && sel.value) || load().model || 'deepseek-chat';
+      if (sel) sel.innerHTML = Core.buildModelOptionsHtml(list, liveModel, baseUrl);
+      state.el.status.textContent = '已同步全部可用模型（共 ' + list.length + ' 个）：' + list.join(' / ');
+      state.el.status.className = 'ai-status ok';
+    }).catch(function (err) {
+      if (reqId !== state.modelsReqId) return;
+      if (!silent) { state.el.status.textContent = Core.friendlyError(err); state.el.status.className = 'ai-status bad'; }
+    });
+  }
 
   function openSettings() {
     var cfg = load();
     $('#aiKey', state.el.settings).value = cfg.key || '';
-    $('#aiModel', state.el.settings).value = cfg.model || DEFAULT.model;
+    $('#aiBase', state.el.settings).value = cfg.baseUrl || 'https://api.deepseek.com';
+    $('#aiModel', state.el.settings).innerHTML = Core.buildModelOptionsHtml(Core.loadCachedModels(cfg.baseUrl), cfg.model || 'deepseek-chat', cfg.baseUrl);
     state.el.status.textContent = '';
     state.el.status.className = 'ai-status';
     state.el.settings.hidden = false;
+    if (cfg.key) pullModels(true);
     setTimeout(function () { $('#aiKey', state.el.settings).focus(); }, 50);
   }
   function closeSettings() { state.el.settings.hidden = true; }
 
-  function api(messages, maxTokens) {
-    var cfg = load();
-    if (!cfg.key) return Promise.reject(new Error('NO_KEY'));
-    return fetch('https://api.deepseek.com/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
-      body: JSON.stringify({
-        model: cfg.model || DEFAULT.model,
-        messages: messages,
-        temperature: 0.4,
-        max_tokens: maxTokens || 1200,
-        stream: false
-      })
-    }).then(function (res) {
-      if (!res.ok) {
-        return res.text().then(function (body) {
-          var extra = '';
-          try { var j = JSON.parse(body); extra = (j.error && j.error.message) || ''; } catch (e) {}
-          var err = new Error('HTTP_' + res.status + ' ' + (extra || body.slice(0, 180)));
-          err.status = res.status;
-          throw err;
-        });
-      }
-      return res.json();
-    }).then(function (j) {
-      return ((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '').trim();
-    });
-  }
-
-  function friendly(err) {
-    if (err.message === 'NO_KEY') return '还没有填 Key。点“设置”填入 DeepSeek Key。';
-    if (err.status === 401) return 'Key 无效或已过期（401）。请到“设置”里检查。';
-    if (err.status === 402) return 'DeepSeek 账户余额不足（402）。';
-    if (err.status === 429) return '请求太频繁（429），等几秒再试。';
-    if (err.status === 400) return '请求参数有误（400）：' + err.message;
-    if (err.status) return '请求失败：' + err.message;
-    return '连不上 api.deepseek.com。若用 file:// 打开，请运行 start.bat 用本地服务器访问；并检查网络/代理。';
-  }
-
   function contextText() {
-    var c = window.ORBIT_CONTEXT;
-    if (!c) return '';
-    try { return '\n\n当前学习上下文（JSON）：\n' + JSON.stringify(c).slice(0, 6000); } catch (e) { return ''; }
+    var parts = [];
+    if (window.ORBIT_CONTEXT) {
+      try { parts.push('【当前学习上下文】\n' + JSON.stringify(window.ORBIT_CONTEXT).slice(0, 6000)); } catch (e) {}
+    }
+    var area = document.getElementById('codeArea');
+    if (area && area.value && area.value.trim()) {
+      parts.push('【当前代码练习区】\n```python\n' + area.value.slice(0, 2500) + '\n```');
+    }
+    return parts.length ? '\n\n' + parts.join('\n\n') : '';
   }
 
-  function send() {
-    if (state.busy) return;
-    var text = state.el.input.value.trim();
+  function send(overrideText) {
+    if (state.busy) {
+      abortActive();
+      setBusy(false);
+      return;
+    }
+    var text = (overrideText != null ? overrideText : state.el.input.value).trim();
     if (!text) return;
     var cfg = load();
     if (!cfg.key) { openSettings(); return; }
-    state.el.input.value = '';
-    add('user', text);
-    state.messages.push({ role: 'user', content: text }); saveChat();
-    var wait = add('assistant', '思考中…');
-    state.busy = true; state.el.send.disabled = true;
-    var system = '你是 Orbit 地信复习系统的 AI 助教，服务对象是地理信息科学本科生。回答准确、简洁、按考点组织；遥感优先依据《遥感导论》（梅安新等），Python 依据课程题库。代码题先给结论再解释关键行；简答题给答题要点。不要编造教材页码。' + contextText();
-    var messages = [{ role: 'system', content: system }].concat(state.messages.slice(-8));
-    api(messages).then(function (answer) {
-      wait.innerHTML = md(answer || '（没有返回内容）');
-      state.messages.push({ role: 'assistant', content: answer || '' }); saveChat();
-    }).catch(function (err) {
-      wait.textContent = friendly(err);
-      wait.className = 'ai-msg sys';
-    }).finally(function () {
-      state.busy = false; state.el.send.disabled = false;
-      state.el.msgs.scrollTop = state.el.msgs.scrollHeight;
+    if (overrideText == null) state.el.input.value = '';
+    add('user', text, false);
+    state.messages.push({ role: 'user', content: text });
+    saveChat();
+
+    var wait = add('assistant', '', false);
+    wait.innerHTML = '<span class="wait"><i></i>正在深度讲解…</span>';
+    setBusy(true);
+
+    var system =
+      '你是 Orbit 地信复习系统的 Python 课程资深助教，服务地理信息科学本科生。' +
+      '请给准确、完整、易懂的中文讲解：\n' +
+      '1. 代码/选择题先给明确结论，再逐行追踪变量变化与执行过程；\n' +
+      '2. 逐项分析错误选项错在哪里，并指出常见坑点（如可变对象、切片、作用域、异常处理等）；\n' +
+      '3. 必要时给出最小可运行示例代码与对照表格。不要敷衍省略，不要编造教材页码。' + contextText();
+    var messages = [{ role: 'system', content: system }].concat(state.messages.slice(-14));
+
+    state.activeReq = Core.streamChat({
+      messages: messages,
+      onUpdate: function (u) {
+        var stick = Core.nearBottom(state.el.msgs, 90);
+        wait.innerHTML = Core.renderAnswerHtml(u.content, u.reasoning, true);
+        if (stick) state.el.msgs.scrollTop = state.el.msgs.scrollHeight;
+      },
+      onDone: function (res) {
+        state.activeReq = null;
+        var answer = res.content || '（没有返回内容）';
+        wait.innerHTML = Core.renderAnswerHtml(answer, res.reasoning, false);
+        appendTools(wait, answer, res.finishReason);
+        state.messages.push({ role: 'assistant', content: answer });
+        saveChat();
+        setBusy(false);
+      },
+      onError: function (err) {
+        state.activeReq = null;
+        wait.textContent = Core.friendlyError(err);
+        wait.className = 'ai-msg sys';
+        setBusy(false);
+        state.el.msgs.scrollTop = state.el.msgs.scrollHeight;
+      }
     });
   }
 
-  function ask(prompt) { open(); state.el.input.value = prompt; send(); }
-
-  function hint() {
-    ask('请只给我一个提示，不要直接说出正确答案。提示要指向关键概念或排除一个错误选项，最多两句话。');
-  }
-  function explainQuestion() {
-    ask('请解释当前这道题：先给正确答案，再逐项说明为什么对/错，最后给一个记忆点。');
-  }
-  function variant() {
-    ask('请基于当前题目，生成一道同考点的变式题（选择题，4 个选项），先不要给答案；我作答后你再讲解。');
-  }
+  function ask(prompt) { open(); send(prompt); }
+  function hint() { ask('请只给我一个思路提示，不要直接说出答案：指出关键语法点或帮我排除 1 个干扰项。'); }
+  function explainQuestion() { ask('请深度讲解当前这道题：先给正确答案，再逐行追踪执行过程，逐项解释每个选项对错原因，最后总结同考点速判技巧。'); }
+  function variant() { ask('请基于当前题目考点，新出一道难度相当的变式选择题（4 个选项），先不要公布答案，等我作答后再讲解。'); }
   function gradeShort(text) {
-    if (!text || !text.trim()) { open(); sys('先在简答题输入框里写下你的答案，再点“AI 批改”。'); return; }
-    ask('请批改我的简答题。我的答案如下：\n' + text + '\n请按参考答案给出：得分（0—100）、两个优点、两个缺口、一句改进后的答题示范。');
+    if (!text || !text.trim()) { open(); sys('先在输入框写下你的答案，再点“AI 批改”。'); return; }
+    ask('请批改我的解答并给详细反馈：\n' + text + '\n请给出评分（0—100）、亮点、遗漏点以及规范示范解答。');
   }
   function gradeShortFromBox() {
     var box = document.getElementById('shortBox');
@@ -219,32 +274,49 @@
   }
   function selectText() {
     var t = String(window.getSelection ? window.getSelection() : '').trim() || lastSelection;
-    if (!t) { open(); sys('先在页面上选中一段文字，再点“选中解释”。'); return; }
-    ask('请解释这段内容（必要时结合当前题目上下文），先给一句结论，再分点讲清楚：\n' + t.slice(0, 1200));
+    if (!t) { open(); sys('先在页面上选中一段文字或代码，再点“选中解释”。'); return; }
+    ask('请结合当前题目上下文，透彻解释这段内容（如有代码请逐行说明运行结果）：\n' + t.slice(0, 2000));
   }
-  function homeworkBrief() {
-    ask('请按考点串讲这一章作业：先列知识框架，再点出高频题和易错点，最后给 3 条复习建议。不要逐题翻译。');
-  }
-  function analyzeWrong() {
-    ask('请分析当前错题：按知识点归类，指出我最薄弱的 2—3 个点，并给一个 30 分钟内可执行的补漏顺序。');
-  }
-  function report() {
-    ask('请根据当前进度生成一份简短学习报告：一句话总结、最稳的两块、最弱的两块、下一步先做什么。');
-  }
-  function plan() {
-    ask('请根据当前进度给我今天 30 分钟的复习计划：先做什么、做多少题、怎么检查是否掌握。');
-  }
+  function homeworkBrief() { ask('请按考点系统串讲这一章内容：知识框架、高频考点、易错陷阱与考前冲刺建议。'); }
+  function analyzeWrong() { ask('请深度分析我当前的错题分布：按核心语法/考点归类薄弱环节，指出根因，并给出 30 分钟可执行补漏清单。'); }
+  function report() { ask('请根据当前刷题进度生成一份清晰的学习诊断报告：强项、弱项与下一步最省时的提分动作。'); }
+  function plan() { ask('请根据当前进度安排一份今天 30 分钟高效复习计划：做什么、做多少、如何检验掌握。'); }
 
   function bind() {
     document.addEventListener('selectionchange', function () {
       var sel = window.getSelection ? window.getSelection() : null;
       var t = sel ? String(sel).trim() : '';
-      if (t && t.length <= 1600) lastSelection = t;
+      if (t && t.length <= 2000) lastSelection = t;
     });
     state.el.fab.addEventListener('click', function () { state.el.panel.hidden ? open() : close(); });
     state.el.panel.addEventListener('click', function (e) {
-      var act = e.target.getAttribute('data-act');
+      var cpy = e.target.closest('[data-copy]');
+      if (cpy) {
+        var bar = cpy.closest('.ai-mtools');
+        if (bar && bar._raw && Core) Core.copyText(bar._raw, cpy);
+        return;
+      }
+      var cont = e.target.closest('[data-cont]');
+      if (cont) {
+        cont.remove();
+        send('请紧接着刚才未说完的地方继续完整输出，不要重复前面已写的内容。');
+        return;
+      }
+      var btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      var act = btn.getAttribute('data-act');
       if (act === 'close') close();
+      if (act === 'wide') {
+        state.wide = !state.wide;
+        state.el.panel.classList.toggle('is-wide', state.wide);
+        if (state.el.wideBtn) state.el.wideBtn.textContent = state.wide ? '还原' : '宽屏';
+      }
+      if (act === 'clearChat') {
+        abortActive(true); setBusy(false);
+        state.messages = []; saveChat();
+        state.el.msgs.innerHTML = '';
+        sys('对话已清空，可以开始新的提问。');
+      }
       if (act === 'settings') openSettings();
       if (act === 'send') send();
       if (act === 'hint') hint();
@@ -257,47 +329,60 @@
     state.el.input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
     });
+    var aiKeyInput = $('#aiKey', state.el.settings);
+    if (aiKeyInput) {
+      var akt = null;
+      aiKeyInput.addEventListener('input', function () {
+        clearTimeout(akt);
+        if (aiKeyInput.value.trim().length >= 16) {
+          akt = setTimeout(function () { pullModels(true); }, 500);
+        }
+      });
+    }
     state.el.settings.addEventListener('click', function (e) {
       var act = e.target.getAttribute('data-act');
+      if (act === 'fetchModels') { pullModels(false); return; }
       if (act === 'closeSettings' || e.target === state.el.settings) closeSettings();
       if (act === 'save') {
-        var cfg = load();
-        cfg.key = $('#aiKey', state.el.settings).value.trim();
-        cfg.model = $('#aiModel', state.el.settings).value.trim() || DEFAULT.model;
-        save(cfg);
-        state.el.status.textContent = cfg.key ? '已保存。全站共用这个 Key。' : '已保存，但 Key 为空。';
+        var next = Core.saveConfig({
+          key: $('#aiKey', state.el.settings).value,
+          model: $('#aiModel', state.el.settings).value,
+          baseUrl: $('#aiBase', state.el.settings).value
+        });
+        syncStatus();
+        state.el.status.textContent = next.key ? '已保存（模型：' + next.model + '）。全站共用此配置。' : '已保存，但 Key 为空。';
         state.el.status.className = 'ai-status ok';
       }
       if (act === 'clear') {
-        var cfg = load(); cfg.key = ''; save(cfg);
+        Core.saveConfig({ key: '' });
         $('#aiKey', state.el.settings).value = '';
         state.el.status.textContent = '已清除本机 Key。';
         state.el.status.className = 'ai-status bad';
       }
       if (act === 'test') {
-        var key = $('#aiKey', state.el.settings).value.trim();
-        var model = $('#aiModel', state.el.settings).value.trim() || DEFAULT.model;
-        if (!key) { state.el.status.textContent = '先填 Key。'; state.el.status.className = 'ai-status bad'; return; }
-        state.el.status.textContent = '测试中…'; state.el.status.className = 'ai-status';
-        fetch('https://api.deepseek.com/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-          body: JSON.stringify({ model: model, messages: [{ role: 'user', content: '只回复 OK' }], max_tokens: 8 })
-        }).then(function (res) {
-          if (!res.ok) throw { status: res.status };
-          state.el.status.textContent = '连接成功，Key 可用。';
+        var vals = {
+          key: $('#aiKey', state.el.settings).value.trim(),
+          model: $('#aiModel', state.el.settings).value.trim() || 'deepseek-chat',
+          baseUrl: $('#aiBase', state.el.settings).value.trim() || 'https://api.deepseek.com'
+        };
+        if (!vals.key) { state.el.status.textContent = '先填 Key。'; state.el.status.className = 'ai-status bad'; return; }
+        state.el.status.textContent = '测试连接中…'; state.el.status.className = 'ai-status';
+        Core.testConnection(vals).then(function () {
+          state.el.status.textContent = '连接成功！Key 与模型可用。';
           state.el.status.className = 'ai-status ok';
         }).catch(function (err) {
-          state.el.status.textContent = friendly(err);
+          state.el.status.textContent = Core.friendlyError(err);
           state.el.status.className = 'ai-status bad';
         });
       }
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { build(); bind(); });
+  } else {
     build(); bind();
-  });
+  }
 
   window.ORBIT_AI = {
     open: open, close: close, ask: ask, explain: explainQuestion,

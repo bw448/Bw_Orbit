@@ -214,6 +214,9 @@ def render_homework_blocks(doc, blocks):
         elif t == "q":
             last_par = p(doc, b.get("text", ""), size=9.3, bold=True, space_after=1)
             last_par.paragraph_format.keep_with_next = True  # 题干别单独落在页脚
+        elif t == "step":
+            last_par = p(doc, b.get("text", ""), size=9.2, bold=True, space_after=1, indent=0.2)
+            last_par.paragraph_format.keep_with_next = True
         elif t == "answer":
             last_par = p(doc, b.get("text", ""), size=9.2, space_after=1, indent=0.2)
         elif t == "bullet":
@@ -224,6 +227,9 @@ def render_homework_blocks(doc, blocks):
                 p(doc, txt, size=9.2, space_after=1, indent=0.5)
             else:
                 bullets(doc, [txt], size=9.2)
+        elif t == "subbullet":
+            last_par = None
+            p(doc, b.get("text", ""), size=9.0, color=MUTED, space_after=1, indent=0.95)
         elif t == "p":
             last_par = None
             note(doc, b.get("text", ""))

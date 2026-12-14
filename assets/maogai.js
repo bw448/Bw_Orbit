@@ -9,6 +9,27 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function byId(id) { return document.getElementById(id); }
+  function debounce(fn, ms) {
+    var t = null;
+    return function () {
+      var ctx = this, args = arguments;
+      clearTimeout(t);
+      t = setTimeout(function () { fn.apply(ctx, args); }, ms || 110);
+    };
+  }
+  function onSectionVisible(secId, initFn) {
+    var done = false;
+    function run() {
+      if (done) return;
+      var sec = byId(secId);
+      if (sec && sec.hidden) return;
+      done = true;
+      initFn();
+    }
+    window.addEventListener('orbit:tabchange', run);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else setTimeout(run, 0);
+  }
   function isCh5New(ch) {
     return /第五章\s*中国特色社会主义理论体系的形成发展/.test(ch || '');
   }
@@ -51,12 +72,13 @@
     });
   }
 
-  /* material analysis cases */
+  /* material analysis cases (lazy mounted when tab visible) */
   var caseBox = byId('mgCases');
   if (caseBox && M.cases && M.cases.length) {
-    var cases = M.cases;
     var ct = byId('mgCaseTotal');
-    if (ct) ct.textContent = cases.length;
+    if (ct) ct.textContent = M.cases.length;
+    onSectionVisible('cases', function () {
+    var cases = M.cases;
     var cchSel = byId('mgCaseChapter');
     var cchaps = [];
     cases.forEach(function (c) { if (c.chapter && cchaps.indexOf(c.chapter) < 0) cchaps.push(c.chapter); });
@@ -128,7 +150,7 @@
       saveCMastery();
     }
     var cSearch = byId('mgCaseSearch');
-    if (cSearch) cSearch.addEventListener('input', function () { cState.q = this.value.trim(); renderCases(); });
+    if (cSearch) cSearch.addEventListener('input', debounce(function () { cState.q = this.value.trim(); renderCases(); }, 110));
     if (cchSel) cchSel.addEventListener('change', function () { cState.chapter = this.value; renderCases(); });
     var cKind = byId('mgCaseKind');
     if (cKind) cKind.addEventListener('change', function () { cState.kind = this.value; renderCases(); });
@@ -166,15 +188,17 @@
       }
     });
     renderCases();
+    });
   }
 
-  /* textbook reading literature */
+  /* textbook reading literature (lazy mounted when tab visible) */
   var readBox = byId('mgReadings');
   if (readBox && M.readings && M.readings.length) {
     var rChapters = M.readings;
     var activeLitCount = rChapters.reduce(function (s, ch) { return s + (ch.skip ? 0 : (ch.items || []).length); }, 0);
     var lt = byId('mgLitTotal');
     if (lt) lt.textContent = activeLitCount;
+    onSectionVisible('readings', function () {
     var rChSel = byId('mgLitChapter');
     if (rChSel) rChapters.forEach(function (ch) {
       var o = document.createElement('option');
@@ -233,7 +257,7 @@
       if (lc) lc.textContent = '显示 ' + shownCh + ' 章共 ' + shownLit + ' 篇课后文献（全书考纲内 31 篇，第五章 5 篇' + (rState.hideCh5 ? '已隐藏' : '已显示') + '）';
     }
     var rSearch = byId('mgLitSearch');
-    if (rSearch) rSearch.addEventListener('input', function () { rState.q = this.value.trim(); renderReadings(); });
+    if (rSearch) rSearch.addEventListener('input', debounce(function () { rState.q = this.value.trim(); renderReadings(); }, 110));
     if (rChSel) rChSel.addEventListener('change', function () {
       rState.chapterId = this.value;
       if (this.value === 'ch5' && rState.hideCh5) {
@@ -253,52 +277,58 @@
       renderReadings();
     });
     renderReadings();
+    });
   }
 
-  /* systematic bank */
+  /* systematic bank (lazy mounted on choice tab) */
   if (B && B.items && window.OrbitQuiz) {
     var mount = byId('mgQuiz');
     if (mount) {
-      var items = B.items.map(function (x) {
-        var y = {};
-        for (var k in x) if (Object.prototype.hasOwnProperty.call(x, k)) y[k] = x[k];
-        y.chapter = (x.source ? x.source + ' · ' : '') + (x.chapter || '未分章');
-        return y;
-      });
       var total = byId('mgTotal');
-      if (total) total.textContent = items.length;
+      if (total) total.textContent = B.items.length;
       var primary = byId('mgPrimary');
-      if (primary) primary.textContent = items.length;
-      window.OrbitQuiz.mount(mount, { id: 'maogai', items: items, perPage: 8 });
-      var singleBtn = byId('mgChoiceSingleBtn');
-      if (singleBtn) {
-        singleBtn.addEventListener('click', function () {
-          var singleTab = mount.querySelector('[data-type="single"]');
-          var allTab = mount.querySelector('[data-type="all"]');
-          var on = !singleBtn.classList.contains('on');
-          singleBtn.classList.toggle('on', on);
-          singleBtn.textContent = on ? '已切到单选（点此看全部）' : '一键只刷单选（667 题）';
-          if (on && singleTab) singleTab.click();
-          else if (!on && allTab) allTab.click();
+      if (primary) primary.textContent = B.items.length;
+      onSectionVisible('choice', function () {
+        var items = B.items.map(function (x) {
+          var y = {};
+          for (var k in x) if (Object.prototype.hasOwnProperty.call(x, k)) y[k] = x[k];
+          y.chapter = (x.source ? x.source + ' · ' : '') + (x.chapter || '未分章');
+          return y;
         });
-      }
+        window.OrbitQuiz.mount(mount, { id: 'maogai', items: items, perPage: 8 });
+        var singleBtn = byId('mgChoiceSingleBtn');
+        if (singleBtn) {
+          singleBtn.addEventListener('click', function () {
+            var singleTab = mount.querySelector('[data-type="single"]');
+            var allTab = mount.querySelector('[data-type="all"]');
+            var on = !singleBtn.classList.contains('on');
+            singleBtn.classList.toggle('on', on);
+            singleBtn.textContent = on ? '已切到单选（点此看全部）' : '一键只刷单选（667 题）';
+            if (on && singleTab) singleTab.click();
+            else if (!on && allTab) allTab.click();
+          });
+        }
+      });
     }
   }
 
-  /* real exam bank */
+  /* real exam bank (lazy mounted on real tab) */
   if (S.real && S.real.length && window.OrbitQuiz) {
     var realMount = byId('mgRealQuiz');
     if (realMount) {
-      window.OrbitQuiz.mount(realMount, { id: 'maogai-real', items: S.real, perPage: 8 });
+      onSectionVisible('real', function () {
+        window.OrbitQuiz.mount(realMount, { id: 'maogai-real', items: S.real, perPage: 8 });
+      });
     }
   }
 
-  /* high-frequency points */
+  /* high-frequency points (lazy mounted on points tab) */
   var points = S.points || [];
   var pointTotal = byId('mgPointTotal');
   if (pointTotal) pointTotal.textContent = points.length;
   var pointsBox = byId('mgPoints');
   if (pointsBox) {
+    onSectionVisible('points', function () {
     var chapters = [];
     points.forEach(function (p) {
       if (p.chapter && chapters.indexOf(p.chapter) < 0) chapters.push(p.chapter);
@@ -339,7 +369,7 @@
       if (count) count.textContent = '显示 ' + slice.length + ' / ' + list.length + ' 条（全库 ' + points.length + ' 条' + (state.hideCh5 ? '，已隐藏第五章' : '') + '）';
     }
     var search = byId('mgPointSearch');
-    if (search) search.addEventListener('input', function () { state.q = this.value.trim(); shown = 12; renderPoints(); });
+    if (search) search.addEventListener('input', debounce(function () { state.q = this.value.trim(); shown = 12; renderPoints(); }, 110));
     if (chSel) chSel.addEventListener('change', function () {
       state.chapter = this.value;
       if (isCh5New(this.value) && state.hideCh5) {
@@ -369,15 +399,17 @@
       renderPoints();
     });
     renderPoints();
+    });
   }
 
-  /* essay bank */
+  /* essay bank (lazy mounted on essay tab) */
   var E = window.MAOGAI_ESSAY || { items: [] };
   var essayBox = byId('mgEssay');
   if (essayBox) {
     var essays = E.items || [];
     var et = byId('mgEssayTotal');
     if (et) et.textContent = essays.length;
+    onSectionVisible('essay', function () {
     var ech = byId('mgEssayChapter');
     var echapters = [];
     essays.forEach(function (x) { if (x.chapter && echapters.indexOf(x.chapter) < 0) echapters.push(x.chapter); });
@@ -423,7 +455,7 @@
       if (count) count.textContent = '显示 ' + slice.length + ' / ' + list.length + ' 题（全库 ' + essays.length + ' 题' + (estate.hideCh5 ? '，已隐藏第五章' : '') + '）';
     }
     var es = byId('mgEssaySearch');
-    if (es) es.addEventListener('input', function () { estate.q = this.value.trim(); eshown = 10; renderEssay(); });
+    if (es) es.addEventListener('input', debounce(function () { estate.q = this.value.trim(); eshown = 10; renderEssay(); }, 110));
     if (ech) ech.addEventListener('change', function () {
       estate.chapter = this.value;
       if (isCh5New(this.value) && estate.hideCh5) {
@@ -451,14 +483,16 @@
     });
     if (emore) emore.addEventListener('click', function () { eshown += 10; renderEssay(); });
     renderEssay();
+    });
   }
 
-  /* confusion pairs */
+  /* confusion pairs (lazy mounted on confusions section) */
   var confBox = byId('mgConfusions');
   if (confBox) {
     var conf = S.confusions || [];
     var confTotal = byId('mgConfTotal');
     if (confTotal) confTotal.textContent = conf.length;
+    onSectionVisible('confusions', function () {
     var confShown = 8;
     var confMore = byId('mgConfMore');
     var confCount = byId('mgConfCount');
@@ -474,5 +508,6 @@
     }
     if (confMore) confMore.addEventListener('click', function () { confShown += 8; renderConf(); });
     renderConf();
+    });
   }
 })();

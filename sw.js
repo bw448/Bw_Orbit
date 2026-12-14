@@ -1,52 +1,133 @@
-﻿const CACHE = 'orbit-shell-v48';
-const ASSETS = [
-  './', './index.html', './guide.html', './semesters.html', './sem2-1.html', './sem2-2.html', './sem3-1.html', './sem3-2.html',
-  './remote.html', './python.html', './python-guide.html', './kaoyan-remote.html', './zero-remote.html',
-  './zero-python.html', './ebook.html', './bw-talk.html', './opensource.html', './nature-geo.html', './nature-notes.html', './maogai.html', './probability.html', './arcgis.html', './competitions.html', './manifest.webmanifest',
-  './assets/orbit.css', './assets/apple.css', './assets/apple.css?v=2', './assets/landing.css', './assets/landing.css?v=7', './assets/landing.js', './assets/landing.js?v=2', './assets/guide.css?v=3', './assets/guide.js?v=3', './assets/onboarding.js?v=1', './assets/ebook.css?v=7', './assets/ebook.js?v=9', './assets/python-papers.css', './assets/course.css', './assets/course.css?v=4', './assets/course.js', './assets/quiz.css?v=5', './assets/quiz.js?v=13', './assets/course-ai.css?v=2', './assets/course-ai.js?v=3', './assets/arcgis.css?v=3', './assets/arcgis.js?v=4', './assets/maogai.js?v=5', './assets/maogai.css?v=4', './assets/python-guide.css?v=2', './assets/python-guide.js?v=5', './assets/competitions.css', './assets/competitions.css?v=2', './assets/competitions.js', './assets/bw.css', './assets/bw.css?v=4', './assets/bw.js', './assets/bw.js?v=2', './assets/cloudbase-config.js', './assets/cloudbase-config.js?v=2', './assets/competitions-data.js', './assets/notes.css', './assets/nature-notes.css?v=1', './assets/nature-notes.js?v=1', './assets/ai.css', './assets/ai.css?v=3', './assets/study.css', './assets/course-tabs.js?v=3', './assets/opensource.css?v=2', './assets/opensource.js?v=1', './assets/opensource-data.js?v=20261110', './assets/rs-ai.css?v=6', './assets/rs-ai.css?v=7', './assets/rs-appendix.css?v=3', './assets/rs-appendix.js?v=6', './assets/rs-appendix-data.js?v=2',
-  './assets/math-render.js?v=1', './assets/ai.js', './assets/ai.js?v=6', './assets/study.js?v=2', './assets/study.js?v=3',
-  './assets/rs-ai.js?v=8', './assets/rs-ai.js?v=10', './assets/glossary.js?v=4', './assets/glossary.js?v=6',
-  './assets/pwa.js',
-  './assets/ebooks/books.js?v=5',
-  './assets/ebooks/covers/nature.jpg', './assets/ebooks/covers/maogai.jpg', './assets/ebooks/covers/probability.jpg', './assets/ebooks/covers/remote.jpg', './assets/ebooks/covers/arcgis.jpg',
-  './assets/pdfjs/pdf.min.js', './assets/pdfjs/pdf.worker.min.js',
-  './assets/codemirror/codemirror.min.css', './assets/codemirror/codemirror.min.js',
-  './assets/codemirror/mode/python/python.min.js',
-  './assets/codemirror/addon/edit/closebrackets.min.js', './assets/codemirror/addon/edit/matchbrackets.min.js',
-  './assets/vendor/anime.min.js',
-  './assets/icon-192.png', './assets/icon-512.png',
-  './assets/homework/ch2-1.png', './assets/homework/ch2-2.png',
-  './assets/homework/hw4-ir-scanner.svg', './assets/homework/hw5-color-mixing.svg', './assets/homework/hw5-mean-kernel.svg'
+﻿const CACHE = 'orbit-shell-v49';
+const PAGE_CACHE = 'orbit-ebook-pages-v1';
+const MAX_EBOOK_PAGES = 80;
+const CORE_SHELL = [
+  './index.html',
+  './sem2-1.html',
+  './remote.html',
+  './ebook.html',
+  './assets/apple.css?v=3',
+  './assets/orbit.css?v=2',
+  './assets/pwa.js?v=2',
+  './assets/course-tabs.js?v=4',
+  './assets/ai-core.js?v=1',
+  './assets/ebooks/books.js?v=6'
 ];
+
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
+  e.waitUntil(
+    caches.open(CACHE).then(c =>
+      Promise.allSettled(CORE_SHELL.map(url => c.add(url)))
+    ).catch(() => {})
+  );
 });
+
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(k => k !== CACHE && k !== PAGE_CACHE).map(k => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
 });
+
+function trimCache(cacheName, maxItems) {
+  caches.open(cacheName).then(cache => {
+    cache.keys().then(keys => {
+      if (keys.length <= maxItems) return;
+      const drop = keys.slice(0, keys.length - maxItems);
+      drop.forEach(k => cache.delete(k));
+    });
+  }).catch(() => {});
+}
+
+function offlineResponse(pathname) {
+  const html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Orbit · 暂时离线</title>' +
+    '<style>body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff;color:#1d1d1f;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}.box{max-width:420px}h1{font-size:22px;margin:0 0 10px}p{font-size:14px;color:#6e6e73;line-height:1.7;margin:0 0 20px}button,a{display:inline-block;padding:10px 18px;border-radius:999px;font-size:13px;text-decoration:none;margin:4px}button{background:#0071e3;color:#fff;border:0;cursor:pointer}a{border:1px solid #d2d2d7;color:#1d1d1f}</style>' +
+    '</head><body><div class="box"><h1>网络连接暂时中断</h1>' +
+    '<p>当前页面（' + pathname.replace(/[<>&"]/g, '') + '）尚未缓存在本机。请检查网络后重试，不会强行跳回首页。</p>' +
+    '<button onclick="location.reload()">重新加载</button><a href="sem2-1.html">返回大二上</a></div></body></html>';
+  return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
   if (e.request.method !== 'GET') return;
-  // Never cache large downloads or handle them in the SW.
-  if (/\.(pdf|docx|zip|mp4|mov|webm)$/i.test(url.pathname) || url.pathname.includes('/assets/ebooks/') || url.pathname.includes('/assets/papers/')) return;
 
-  function networkFirst(request) {
-    const cacheKey = request.mode === 'navigate' ? (url.origin + url.pathname) : request;
-    return fetch(request, { cache: 'no-store' }).then(function (resp) {
-      if (resp && resp.ok) {
-        const copy = resp.clone();
-        caches.open(CACHE).then(function (c) { c.put(cacheKey, copy); });
-      }
-      return resp;
-    }).catch(function () {
-      return caches.match(request).then(function (r) {
-        return r || caches.match(request, { ignoreSearch: true });
-      }).then(function (r) {
-        return r || (request.mode === 'navigate' ? caches.match('./index.html') : Response.error());
-      });
-    });
+  const p = url.pathname;
+  // Pass large binary downloads straight through to network.
+  if (/\.(pdf|docx|zip|mp4|mov|webm)$/i.test(p) ||
+      p.includes('/assets/ebooks/download/') ||
+      p.includes('/assets/papers/') ||
+      p.includes('/assets/resources/') ||
+      p.includes('/assets/handbooks/')) {
+    return;
   }
-  e.respondWith(networkFirst(e.request));
+
+  // E-book rendered page images: Cache-First with bounded LRU cache (instant page flips!).
+  if (p.includes('/assets/ebooks/pages/')) {
+    e.respondWith(
+      caches.open(PAGE_CACHE).then(cache =>
+        cache.match(e.request).then(cached => {
+          if (cached) return cached;
+          return fetch(e.request).then(resp => {
+            if (resp && resp.ok) {
+              cache.put(e.request, resp.clone());
+              trimCache(PAGE_CACHE, MAX_EBOOK_PAGES);
+            }
+            return resp;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  // HTML page navigations & HTML prefetches: Stale-While-Revalidate keyed by pathname.
+  const isNav = e.request.mode === 'navigate' || /\.html?$/i.test(p) || p.endsWith('/');
+  if (isNav) {
+    const pageKey = url.origin + (p.endsWith('/') ? p + 'index.html' : p);
+    e.respondWith(
+      caches.open(CACHE).then(cache =>
+        cache.match(pageKey).then(cached => {
+          const networkFetch = fetch(e.request).then(resp => {
+            if (resp && resp.ok && (resp.headers.get('content-type') || '').includes('text/html')) {
+              cache.put(pageKey, resp.clone());
+            }
+            return resp;
+          }).catch(() => null);
+
+          if (cached) {
+            e.waitUntil(networkFetch);
+            return cached;
+          }
+          return networkFetch.then(resp => resp || offlineResponse(p));
+        })
+      )
+    );
+    return;
+  }
+
+  // Versioned & static site assets (CSS, JS, SVG, covers, books.js): Stale-While-Revalidate.
+  e.respondWith(
+    caches.open(CACHE).then(cache =>
+      cache.match(e.request).then(cached => {
+        const networkFetch = fetch(e.request).then(resp => {
+          if (resp && resp.ok) cache.put(e.request, resp.clone());
+          return resp;
+        }).catch(() => null);
+
+        if (cached) {
+          e.waitUntil(networkFetch);
+          return cached;
+        }
+        return networkFetch.then(resp => resp || cache.match(e.request, { ignoreSearch: true }) || Response.error());
+      })
+    )
+  );
 });
