@@ -1,4 +1,4 @@
-﻿const CACHE = 'orbit-shell-v49';
+﻿const CACHE = 'orbit-shell-v50';
 const PAGE_CACHE = 'orbit-ebook-pages-v1';
 const MAX_EBOOK_PAGES = 80;
 const CORE_SHELL = [

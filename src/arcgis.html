@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>ArcGIS 空间分析 · 大二上 / Orbit</title>
-<meta name="description" content="ArcGIS 空间分析期末复习：考试结构（不定项选择题）、85 道客观题自测、ArcScene 与 ArcGlobe 对比、气温随海拔插值、名词解释、四个底层算法、六个实操流程与论述模板。Orbit 地信学习站。">
+<meta name="description" content="ArcGIS 空间分析期末复习：考试结构（不定项选择题）、85 道客观题自测、梯形法多边形面积及代码、ArcScene 与 ArcGlobe 对比、气温随海拔插值、名词解释、四个底层算法、六个实操流程与论述模板。Orbit 地信学习站。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='3' fill='%230b7285'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%231d1d1f' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/apple.css?v=3">
 <link rel="stylesheet" href="assets/course.css?v=4">
@@ -77,7 +77,7 @@
       <div class="exam-grid" id="examGrid"></div>
       <div class="ag-score" id="scoreBar"></div>
       <div class="course-notice"><b>划重点</b><span id="courseNotice">__NOTICE__</span></div>
-      <p class="ag-section-note"><b>复习顺序建议：</b>先看下方老师最新划出的不定项高频表（ArcScene vs ArcGlobe）与气温随海拔插值，再用 85 道客观题把概念过一遍，接着背 10 道简答和 8 道分析，最后练四个算法和六个实操流程。判断题一定要写改正理由，这是最容易丢的一半分。</p>
+      <p class="ag-section-note"><b>复习顺序建议：</b>先看下方最新考前重点（不定项高频表 ArcScene vs ArcGlobe、气温随海拔插值与梯形法算多边形面积），再用 85 道客观题把概念过一遍，接着背 10 道简答和 8 道分析，最后练四个算法（重点手写梯形法及其代码）和六个实操流程。判断题一定要写改正理由，这是最容易丢的一半分。</p>
     </div>
   </section>
 
@@ -122,7 +122,7 @@
     <div class="course-shell">
       <div class="section-head">
         <div><div class="eyebrow">Algorithms</div><h2>四个算法，<br>文字＋代码。</h2></div>
-        <p class="section-lede">简答必考算法思想。答题格式：先完整文字描述流程，再写带注释代码；不要只背公式。</p>
+        <p class="section-lede">简答/计算必考底层算法（最新重点：01 梯形法计算多边形面积及其代码）。答题格式：先完整文字描述几何原理与步骤，再写带注释代码；不要只背公式。</p>
       </div>
       <div class="algo-list" id="algoList"></div>
     </div>
@@ -200,7 +200,7 @@
 
 <script>window.ARCGIS = __ARCGIS__;</script>
 <script src="assets/quiz.js?v=14"></script>
-<script src="assets/arcgis.js?v=5"></script>
+<script src="assets/arcgis.js?v=6"></script>
 <script src="assets/ai-core.js?v=1" defer></script>
 <script src="assets/course-ai.js?v=4" defer></script>
 <script>window.ORBIT_TABS = {course:'ArcGIS', tabs:[

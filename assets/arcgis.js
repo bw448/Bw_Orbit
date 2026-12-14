@@ -50,7 +50,7 @@
       '<div class="ag-hi-alert"><b>考试变动</b><span>' + esc(H.alert || '') + '</span></div>' +
       '<div class="ag-hi-card"><div class="essay-k">' + esc(H.surface.title) + '</div>' +
       '<ul class="ag-hi-list">' + (H.surface.points || []).map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('') + '</ul>' +
-      '<div class="ag-hi-links"><a href="?tab=qa">去看分析题 08：气温随海拔变化插值完整步骤 ›</a><a href="?tab=quiz">去做 6 道最新不定项专项题 ›</a></div></div>' +
+      '<div class="ag-hi-links"><a href="?tab=terms#algo">去看算法 01：梯形法计算多边形面积及代码 ›</a><a href="?tab=qa">去看分析题 08：气温随海拔变化插值完整步骤 ›</a><a href="?tab=quiz">去做 6 道最新不定项专项题 ›</a></div></div>' +
       '<div class="ag-hi-card"><div class="essay-k">' + esc(H.compare.title) + '</div>' +
       '<ul class="ag-hi-summary">' + ((H.compare && H.compare.summary) || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
       '<div class="ag-cmp-wrap"><table class="ag-cmp-table"><thead><tr><th>功能 / 工具条</th><th>ArcScene</th><th>ArcGlobe</th></tr></thead><tbody>' +
@@ -132,7 +132,9 @@
         '<div class="algo-body">' +
         '<div class="algo-block"><div class="algo-k">原理</div><p>' + esc(a.principle) + '</p></div>' +
         '<div class="algo-block"><div class="algo-k">步骤</div><ol>' + (a.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
+        (a.example && a.example.length ? '<div class="algo-block"><div class="algo-k">手算示例</div>' + a.example.map(function (line) { return '<p>' + esc(line) + '</p>'; }).join('') + '</div>' : '') +
         '<div class="algo-block"><div class="algo-k">C 语言注释代码</div><pre class="algo-code">' + esc(a.code) + '</pre></div>' +
+        (a.pyCode ? '<div class="algo-block"><div class="algo-k">Python 参考代码</div><pre class="algo-code">' + esc(a.pyCode) + '</pre></div>' : '') +
         '<div class="algo-exam"><b>答题提醒</b>' + esc(a.exam) + '</div>' +
         '</div></details>';
     }).join('');

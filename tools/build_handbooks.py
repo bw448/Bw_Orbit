@@ -553,9 +553,9 @@ def build_probability():
     meta = C.PROB_META
     doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
         ("科目", "概率论与数理统计 · 大二上"),
-        ("适用", "期末复习 / 公式速查 / 计算题"),
-        ("数据", "Orbit probability.html；60 题自测；2022—2023 期末卷；2025—2026 回忆版"),
-        ("版本", "v1.0 · " + C.TODAY),
+        ("2026 题型", "填空题 + 判断题 + 计算题（无选择题）"),
+        ("数据", "Orbit probability.html；60 题自测（填空/判断优先）；2022—2023 期末卷；2025—2026 回忆版"),
+        ("版本", "v2.0 · " + C.TODAY),
     ], meta["running"], toc_levels="1-1")
     part_exam(doc, C.PROB_EXAM)
 
@@ -594,11 +594,13 @@ def build_probability():
         h2(doc, title)
         bullets(doc, items, size=9.2)
 
-    h1(doc, "第四部分 60 题自测（附解析）", page_break=False)
+    h1(doc, "第四部分 60 题自测（附解析 · 填空与判断优先）", page_break=False)
     bank = load("probability_bank.json")["items"]
-    p(doc, "按章节刷；计算题先自己写，再对照解析。自编题不是官方题，遇到分歧以教材/老师为准。", size=9.4)
-    for typ, label in (("single", "一、单项选择题"), ("multi", "二、多项选择题"),
-                       ("fill", "三、填空题"), ("judge", "四、判断题")):
+    p(doc, "2026 最新题型为【填空、判断、计算】（无选择题），本部分已将填空题与判断题排在最前；后面的单选/多选请遮住选项，直接当填空母题与概念辨析题来练。自编题不是官方题，遇到分歧以教材/老师为准。", size=9.4)
+    for typ, label in (("fill", "一、填空题（今年必考题型）"),
+                       ("judge", "二、判断题（今年必考题型）"),
+                       ("single", "三、单项选择题（遮选项当填空母题练）"),
+                       ("multi", "四、多项选择题（当判断辨析题练）")):
         items = [x for x in bank if x.get("type") == typ]
         if not items:
             continue
@@ -613,7 +615,8 @@ def build_probability():
         h3(doc, title)
         p(doc, q, size=9.4)
         bullets(doc, sol, size=9.2)
-    h2(doc, "2022—2023 学年 · 选择题 15 道（附答案）")
+    h2(doc, "2022—2023 学年 · 原选择题 15 道（今年遮选项当填空/计算小题练）")
+    note(doc, "今年无选择题，本表保留原题干与结论，复习时请遮住答案直接手算或口答结论（第 14 题原为选项比较，直接记结论：样本均值 X̄ 是最有效的无偏估计）。", size=8.4)
     table(doc, ["#", "题干", "答案", "要点"],
           [[a, b, c, d] for a, b, c, d in C.PROB_REAL_2023],
           widths=[0.9, 8.6, 2.6, 4.9], size=7.9)
@@ -896,9 +899,9 @@ def build_arcgis():
     a = load("arcgis_bank.json")
     doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
         ("科目", "ArcGIS 空间分析 · 大二上"),
-        ("适用", "期末复习 / 不定项专项 / 算法 / 实操流程"),
-        ("数据", "Orbit arcgis.html；%d 道客观题（含不定项）；18 名词；4 算法；6 实操；%d 分析" % (len(a["bank"]), len(a["analysis"]))),
-        ("版本", "v1.1 · " + C.TODAY),
+        ("适用", "期末复习 / 不定项专项 / 梯形法及代码 / 实操流程"),
+        ("数据", "Orbit arcgis.html；%d 道客观题（含不定项）；18 名词；4 算法（含梯形法）；6 实操；%d 分析" % (len(a["bank"]), len(a["analysis"]))),
+        ("版本", "v1.2 · " + C.TODAY),
     ], meta["running"])
     part_exam(doc, C.AG_EXAM)
 
@@ -997,9 +1000,15 @@ def build_arcgis():
         p(doc, algo["principle"], size=9.3)
         h3(doc, "算法步骤")
         numbered(doc, algo["steps"], size=9.1)
+        if algo.get("example"):
+            h3(doc, "手算示例")
+            bullets(doc, algo["example"], size=8.9)
         if algo.get("code"):
-            h3(doc, "参考代码（带注释）")
+            h3(doc, "C 语言参考代码（带注释）")
             code(doc, algo["code"], size=7.4)
+        if algo.get("pyCode"):
+            h3(doc, "Python 参考代码（带注释）")
+            code(doc, algo["pyCode"], size=7.4)
         p(doc, "考场写法：" + algo["exam"], size=9.1, color=INK)
 
     h1(doc, "第五部分 软件实操：6 个综合流程")

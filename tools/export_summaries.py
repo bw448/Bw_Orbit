@@ -268,15 +268,30 @@ def formula_box(doc, text):
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
-def code_block(doc, text):
+def code_block(doc, text, size=8.5):
     p = doc.add_paragraph()
-    p.paragraph_format.left_indent = Cm(0.4)
-    p.paragraph_format.space_after = Pt(6)
-    r = p.add_run(text)
-    r.font.name = "Consolas"
-    r.font.size = Pt(8.5)
-    r.font.color.rgb = INK
-    r._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "等线")
+    p.paragraph_format.left_indent = Cm(0.35)
+    p.paragraph_format.space_before = Pt(2)
+    p.paragraph_format.space_after = Pt(5)
+    p.paragraph_format.line_spacing = 1.1
+    pPr = p._p.get_or_add_pPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), "F5F5F7")
+    pPr.append(shd)
+    lines = str(text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    if len(lines) <= 22:
+        p.paragraph_format.keep_together = True
+    for i, line in enumerate(lines):
+        if i:
+            p.add_run().add_break()
+        r = p.add_run(line.rstrip())
+        r.font.name = "Consolas"
+        r.font.size = Pt(size)
+        r.font.color.rgb = INK
+        r._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "等线")
+    return p
 
 
 def matrix_table(doc, rows, caption=None):
@@ -701,7 +716,17 @@ def doc_arcgis():
     for algo in a["algorithms"]:
         h2(doc, "算法 · " + algo["title"])
         para(doc, algo["principle"])
-        para(doc, "答题： " + algo["exam"])
+        if algo.get("steps"):
+            numbered(doc, algo["steps"])
+        if algo.get("example"):
+            bullets(doc, algo["example"])
+        if algo.get("code"):
+            para(doc, "C 语言注释代码：", size=9.5, color=MUTED)
+            code_block(doc, algo["code"])
+        if algo.get("pyCode"):
+            para(doc, "Python 参考代码：", size=9.5, color=MUTED)
+            code_block(doc, algo["pyCode"])
+        para(doc, "答题：" + algo["exam"])
     for wf in a["workflows"]:
         h2(doc, "实操 · " + wf["title"])
         para(doc, wf["goal"])
@@ -785,7 +810,7 @@ def main():
         extra_rows=[["优先顺序", "勾画/画勾 ＞ 圈画 ＞ 手写问题 ＞ 教材通读"]]))
     jobs.append(doc_course(
         "probability", "概率论复习总纲.docx",
-        "概率论与数理统计 · 期末复习总纲", "大二上 · PPT 原题优先",
+        "概率论与数理统计 · 期末复习总纲", "大二上 · 2026 最新题型：填空 / 判断 / 计算 · PPT 原题优先",
         ["src/courses.json", "src/probability_bank.json"], ["probability.html"],
         extra_rows=[["原题优先级", "老师 PPT 上的题 > 2022—2023 期末卷 > 教材习题"]]))
     names = []
