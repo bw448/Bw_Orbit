@@ -55,7 +55,7 @@ git commit -m "说明"
 git push -u origin feat/your-change
 ```
 
-GitHub Pages 切换为 **GitHub Actions** 部署（`.github/workflows/deploy-pages.yml`）后，合入 `main` 会自动构建、校验并发布（同时每 6 小时自动刷新开源快照，不再直接向 `main` 推送 bot commit）。确认 Actions 部署成功后，可运行 `python tools/untrack_generated.py --apply` 停止在 Git 中追踪生成的 HTML，彻底消除多人构建冲突。
+GitHub Pages 已切换为 **GitHub Actions** 部署（`.github/workflows/deploy-pages.yml`），根目录 26 个生成 HTML 与 `assets/opensource-data.js` 已加入 `.gitignore` 不再入库；合入 `main` 后会自动构建、校验并发布（同时每 6 小时自动刷新开源快照），彻底消除多人构建冲突。本地预览前运行 `python build.py` 或直接双击 `start.bat` 即可。
 
 ## 当前结构
 
