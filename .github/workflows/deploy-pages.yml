@@ -1,0 +1,94 @@
+name: Deploy Orbit to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every 6 hours: refresh open-source project snapshot and redeploy without committing to main.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static site
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh open-source repository snapshot (best effort)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tools/sync_opensource.py || echo "::warning::Open-source snapshot refresh skipped; using committed snapshot."
+
+      - name: Build site
+        run: python build.py
+
+      - name: Stage public static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          shopt -s nullglob
+          for f in *.html; do
+            case "$f" in
+              _qa_*) continue ;;
+            esac
+            cp -P "$f" _site/
+          done
+          cp -RP assets _site/assets
+          rm -rf _site/assets/_generated_unused _site/assets/courses
+          for f in manifest.webmanifest sw.js robots.txt .nojekyll; do
+            if [ -f "$f" ]; then
+              cp -P "$f" _site/
+            fi
+          done
+          if [ -n "$(find _site -type l)" ]; then
+            echo "::error::Symlinks are forbidden inside staged _site/"
+            find _site -type l
+            exit 1
+          fi
+
+      - name: Validate built and staged site before upload
+        run: python tools/check_site.py --site-dir _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

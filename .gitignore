@@ -13,8 +13,14 @@ assets/courses/
 
 # local build/test artefacts
 .work/
+_site/
 __pycache__/
 *.pyc
 *.log
+.env
+.env.*
+.vscode/
+.idea/
+*.swp
 .DS_Store
 Thumbs.db

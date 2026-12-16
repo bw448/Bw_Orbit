@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Orbit 线上学习站
+    url: https://bw448.github.io/Bw_Orbit/
+    about: 访问最新在线版本确认问题是否仍然存在
+  - name: 协作与开发指南（CONTRIBUTING）
+    url: https://github.com/bw448/Bw_Orbit/blob/main/CONTRIBUTING.md
+    about: 想直接提 PR 参与开发或维护，请先阅读协作说明

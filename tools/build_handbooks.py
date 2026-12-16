@@ -37,11 +37,17 @@ DOCX_DIR = os.path.join(WORK, "docx")
 
 
 def _desktop_sub(rel):
+    env_dir = os.environ.get("ORBIT_HANDBOOK_DIR")
+    if env_dir:
+        return env_dir
     if os.name == "nt":
-        return os.path.expanduser(os.path.join("~", "Desktop", rel))
-    wsl_desk = "/mnt/c/Users/Lenovo/Desktop"
-    if os.path.isdir(wsl_desk):
-        return os.path.join(wsl_desk, rel.replace("\\", "/"))
+        desk_root = os.path.expanduser(r"~\Desktop\地信大二上")
+        if os.path.isdir(desk_root):
+            return os.path.expanduser(os.path.join("~", "Desktop", rel))
+        return os.path.join(WORK, "pdf")
+    wsl_root = "/mnt/c/Users/Lenovo/Desktop/地信大二上"
+    if os.path.isdir(wsl_root):
+        return os.path.join("/mnt/c/Users/Lenovo/Desktop", rel.replace("\\", "/"))
     return os.path.join(WORK, "pdf")
 
 

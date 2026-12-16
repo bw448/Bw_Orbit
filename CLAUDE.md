@@ -5,8 +5,10 @@
 - 本地根目录：`E:\地信复习系统`
 - GitHub：`https://github.com/bw448/Bw_Orbit`
 - 线上：`https://bw448.github.io/Bw_Orbit/`
-- 技术栈：纯静态 HTML / CSS / JS，无框架；GitHub Pages 部署
-- 本地服务：`start.bat` 或 `python -m http.server 8765`
+- 技术栈：纯静态 HTML / CSS / JS，无框架；GitHub Pages 部署（支持 GitHub Actions 自动构建与部署）
+- 协作指南：[CONTRIBUTING.md](CONTRIBUTING.md)；代码协议：[LICENSE](LICENSE)（MIT，不含第三方教材版权）
+- CI / 安全守护：`.github/workflows/ci.yml`（`Orbit CI`）、`.github/workflows/deploy-pages.yml`（含每 6 小时开源快照刷新）、`.github/CODEOWNERS`
+- 本地服务：`start.bat`（若缺 `index.html` 会先自动 `python build.py`）或 `python -m http.server 8765`
 
 以后继续优化时，**先在这个目录启动 Claude Code**：
 
@@ -44,14 +46,16 @@ python build.py
 python tools/sync_content.py
 # 或双击 sync.bat
 
-# 查看状态 / 提交 / 部署
+# 查看状态 / 校验 / 提交（开启 main 分支保护后，请走新分支 + PR）
 git status
+python tools/check_site.py
+git checkout -b feat/your-change
 git add -A
 git commit -m "说明"
-git push origin main
+git push -u origin feat/your-change
 ```
 
-GitHub Pages 从 `main` 根目录构建；push 后等 10—30 秒。
+GitHub Pages 切换为 **GitHub Actions** 部署（`.github/workflows/deploy-pages.yml`）后，合入 `main` 会自动构建、校验并发布（同时每 6 小时自动刷新开源快照，不再直接向 `main` 推送 bot commit）。确认 Actions 部署成功后，可运行 `python tools/untrack_generated.py --apply` 停止在 Git 中追踪生成的 HTML，彻底消除多人构建冲突。
 
 ## 当前结构
 
@@ -116,11 +120,11 @@ GitHub Pages 从 `main` 根目录构建；push 后等 10—30 秒。
 - ArcGIS 题库 / 模板：`src/arcgis_bank.json`
 - 毛概选择题库：`src/maogai_bank.json`（1063 题，已去掉 2 道完全重复）；高频考点/真题/易混：`src/maogai_special.json`；大题背诵：`src/maogai_essay.json`
 - 课程总纲生成：`tools/export_summaries.py` → 桌面 `系统整理好的复习资料/`
-- 数据检查：`tools/check_site.py`（题库结构、答案下标、本地链接）
+- 数据检查：`tools/check_site.py`（题库结构、答案下标、本地链接、密钥防泄漏、CloudBase anon JWT 校验、仓库与 PR 单文件体积拦截）
 - 电子书书目：`assets/ebooks/books.js`
 - 竞赛数据：`assets/competitions-data.js`
 - 课程资料 PDF：`assets/resources/`（从 GitHub Release 镜像到站内，约 80MB；课程页资源卡直接下载，手机不再依赖 GitHub 域名）
-- 开源项目页：`src/opensource_projects.json`（手写介绍/分类）+ `src/opensource_snapshot.json`（GitHub Action 每 6 小时生成）→ `python build.py` 合并成 `assets/opensource-data.js`。页面先读站内快照，运行时再尝试 GitHub API（5 秒超时、30 分钟缓存、失败可点“重新同步”）。新增仓库由 Action 自动收录；要精美中文介绍再编辑 curated JSON。`.github/workflows/sync-opensource.yml` + `tools/sync_opensource.py` 负责定时同步
+- 开源项目页：`src/opensource_projects.json`（手写介绍/分类）+ `src/opensource_snapshot.json`（内置快照）→ `python build.py` 合并成 `assets/opensource-data.js`。页面先读站内快照，运行时再尝试 GitHub API（5 秒超时、30 分钟缓存、失败可点“重新同步”）。`.github/workflows/deploy-pages.yml` 每 6 小时自动运行 `tools/sync_opensource.py` 并重新构建部署（不再向 `main` 直接 push commit，兼容分支保护）
 - BW 的 CloudBase 配置：`assets/cloudbase-config.js`
 - BW 数据库 / RPC：`cloudbase/schema.sql`
 

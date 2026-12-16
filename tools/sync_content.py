@@ -9,11 +9,13 @@ Steps:
 
 Run: python tools/sync_content.py
 """
+import importlib.util
 import os
 import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 
 def run(script):
@@ -22,11 +24,22 @@ def run(script):
 
 
 def main():
-    run(os.path.join("tools", "extract_homework.py"))
-    run(os.path.join("tools", "check_site.py"))
+    from extract_homework import BASE as HW_BASE
+
+    if os.path.isdir(HW_BASE):
+        run(os.path.join("tools", "extract_homework.py"))
+    else:
+        print("\n==> 跳过 tools/extract_homework.py（未检测到本机桌面遥感作业源目录；协作者日常只需运行 build.py + check_site.py）")
+
     run("build.py")
-    run(os.path.join("tools", "export_summaries.py"))
-    print("\nAll synced. 网站已重建，总纲已更新。")
+    run(os.path.join("tools", "check_site.py"))
+
+    if importlib.util.find_spec("docx") is not None:
+        run(os.path.join("tools", "export_summaries.py"))
+    else:
+        print("\n==> 跳过 tools/export_summaries.py（未安装 python-docx；不影响网站构建）")
+
+    print("\nAll synced. 网站已重建并通过校验。")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,23 @@
+# Orbit 代码审查归属（配合 main 分支保护的 Require review from Code Owners 生效）
+# 重要提醒：由于当前仅有 @bw448 一位 Owner，启用“Require review from Code Owners”时，
+# 请务必在 main Ruleset 的 Bypass list 中勾选“Repository admin”（或在此添加第二位共同维护者），
+# 否则 @bw448 自己提交 PR 时会因无法自我审批而被卡住。
+# 默认所有 PR 都自动请求 @bw448 审查
+* @bw448
+
+# 高风险 / 安全边界文件：管理后台、CloudBase 配置、AI 核心、Service Worker、CI/CD
+/.github/ @bw448
+/bw-admin.html @bw448
+/src/bw-admin.html @bw448
+/assets/bw-admin.js @bw448
+/assets/cloudbase-config.js @bw448
+/cloudbase/ @bw448
+/assets/ai-core.js @bw448
+/assets/ai.js @bw448
+/sw.js @bw448
+
+# 构建引擎与核心固定题库
+/build.py @bw448
+/tools/ @bw448
+/src/python_questions.json @bw448
+/src/content.py @bw448

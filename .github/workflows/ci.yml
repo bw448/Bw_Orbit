@@ -1,0 +1,76 @@
+name: Orbit CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orbit-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Orbit CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch PR base tree for diff size guard
+        if: github.event_name == 'pull_request'
+        run: git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+
+      - name: Pre-build security, symlink and PR blob size guard
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python tools/check_site.py --pre-build --pr-base FETCH_HEAD
+          else
+            python tools/check_site.py --pre-build
+          fi
+
+      - name: Build site
+        run: python build.py
+
+      - name: Validate built data, links, secrets and repo size
+        run: python tools/check_site.py
+
+      - name: Check JS syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check sw.js
+          shopt -s nullglob
+          for f in assets/*.js assets/ebooks/*.js; do
+            node --check "$f"
+          done
+
+      - name: Check Python script syntax
+        run: |
+          python -m py_compile \
+            build.py \
+            tools/check_site.py \
+            tools/sync_opensource.py \
+            tools/sync_content.py \
+            tools/extract_homework.py \
+            tools/export_summaries.py \
+            tools/build_handbooks.py \
+            tools/untrack_generated.py

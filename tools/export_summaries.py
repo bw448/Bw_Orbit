@@ -27,11 +27,17 @@ from math_omml import append_math, split_math_segments  # noqa: E402
 
 
 def _default_out_dir():
+    env_dir = os.environ.get("ORBIT_SUMMARY_DIR")
+    if env_dir:
+        return env_dir
     if os.name == "nt":
-        return os.path.expanduser(r"~\Desktop\地信大二上\系统整理好的复习资料")
-    wsl_out = "/mnt/c/Users/Lenovo/Desktop/地信大二上/系统整理好的复习资料"
-    if os.path.isdir("/mnt/c/Users/Lenovo/Desktop"):
-        return wsl_out
+        desk_root = os.path.expanduser(r"~\Desktop\地信大二上")
+        if os.path.isdir(desk_root):
+            return os.path.join(desk_root, "系统整理好的复习资料")
+        return os.path.join(ROOT, ".work", "summaries")
+    wsl_root = "/mnt/c/Users/Lenovo/Desktop/地信大二上"
+    if os.path.isdir(wsl_root):
+        return os.path.join(wsl_root, "系统整理好的复习资料")
     return os.path.join(ROOT, ".work", "summaries")
 
 

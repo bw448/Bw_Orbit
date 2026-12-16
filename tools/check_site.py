@@ -1,17 +1,37 @@
 # -*- coding: utf-8 -*-
-"""Validate Orbit data files and local links before/after a build.
+"""Validate Orbit data files, local links, secrets, and repo size.
 
 Run: python tools/check_site.py
+     python tools/check_site.py --pr-base FETCH_HEAD   (CI PR diff guard)
 Exit code 1 if any hard error is found.
 """
+import argparse
+import base64
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ERRORS = []
 WARNS = []
+
+PR_FILE_LIMIT_MB = 15.0
+REPO_WARN_LIMIT_MB = 800.0
+REPO_HARD_LIMIT_MB = 950.0
+
+SECRET_PATTERNS = [
+    ("API key (sk-...)", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
+    ("GitHub classic token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+    ("GitHub fine-grained token", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+    ("Tencent Cloud SecretId", re.compile(r"\bAKID[A-Za-z0-9]{20,}\b")),
+    ("Private key block", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----")),
+    (
+        "Hardcoded secret assignment",
+        re.compile(r"""(?i)(?:secret_?key|secret_?id|service_role)\s*[:=]\s*["'][A-Za-z0-9+/=_-]{16,}["']"""),
+    ),
+]
 
 
 def err(msg):
@@ -229,14 +249,214 @@ def check_links():
     print("links:", len(pages), "pages checked,", missing, "missing")
 
 
+TEXT_EXTS = {".html", ".js", ".mjs", ".cjs", ".css", ".json", ".py", ".md", ".yml", ".yaml", ".sql", ".txt", ".webmanifest", ".svg"}
+VENDOR_ASSET_DIRS = {"codemirror", "pdfjs", "_generated_unused", "courses"}
+MAX_TEXT_SCAN_BYTES = 2 * 1024 * 1024
+
+
+def _iter_dir_text_files(base_dir, prefix="", skip_dirs=()):
+    if not os.path.isdir(base_dir):
+        return
+    skip_set = set(skip_dirs)
+    for dirpath, dirnames, filenames in os.walk(base_dir, followlinks=False):
+        dirnames[:] = sorted(d for d in dirnames if d not in skip_set)
+        for name in sorted(filenames):
+            if os.path.splitext(name)[1].lower() not in TEXT_EXTS:
+                continue
+            full = os.path.join(dirpath, name)
+            if os.path.islink(full):
+                continue
+            try:
+                if os.path.getsize(full) > MAX_TEXT_SCAN_BYTES:
+                    continue
+            except OSError:
+                continue
+            rel = os.path.relpath(full, base_dir).replace("\\", "/")
+            if prefix:
+                rel = prefix + "/" + rel
+            if rel == "tools/check_site.py":
+                continue
+            yield rel, full
+
+
+def _iter_text_files(site_dir=None):
+    seen = set()
+    for rel in ("build.py", "sw.js", "manifest.webmanifest", "robots.txt", "README.md", "CONTRIBUTING.md"):
+        full = os.path.join(ROOT, rel)
+        if os.path.isfile(full) and not os.path.islink(full):
+            seen.add(rel)
+            yield rel, full
+
+    for folder, skips in (
+        ("src", ("__pycache__", ".git")),
+        ("assets", VENDOR_ASSET_DIRS | {"__pycache__", ".git"}),
+        ("tools", ("__pycache__", ".git")),
+        (".github", (".git",)),
+        ("cloudbase", (".git",)),
+    ):
+        for rel, full in _iter_dir_text_files(os.path.join(ROOT, folder), folder, skips):
+            if rel not in seen:
+                seen.add(rel)
+                yield rel, full
+
+    if site_dir:
+        site_abs = os.path.abspath(os.path.join(ROOT, site_dir))
+        for rel, full in _iter_dir_text_files(site_abs, site_dir.rstrip("/"), VENDOR_ASSET_DIRS):
+            yield rel, full
+
+
+def check_symlinks(site_dir=None):
+    if os.path.isdir(os.path.join(ROOT, ".git")):
+        try:
+            out = subprocess.check_output(["git", "-C", ROOT, "ls-files", "-s", "-z"], stderr=subprocess.DEVNULL)
+            for rec in out.split(b"\0"):
+                if not rec:
+                    continue
+                if rec.startswith(b"120000 "):
+                    path_part = rec.split(b"\t", 1)[-1].decode("utf-8", errors="replace")
+                    err("security: git-tracked symlink is forbidden: %s" % path_part)
+        except Exception as e:
+            err("security: failed to check git symlinks (%s)" % e)
+
+    for check_root in [os.path.join(ROOT, "assets")] + ([os.path.abspath(os.path.join(ROOT, site_dir))] if site_dir else []):
+        if not os.path.isdir(check_root):
+            continue
+        for dirpath, dirnames, filenames in os.walk(check_root, followlinks=False):
+            for name in list(dirnames) + list(filenames):
+                full = os.path.join(dirpath, name)
+                if os.path.islink(full):
+                    rel = os.path.relpath(full, ROOT).replace("\\", "/")
+                    err("security: symlink is forbidden in published tree: %s" % rel)
+
+
+def _check_cloudbase_jwt(cb_path, label):
+    if not os.path.isfile(cb_path):
+        err("security: missing %s" % label)
+        return
+    cb_text = open(cb_path, encoding="utf-8", errors="ignore").read()
+    key_matches = re.findall(r'\bkey\s*:\s*["\']([^"\']+)["\']', cb_text)
+    jwt_matches = re.findall(r"eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+", cb_text)
+    if len(key_matches) != 1 or not jwt_matches:
+        err("security: %s must contain exactly one anon JWT key" % label)
+        return
+    tokens = list(dict.fromkeys(key_matches + jwt_matches))
+    for tok in tokens:
+        parts = tok.split(".")
+        if len(parts) != 3:
+            err("security: %s contains malformed JWT token" % label)
+            continue
+        payload_b64 = parts[1] + ("=" * (-len(parts[1]) % 4))
+        try:
+            payload = json.loads(base64.urlsafe_b64decode(payload_b64).decode("utf-8"))
+        except Exception as e:
+            err("security: %s JWT payload could not be decoded (%s)" % (label, e))
+            continue
+        role = payload.get("role")
+        sub = payload.get("sub")
+        if role != "anon" or sub != "anon" or payload.get("is_system_admin"):
+            err("security: %s JWT must have role=anon, sub=anon, is_system_admin=false (got role=%r sub=%r admin=%r)" % (
+                label, role, sub, payload.get("is_system_admin")
+            ))
+
+
+def check_secrets(site_dir=None):
+    checked = 0
+    for rel, full in _iter_text_files(site_dir=site_dir):
+        try:
+            text = open(full, encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        checked += 1
+        for label, pat in SECRET_PATTERNS:
+            if pat.search(text):
+                err("security: possible %s found in %s" % (label, rel))
+
+    _check_cloudbase_jwt(os.path.join(ROOT, "assets", "cloudbase-config.js"), "assets/cloudbase-config.js")
+    if site_dir:
+        staged_cb = os.path.abspath(os.path.join(ROOT, site_dir, "assets", "cloudbase-config.js"))
+        _check_cloudbase_jwt(staged_cb, site_dir.rstrip("/") + "/assets/cloudbase-config.js")
+    print("security:", checked, "files scanned")
+
+
+def check_repo_size(pr_base=None):
+    if not os.path.isdir(os.path.join(ROOT, ".git")):
+        if pr_base:
+            err("PR diff size check requested but .git directory not found")
+        return
+    try:
+        out = subprocess.check_output(["git", "-C", ROOT, "ls-files", "-z"], stderr=subprocess.DEVNULL)
+    except Exception as e:
+        err("failed to inspect git tracked files (%s)" % e)
+        return
+    total_bytes = 0
+    count = 0
+    for raw in out.split(b"\0"):
+        if not raw:
+            continue
+        rel = raw.decode("utf-8", errors="replace")
+        full = os.path.join(ROOT, rel)
+        if os.path.isfile(full) and not os.path.islink(full):
+            total_bytes += os.path.getsize(full)
+            count += 1
+    total_mb = total_bytes / (1024.0 * 1024.0)
+    print("repo size: %.1f MB tracked (%d files; GitHub Pages budget 1024 MB)" % (total_mb, count))
+    if total_mb >= REPO_HARD_LIMIT_MB:
+        err("repo size %.1f MB exceeds %.0f MB safety limit (GitHub Pages limit is 1 GB)" % (total_mb, REPO_HARD_LIMIT_MB))
+    elif total_mb >= REPO_WARN_LIMIT_MB:
+        warn("repo size %.1f MB is approaching the 1 GB GitHub Pages budget" % total_mb)
+
+    if pr_base:
+        try:
+            diff_out = subprocess.check_output(
+                ["git", "-C", ROOT, "diff", "-z", "--no-renames", "--name-only", "--diff-filter=AM", pr_base, "HEAD"],
+                stderr=subprocess.PIPE,
+            )
+        except Exception as e:
+            err("PR diff size check failed against %s (%s)" % (pr_base, e))
+            return
+        oversized = []
+        for raw in diff_out.split(b"\0"):
+            if not raw:
+                continue
+            rel = raw.decode("utf-8", errors="replace")
+            try:
+                blob_size = int(
+                    subprocess.check_output(
+                        ["git", "-C", ROOT, "cat-file", "-s", "HEAD:" + rel],
+                        stderr=subprocess.PIPE,
+                    ).strip()
+                )
+            except Exception as e:
+                err("PR diff size check could not read blob HEAD:%s (%s)" % (rel, e))
+                continue
+            mb = blob_size / (1024.0 * 1024.0)
+            if mb > PR_FILE_LIMIT_MB:
+                oversized.append((mb, rel))
+        for mb, rel in oversized:
+            err(
+                "PR file too large: %s (%.1f MB > %.0f MB limit; compress or host via Release/external storage)"
+                % (rel, mb, PR_FILE_LIMIT_MB)
+            )
+
+
 def main():
-    check_arcgis()
-    check_maogai()
-    check_course_bank("nature_bank.json")
-    check_course_bank("probability_bank.json")
-    check_appendix()
-    check_python()
-    check_links()
+    parser = argparse.ArgumentParser(description="Validate Orbit data, links, security, and repo size.")
+    parser.add_argument("--pr-base", default=None, help="Git ref to diff PR added/modified committed blobs against")
+    parser.add_argument("--pre-build", action="store_true", help="Run only pre-build security, symlink, and repo/PR size guards")
+    parser.add_argument("--site-dir", default=None, help="Also scan staged static site directory (e.g. _site) for symlinks/secrets")
+    args = parser.parse_args()
+
+    if not args.pre_build:
+        check_arcgis()
+        check_maogai()
+        check_course_bank("nature_bank.json")
+        check_course_bank("probability_bank.json")
+        check_appendix()
+        check_python()
+        check_links()
+    check_symlinks(site_dir=args.site_dir)
+    check_secrets(site_dir=args.site_dir)
+    check_repo_size(args.pr_base)
     for w in WARNS:
         print("WARN", w)
     for e in ERRORS:

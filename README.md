@@ -272,6 +272,14 @@ tools/merge_materials.py    桌面原始文件/复习资料的分类合并（一
 - Python 599 题不重排、不删题；允许修复明显 OCR 损坏和错误的答案 / 解析；知识地图只做导航、统计和课件补充。
 - 本项目用于个人学习与教学交流；教材、课程资料版权归原作者 / 原出版社所有。
 
+### 参与协作与协议
+
+欢迎同学和开发者通过 Issue（题库纠错 / 资料投稿）或 Pull Request 一起维护 Orbit：
+
+- 克隆仓库建议使用浅克隆以节省流量：`git clone --depth 1 https://github.com/bw448/Bw_Orbit.git`
+- 开发流程、模块分工、CI 校验与红线说明见 **[CONTRIBUTING.md](CONTRIBUTING.md)**
+- **代码协议**：网站源码采用 [MIT License](LICENSE)；站内教材、课件与课程资料版权归原作者及出版社所有，仅限个人学习与教学交流，不用于商业再分发。
+
 ### 课程总纲（桌面）
 
 `%USERPROFILE%/Desktop/地信大二上/系统整理好的复习资料/` 下每个科目一份 docx：
@@ -506,3 +514,11 @@ tools/sync_content.py       Homework -> build -> summaries in one command
 - The Python 599-question bank is not reordered or trimmed; obvious OCR damage and wrong answers/explanations may be repaired. The knowledge map only adds navigation, counts and courseware notes.
 - The old Python project is read-only and is not modified, committed or moved.
 - This project is for personal study and teaching exchange. Copyright in textbooks and course materials remains with their original authors and publishers.
+
+### Contributing & License
+
+Contributions (question fixes, new semester modules, and UI improvements) are welcome via GitHub Issues and Pull Requests:
+
+- Use a shallow clone to save bandwidth: `git clone --depth 1 https://github.com/bw448/Bw_Orbit.git`
+- See **[CONTRIBUTING.md](CONTRIBUTING.md)** for local setup, module ownership, CI checks, and content guidelines.
+- **License**: Website source code is licensed under the [MIT License](LICENSE). Textbooks and course materials remain the copyright of their original authors and publishers and are for personal educational study only.

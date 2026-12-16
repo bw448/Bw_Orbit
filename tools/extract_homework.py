@@ -3,14 +3,26 @@
 import json
 import os
 import re
+import sys
 
-from docx import Document
-from docx.oxml.ns import qn
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-BASE = os.path.expanduser(r"~\Desktop\地信大二上\课程资料\遥感\作业分章")
-OUT = r"E:\地信复习系统\src\homework.json"
-IMG_DIR = r"E:\地信复习系统\assets\homework"
-os.makedirs(IMG_DIR, exist_ok=True)
+
+def _default_base():
+    env_dir = os.environ.get("ORBIT_MATERIALS_DIR")
+    if env_dir:
+        return os.path.join(env_dir, "遥感", "作业分章")
+    if os.name == "nt":
+        return os.path.expanduser(r"~\Desktop\地信大二上\课程资料\遥感\作业分章")
+    wsl_dir = "/mnt/c/Users/Lenovo/Desktop/地信大二上/课程资料/遥感/作业分章"
+    if os.path.isdir(wsl_dir):
+        return wsl_dir
+    return os.path.expanduser("~/Desktop/地信大二上/课程资料/遥感/作业分章")
+
+
+BASE = _default_base()
+OUT = os.path.join(ROOT, "src", "homework.json")
+IMG_DIR = os.path.join(ROOT, "assets", "homework")
 
 CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六", 7: "七", 8: "八"}
 SUBTITLES = {
@@ -48,6 +60,8 @@ def classify(text):
 
 
 def extract_images(paragraph, doc, ch, counter):
+    from docx.oxml.ns import qn
+
     blips = paragraph._p.xpath(".//a:blip")
     blocks = []
     for blip in blips:
@@ -68,6 +82,9 @@ def extract_images(paragraph, doc, ch, counter):
 
 
 def extract(ch, fname, title, subtitle):
+    from docx import Document
+    from docx.oxml.ns import qn
+
     doc = Document(os.path.join(BASE, fname))
     blocks = []
     counter = [1]
@@ -118,15 +135,38 @@ def extract(ch, fname, title, subtitle):
 
 
 def main():
+    if not os.path.isdir(BASE):
+        print("跳过作业抽取：未找到本机桌面遥感作业源目录：", BASE)
+        print("说明：该脚本仅用于从本机 Word 原稿同步作业，协作者无需运行，原有 src/homework.json 未改动。")
+        sys.exit(2)
+
+    found_any = any(os.path.exists(os.path.join(BASE, "第%s章作业.docx" % CN[ch])) for ch in range(1, 9))
+    if not found_any:
+        print("错误：目录存在但未找到任何“第X章作业.docx”，拒绝覆盖已有 src/homework.json：", BASE)
+        sys.exit(2)
+
+    os.makedirs(IMG_DIR, exist_ok=True)
+    existing = {}
+    if os.path.isfile(OUT):
+        try:
+            prev = json.load(open(OUT, encoding="utf-8"))
+            existing = {c.get("chapter"): c for c in prev.get("chapters", []) if c.get("chapter")}
+        except Exception:
+            existing = {}
+
     chapters = []
     for ch in range(1, 9):
         fname = "第%s章作业.docx" % CN[ch]
         title = "第%s章作业" % CN[ch]
         path = os.path.join(BASE, fname)
         if not os.path.exists(path):
-            chapters.append({"chapter": ch, "title": title, "subtitle": SUBTITLES[ch],
-                             "status": "soon", "blocks": []})
-            print(ch, title, "missing -> soon")
+            if ch in existing and existing[ch].get("blocks"):
+                chapters.append(existing[ch])
+                print(ch, title, "missing docx -> preserved existing", len(existing[ch]["blocks"]), "blocks")
+            else:
+                chapters.append({"chapter": ch, "title": title, "subtitle": SUBTITLES[ch],
+                                 "status": "soon", "blocks": []})
+                print(ch, title, "missing -> soon")
             continue
         data = extract(ch, fname, title, SUBTITLES[ch])
         chapters.append(data)
