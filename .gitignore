@@ -24,3 +24,33 @@ __pycache__/
 *.swp
 .DS_Store
 Thumbs.db
+
+# generated site outputs (built by build.py and deployed via GitHub Actions)
+/arcgis.html
+/bw-admin.html
+/bw-talk.html
+/competitions.html
+/ebook.html
+/guide.html
+/index.html
+/kaoyan-remote.html
+/kaoyan.html
+/maogai.html
+/modules.html
+/nature-geo.html
+/nature-notes.html
+/opensource.html
+/probability.html
+/python-guide.html
+/python.html
+/remote.html
+/sem2-1.html
+/sem2-2.html
+/sem3-1.html
+/sem3-2.html
+/semesters.html
+/zero-python.html
+/zero-remote.html
+/zero.html
+/assets/opensource-data.js
+# end generated site outputs
