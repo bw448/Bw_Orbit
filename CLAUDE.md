@@ -21,15 +21,21 @@ claude
 
 > 项目在 `E:\地信复习系统`。先读 `CLAUDE.md` 和 `README.md`，再继续。
 
-## 每次开始先做
+## 每次开始先做（所有 AI Agent 与人工开发通用）
 
 1. 读 `README.md`（项目说明）和本文件
-2. `git status` 确认工作区干净
-3. 看 `build.py` 和要改的 `src/*.html`
-4. 改完运行 `python build.py`
-5. 检查 JS：`node --check assets/xxx.js`
-6. 同步总纲：`python tools/export_summaries.py`（或直接运行 `sync.bat`）
-7. 手机 390px 检查，再 commit / push
+2. **先同步远端 `main`（多人协作必做，避免在旧代码上改动或覆盖同学刚合入的提交）**：
+   ```powershell
+   git status
+   git checkout main
+   git pull origin main
+   ```
+3. 从最新 `main` 切新分支开发：`git checkout -b feat/你的改动名`（`main` 已开启分支保护，不直接 `git push origin main`）
+4. 看 `build.py` 和要改的 `src/*.html` / `src/*.json` / `assets/*`
+5. 改完运行 `python build.py` 和 `python tools/check_site.py`
+6. 检查 JS：`node --check assets/xxx.js`
+7. 如需更新本机总纲：`python tools/export_summaries.py`（或直接运行 `sync.bat`）
+8. 手机 390px 检查，再 commit、push 新分支并在 GitHub 提 PR 合并
 
 ## 常用命令
 
@@ -161,12 +167,13 @@ GitHub Pages 已切换为 **GitHub Actions** 部署（`.github/workflows/deploy-
 
 ## 更新流程建议
 
-1. 先改 `src/` 模板 / JSON，不要直接改生成的 HTML
-2. `python build.py`
-3. 用本地 8765 检查桌面 + 390px 手机
-4. `node --check` 改过的 JS
-5. `git add -A && git commit -m "..." && git push origin main`
-6. 等 GitHub Pages 构建完成，再打开线上链接
+1. 开工前先 `git checkout main && git pull origin main` 同步同学合入的最新代码，再切新分支 `git checkout -b feat/xxx`
+2. 先改 `src/` 模板 / JSON 或 `assets/`，不要直接改生成的 HTML
+3. `python build.py` 与 `python tools/check_site.py`
+4. 用本地 8765 检查桌面 + 390px 手机
+5. `node --check` 改过的 JS
+6. `git add <改动文件> && git commit -m "..." && git push -u origin feat/xxx`，在 GitHub 提 PR 等 `Orbit CI` 变绿后合并
+7. 合并进 `main` 后，GitHub Actions（`Deploy Orbit to GitHub Pages`）会自动构建并部署线上站点（约 1—2 分钟）
 
 ## 当前待办 / 可继续优化
 
@@ -185,9 +192,10 @@ GitHub Pages 已切换为 **GitHub Actions** 部署（`.github/workflows/deploy-
 ## 新对话开场模板
 
 ```text
-项目在 E:\地信复习系统。先读 CLAUDE.md 和 README.md，了解当前结构；
+项目在 E:\地信复习系统。先读 AGENTS.md、CLAUDE.md 和 README.md，了解当前结构；
+开工前先执行 git status、git checkout main && git pull origin main 同步远端最新改动，再切新分支开发（main 已受保护，走 PR 合并）。
 不要改遥感原有固定题库，不要动旧 Python 项目；Python 599 题不要重排 / 删题，只修复明显 OCR 与错误答案 / 解析。
 桌面资料在 %USERPROFILE%\Desktop\地信大二上\课程资料；总纲在 系统整理好的复习资料。
 这次我想优化：……
-改完请 build、导出总纲、检查 390px、commit 并 push。
+改完请跑 build.py、tools/check_site.py、检查 390px，提交到新分支并推送准备提 PR。
 ```
