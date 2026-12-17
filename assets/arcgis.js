@@ -8,6 +8,11 @@
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  function fmt(s) {
+    var str = String(s == null ? '' : s);
+    if (!window.OrbitMath || str.indexOf('$') < 0) return esc(str);
+    return (window.OrbitMath.formatMathOnly || window.OrbitMath.format)(str);
+  }
   function byId(id) { return document.getElementById(id); }
   function list(arr, cls, tag) {
     return (arr || []).map(function (x) {
@@ -47,12 +52,12 @@
       return '<tr><td>' + esc(r[0]) + '</td><td>' + badge(r[1]) + '</td><td>' + badge(r[2]) + '</td></tr>';
     }).join('');
     hi.innerHTML =
-      '<div class="ag-hi-alert"><b>考试变动</b><span>' + esc(H.alert || '') + '</span></div>' +
+      '<div class="ag-hi-alert"><b>考试变动</b><span>' + fmt(H.alert || '') + '</span></div>' +
       '<div class="ag-hi-card"><div class="essay-k">' + esc(H.surface.title) + '</div>' +
-      '<ul class="ag-hi-list">' + (H.surface.points || []).map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('') + '</ul>' +
+      '<ul class="ag-hi-list">' + (H.surface.points || []).map(function (pt) { return '<li>' + fmt(pt) + '</li>'; }).join('') + '</ul>' +
       '<div class="ag-hi-links"><a href="?tab=terms#algo">去看算法 01：梯形法计算多边形面积及代码 ›</a><a href="?tab=qa">去看分析题 08：气温随海拔变化插值完整步骤 ›</a><a href="?tab=quiz">去做 6 道最新不定项专项题 ›</a></div></div>' +
       '<div class="ag-hi-card"><div class="essay-k">' + esc(H.compare.title) + '</div>' +
-      '<ul class="ag-hi-summary">' + ((H.compare && H.compare.summary) || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+      '<ul class="ag-hi-summary">' + ((H.compare && H.compare.summary) || []).map(function (s) { return '<li>' + fmt(s) + '</li>'; }).join('') + '</ul>' +
       '<div class="ag-cmp-wrap"><table class="ag-cmp-table"><thead><tr><th>功能 / 工具条</th><th>ArcScene</th><th>ArcGlobe</th></tr></thead><tbody>' +
       rowsHTML + '</tbody></table></div></div>';
   }
@@ -130,12 +135,12 @@
         '<span class="algo-title">' + esc(a.title) + '<span class="algo-en">' + esc(a.en) + '</span></span>' +
         '<span class="algo-badge">文字原理 + 注释代码</span></summary>' +
         '<div class="algo-body">' +
-        '<div class="algo-block"><div class="algo-k">原理</div><p>' + esc(a.principle) + '</p></div>' +
-        '<div class="algo-block"><div class="algo-k">步骤</div><ol>' + (a.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
-        (a.example && a.example.length ? '<div class="algo-block"><div class="algo-k">手算示例</div>' + a.example.map(function (line) { return '<p>' + esc(line) + '</p>'; }).join('') + '</div>' : '') +
+        '<div class="algo-block"><div class="algo-k">原理</div><p>' + fmt(a.principle) + '</p></div>' +
+        '<div class="algo-block"><div class="algo-k">步骤</div><ol>' + (a.steps || []).map(function (s) { return '<li>' + fmt(s) + '</li>'; }).join('') + '</ol></div>' +
+        (a.example && a.example.length ? '<div class="algo-block"><div class="algo-k">手算示例</div>' + a.example.map(function (line) { return '<p>' + fmt(line) + '</p>'; }).join('') + '</div>' : '') +
         '<div class="algo-block"><div class="algo-k">C 语言注释代码</div><pre class="algo-code">' + esc(a.code) + '</pre></div>' +
         (a.pyCode ? '<div class="algo-block"><div class="algo-k">Python 参考代码</div><pre class="algo-code">' + esc(a.pyCode) + '</pre></div>' : '') +
-        '<div class="algo-exam"><b>答题提醒</b>' + esc(a.exam) + '</div>' +
+        '<div class="algo-exam"><b>答题提醒</b>' + fmt(a.exam) + '</div>' +
         '</div></details>';
     }).join('');
   }
@@ -189,8 +194,8 @@
       return '<details class="qa-card">' +
         '<summary><span class="qa-num">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<span class="qa-q">' + esc(q.q) + '</span><span class="qa-ch">' + esc(q.chapter || '') + '</span>' + qaButtons(q.id) + '</summary>' +
-        '<div class="qa-body">' + (q.answer || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
-        '<div class="qa-tip"><b>记忆提示</b>' + esc(q.tip || '') + '</div></div></details>';
+        '<div class="qa-body">' + (q.answer || []).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('') +
+        '<div class="qa-tip"><b>记忆提示</b>' + fmt(q.tip || '') + '</div></div></details>';
     }).join('');
   }
 
@@ -200,8 +205,8 @@
       return '<details class="qa-card analysis">' +
         '<summary><span class="qa-num">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<span class="qa-q">' + esc(q.q) + '</span><span class="qa-ch">分析题</span>' + qaButtons(q.id) + '</summary>' +
-        '<div class="qa-body">' + (q.answer || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
-        '<div class="qa-tip"><b>答题骨架</b>' + esc(q.tip || '') + '</div></div></details>';
+        '<div class="qa-body">' + (q.answer || []).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('') +
+        '<div class="qa-tip"><b>答题骨架</b>' + fmt(q.tip || '') + '</div></div></details>';
     }).join('');
   }
   saveQa();

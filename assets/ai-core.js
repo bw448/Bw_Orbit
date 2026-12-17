@@ -133,7 +133,9 @@
   /* ---------- rich markdown + math renderer ---------- */
   function renderMathTex(tex, display) {
     if (global.OrbitMath && typeof global.OrbitMath.renderTex === 'function') {
-      return global.OrbitMath.renderTex(tex, display);
+      try {
+        return global.OrbitMath.renderTex(tex, display);
+      } catch (e) {}
     }
     return '<span class="ai-math' + (display ? ' display' : '') + '">' + esc(tex) + '</span>';
   }
@@ -204,18 +206,33 @@
         i++; continue;
       }
 
-      // Display math block spanning multiple lines
-      if (trim === '$$' || trim === '\\[') {
-        var endTok = trim === '$$' ? '$$' : '\\]';
-        var mb = [];
-        i++;
-        while (i < lines.length && lines[i].trim() !== endTok) {
-          mb.push(lines[i]);
-          i++;
+      // Display math block spanning multiple lines (only if a closing delimiter exists before any code block)
+      if (trim === '$$' || trim === '\\[' ||
+          (trim.slice(0, 2) === '$$' && trim.indexOf('$$', 2) === -1) ||
+          (trim.slice(0, 2) === '\\[' && trim.indexOf('\\]', 2) === -1)) {
+        var isBracket = trim.slice(0, 2) === '\\[';
+        var endTok = isBracket ? '\\]' : '$$';
+        var closeIdx = -1;
+        for (var scan = i + 1; scan < lines.length; scan++) {
+          var scanT = lines[scan].trim();
+          if (codeRe.test(scanT)) break;
+          if (scanT.indexOf(endTok) >= 0) { closeIdx = scan; break; }
         }
-        if (i < lines.length) i++;
-        out.push('<div class="ai-math-block">' + renderMathTex(mb.join('\n').trim(), true) + '</div>');
-        continue;
+        if (closeIdx >= 0) {
+          var mb = [];
+          var firstRest = trim.slice(2).trim();
+          if (firstRest) mb.push(firstRest);
+          for (var mi = i + 1; mi < closeIdx; mi++) mb.push(lines[mi]);
+          var closeLine = lines[closeIdx];
+          var endPos = closeLine.indexOf(endTok);
+          var beforeEnd = closeLine.slice(0, endPos).trim();
+          var afterEnd = closeLine.slice(endPos + endTok.length).trim();
+          if (beforeEnd) mb.push(beforeEnd);
+          i = closeIdx + 1;
+          out.push('<div class="ai-math-block">' + renderMathTex(mb.join('\n').trim(), true) + '</div>');
+          if (afterEnd) out.push('<p>' + renderInline(afterEnd) + '</p>');
+          continue;
+        }
       }
 
       // Horizontal rule
@@ -296,6 +313,8 @@
         !/^([-*_]){3,}$/.test(lines[i].trim()) &&
         lines[i].trim() !== '$$' &&
         lines[i].trim() !== '\\[' &&
+        !(lines[i].trim().slice(0, 2) === '$$' && lines[i].trim().indexOf('$$', 2) === -1) &&
+        !(lines[i].trim().slice(0, 2) === '\\[' && lines[i].trim().indexOf('\\]', 2) === -1) &&
         !(lines[i].indexOf('|') >= 0 && i + 1 < lines.length && isTableSep(lines[i + 1]))
       ) {
         para.push(lines[i]);

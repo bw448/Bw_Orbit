@@ -10,23 +10,23 @@
       "id": "pb-s01",
       "type": "single",
       "chapter": "随机事件与概率",
-      "q": "若事件 A、B 互斥，则 P(AB) 等于（ ）。",
+      "q": "若事件 $A$、$B$ 互斥，则 $P(AB)$ 等于（ ）。",
       "options": [
-        "P(A)P(B)",
+        "$P(A)P(B)$",
         "0",
-        "P(A)+P(B)",
+        "$P(A) + P(B)$",
         "1"
       ],
       "answer": [
         1
       ],
-      "explain": "互斥事件不能同时发生，交集为空，所以 P(AB)=0。"
+      "explain": "互斥事件不能同时发生，交集为空，所以 $P(AB) = 0$。"
     },
     {
       "id": "pb-s02",
       "type": "single",
       "chapter": "随机事件与概率",
-      "q": "若 A、B 相互独立，P(A)=0.5，P(B)=0.4，则 P(AB)=（ ）。",
+      "q": "若 $A$、$B$ 相互独立，$P(A) = 0.5$，$P(B) = 0.4$，则 $P(AB) =$（ ）。",
       "options": [
         "0.1",
         "0.2",
@@ -36,23 +36,23 @@
       "answer": [
         1
       ],
-      "explain": "独立时 P(AB)=P(A)P(B)=0.5×0.4=0.2。"
+      "explain": "独立时 $P(AB) = P(A)P(B) = 0.5 \\times 0.4 = 0.2$。"
     },
     {
       "id": "pb-s03",
       "type": "single",
       "chapter": "随机事件与概率",
-      "q": "条件概率 P(B|A) 的定义是（ ）。",
+      "q": "条件概率 $P(B \\mid A)$ 的定义是（ ）。",
       "options": [
-        "P(AB)/P(A)",
-        "P(A)/P(B)",
-        "P(A∪B)",
-        "P(A)P(B)"
+        "$\\frac{P(AB)}{P(A)}$",
+        "$\\frac{P(A)}{P(B)}$",
+        "$P(A \\cup B)$",
+        "$P(A)P(B)$"
       ],
       "answer": [
         0
       ],
-      "explain": "当 P(A)>0 时，P(B|A)=P(AB)/P(A)。"
+      "explain": "当 $P(A) > 0$ 时，$P(B \\mid A) = \\frac{P(AB)}{P(A)}$。"
     },
     {
       "id": "pb-s04",
@@ -106,11 +106,11 @@
       "id": "pb-s07",
       "type": "single",
       "chapter": "随机变量及其分布",
-      "q": "分布函数 F(x) 不具有的性质是（ ）。",
+      "q": "分布函数 $F(x)$ 不具有的性质是（ ）。",
       "options": [
         "单调不减",
         "右连续",
-        "F(-∞)=0，F(+∞)=1",
+        "$F(-\\infty) = 0$，$F(+\\infty) = 1$",
         "一定可导"
       ],
       "answer": [
@@ -154,108 +154,108 @@
       "id": "pb-s10",
       "type": "single",
       "chapter": "随机变量及其分布",
-      "q": "若 X~B(n,p)，则 E(X)=（ ）。",
+      "q": "若 $X \\sim B(n, p)$，则 $E(X) =$（ ）。",
       "options": [
-        "np",
-        "np(1-p)",
-        "n/p",
-        "p"
+        "$np$",
+        "$np(1 - p)$",
+        "$\\frac{n}{p}$",
+        "$p$"
       ],
       "answer": [
         0
       ],
-      "explain": "二项分布的期望为 np，方差为 np(1-p)。"
+      "explain": "二项分布的期望为 $np$，方差为 $np(1 - p)$。"
     },
     {
       "id": "pb-s11",
       "type": "single",
       "chapter": "随机变量及其分布",
-      "q": "若 X~B(n,p)，则 Var(X)=（ ）。",
+      "q": "若 $X \\sim B(n, p)$，则 $\\mathrm{Var}(X) =$（ ）。",
       "options": [
-        "np",
-        "np(1-p)",
-        "n²p",
-        "p(1-p)"
+        "$np$",
+        "$np(1 - p)$",
+        "$n^2 p$",
+        "$p(1 - p)$"
       ],
       "answer": [
         1
       ],
-      "explain": "二项分布的方差为 np(1-p)。"
+      "explain": "二项分布的方差为 $np(1 - p)$。"
     },
     {
       "id": "pb-s12",
       "type": "single",
       "chapter": "随机变量及其分布",
-      "q": "若 X~P(λ)，则（ ）。",
+      "q": "若 $X \\sim P(\\lambda)$，则（ ）。",
       "options": [
-        "E(X)=λ，Var(X)=λ",
-        "E(X)=λ，Var(X)=λ²",
-        "E(X)=1/λ",
-        "E(X)=λ/2"
+        "$E(X) = \\lambda$，$\\mathrm{Var}(X) = \\lambda$",
+        "$E(X) = \\lambda$，$\\mathrm{Var}(X) = \\lambda^2$",
+        "$E(X) = \\frac{1}{\\lambda}$",
+        "$E(X) = \\frac{\\lambda}{2}$"
       ],
       "answer": [
         0
       ],
-      "explain": "泊松分布的期望和方差都等于 λ。"
+      "explain": "泊松分布的期望和方差都等于 $\\lambda$。"
     },
     {
       "id": "pb-s13",
       "type": "single",
       "chapter": "随机变量及其分布",
-      "q": "若 X~U(a,b)，则 E(X)=（ ）。",
+      "q": "若 $X \\sim U(a, b)$，则 $E(X) =$（ ）。",
       "options": [
-        "(a+b)/2",
-        "(b-a)/2",
-        "ab",
-        "a+b"
+        "$\\frac{a + b}{2}$",
+        "$\\frac{b - a}{2}$",
+        "$ab$",
+        "$a + b$"
       ],
       "answer": [
         0
       ],
-      "explain": "均匀分布的期望为区间中点 (a+b)/2。"
+      "explain": "均匀分布的期望为区间中点 $\\frac{a + b}{2}$。"
     },
     {
       "id": "pb-s14",
       "type": "single",
       "chapter": "随机变量及其分布",
-      "q": "若 X~E(λ)，则 E(X)=（ ）。",
+      "q": "若 $X \\sim E(\\lambda)$，则 $E(X) =$（ ）。",
       "options": [
-        "λ",
-        "1/λ",
-        "λ²",
-        "1/λ²"
+        "$\\lambda$",
+        "$\\frac{1}{\\lambda}$",
+        "$\\lambda^2$",
+        "$\\frac{1}{\\lambda^2}$"
       ],
       "answer": [
         1
       ],
-      "explain": "指数分布的期望为 1/λ，方差为 1/λ²。"
+      "explain": "指数分布的期望为 $\\frac{1}{\\lambda}$，方差为 $\\frac{1}{\\lambda^2}$。"
     },
     {
       "id": "pb-s15",
       "type": "single",
       "chapter": "随机变量及其分布",
-      "q": "正态分布 N(μ,σ²) 的图形关于（ ）对称。",
+      "q": "正态分布 $N(\\mu, \\sigma^2)$ 的图形关于（ ）对称。",
       "options": [
-        "x=0",
-        "x=μ",
-        "x=σ",
-        "x=μ+σ"
+        "$x = 0$",
+        "$x = \\mu$",
+        "$x = \\sigma$",
+        "$x = \\mu + \\sigma$"
       ],
       "answer": [
         1
       ],
-      "explain": "正态分布关于均值 μ 对称。"
+      "explain": "正态分布关于均值 $\\mu$ 对称。"
     },
     {
       "id": "pb-s16",
       "type": "single",
       "chapter": "多维随机变量",
-      "q": "判断二维连续型随机变量 X、Y 独立，通常检查（ ）。",
+      "q": "判断二维连续型随机变量 $X$、$Y$ 独立，通常检查（ ）。",
       "options": [
-        "f(x,y)=f_X(x)f_Y(y)",
-        "E(XY)=0",
-        "Cov(X,Y)=0",
-        "Var(X)=Var(Y)"
+        "$f(x, y) = f_X(x) f_Y(y)$",
+        "$E(XY) = 0$",
+        "$\\mathrm{Cov}(X, Y) = 0$",
+        "$\\mathrm{Var}(X) = \\mathrm{Var}(Y)$"
       ],
       "answer": [
         0
@@ -266,7 +266,7 @@
       "id": "pb-s17",
       "type": "single",
       "chapter": "数字特征",
-      "q": "Cov(X,Y)=0 说明 X、Y（ ）。",
+      "q": "$\\mathrm{Cov}(X, Y) = 0$ 说明 $X$、$Y$（ ）。",
       "options": [
         "一定独立",
         "不相关",
@@ -298,28 +298,28 @@
       "id": "pb-s19",
       "type": "single",
       "chapter": "数字特征",
-      "q": "Var(aX+b)=（ ）。",
+      "q": "$\\mathrm{Var}(aX + b) =$（ ）。",
       "options": [
-        "aVar(X)+b",
-        "a²Var(X)",
-        "aVar(X)",
-        "a²Var(X)+b"
+        "$a\\,\\mathrm{Var}(X) + b$",
+        "$a^2\\,\\mathrm{Var}(X)$",
+        "$a\\,\\mathrm{Var}(X)$",
+        "$a^2\\,\\mathrm{Var}(X) + b$"
       ],
       "answer": [
         1
       ],
-      "explain": "常数 b 不影响方差，系数 a 要平方。"
+      "explain": "常数 $b$ 不影响方差，系数 $a$ 要平方。"
     },
     {
       "id": "pb-s20",
       "type": "single",
       "chapter": "数字特征",
-      "q": "E(aX+bY)=（ ）。",
+      "q": "$E(aX + bY) =$（ ）。",
       "options": [
-        "aE(X)+bE(Y)",
-        "E(X)E(Y)",
-        "aE(X)+b",
-        "E(X)+E(Y)"
+        "$aE(X) + bE(Y)$",
+        "$E(X)E(Y)$",
+        "$aE(X) + b$",
+        "$E(X) + E(Y)$"
       ],
       "answer": [
         0
@@ -362,7 +362,7 @@
       "id": "pb-s23",
       "type": "single",
       "chapter": "数理统计与参数估计",
-      "q": "样本方差分母取 n-1 的主要原因是（ ）。",
+      "q": "样本方差分母取 $n - 1$ 的主要原因是（ ）。",
       "options": [
         "计算方便",
         "使样本方差成为总体方差的无偏估计",
@@ -372,7 +372,7 @@
       "answer": [
         1
       ],
-      "explain": "除以 n-1 可保证样本方差是总体方差的无偏估计。"
+      "explain": "除以 $n - 1$ 可保证样本方差是总体方差的无偏估计。"
     },
     {
       "id": "pb-s24",
@@ -396,15 +396,15 @@
       "chapter": "假设检验",
       "q": "假设检验中的第一类错误是（ ）。",
       "options": [
-        "H0 为真时拒绝 H0",
-        "H0 为假时接受 H0",
-        "H1 为真时接受 H0",
+        "$H_0$ 为真时拒绝 $H_0$",
+        "$H_0$ 为假时接受 $H_0$",
+        "$H_1$ 为真时接受 $H_0$",
         "样本量过小"
       ],
       "answer": [
         0
       ],
-      "explain": "第一类错误是“弃真”，概率记为 α。"
+      "explain": "第一类错误是“弃真”，概率记为 $\\alpha$。"
     },
     {
       "id": "pb-j01",
@@ -426,7 +426,7 @@
       "id": "pb-j03",
       "type": "judge",
       "chapter": "随机事件与概率",
-      "q": "若 P(B)>0 且 P(A|B)=P(A)，则 A、B 独立。",
+      "q": "若 $P(B) > 0$ 且 $P(A \\mid B) = P(A)$，则 $A$、$B$ 独立。",
       "answer": true,
       "explain": "这是独立性的等价条件之一。"
     },
@@ -452,7 +452,7 @@
       "chapter": "随机变量及其分布",
       "q": "正态分布由期望和方差唯一确定。",
       "answer": true,
-      "explain": "N(μ,σ²) 由 μ 和 σ² 两个参数唯一确定。"
+      "explain": "$N(\\mu, \\sigma^2)$ 由 $\\mu$ 和 $\\sigma^2$ 两个参数唯一确定。"
     },
     {
       "id": "pb-j07",
@@ -466,9 +466,9 @@
       "id": "pb-j08",
       "type": "judge",
       "chapter": "数字特征",
-      "q": "相关系数的取值范围是 [-1,1]。",
+      "q": "相关系数的取值范围是 $[-1, 1]$。",
       "answer": true,
-      "explain": "相关系数刻画线性相关程度，范围 [-1,1]。"
+      "explain": "相关系数刻画线性相关程度，范围 $[-1, 1]$。"
     },
     {
       "id": "pb-j09",
@@ -506,9 +506,9 @@
       "id": "pb-j13",
       "type": "judge",
       "chapter": "假设检验",
-      "q": "p 值越小，拒绝原假设的证据越强。",
+      "q": "$p$ 值越小，拒绝原假设的证据越强。",
       "answer": true,
-      "explain": "p 值表示在原假设下出现当前或更极端结果的概率。"
+      "explain": "$p$ 值表示在原假设下出现当前或更极端结果的概率。"
     },
     {
       "id": "pb-j14",
@@ -516,7 +516,7 @@
       "chapter": "假设检验",
       "q": "第二类错误是原假设为假时接受原假设。",
       "answer": true,
-      "explain": "第二类错误是“取伪”，概率记为 β。"
+      "explain": "第二类错误是“取伪”，概率记为 $\\beta$。"
     },
     {
       "id": "pb-j15",
@@ -524,63 +524,63 @@
       "chapter": "数理统计与参数估计",
       "q": "样本均值是总体均值的无偏估计。",
       "answer": true,
-      "explain": "E(X̄)=μ，所以样本均值无偏。"
+      "explain": "$E(\\bar{X}) = \\mu$，所以样本均值无偏。"
     },
     {
       "id": "pb-f01",
       "type": "fill",
       "chapter": "随机事件与概率",
-      "q": "P(A)=0.3，P(B)=0.5，A、B 互斥，则 P(A∪B)=____。",
+      "q": "$P(A) = 0.3$，$P(B) = 0.5$，$A$、$B$ 互斥，则 $P(A \\cup B) =$ ____。",
       "answers": [
         "0.8"
       ],
-      "explain": "互斥时 P(A∪B)=P(A)+P(B)=0.8。"
+      "explain": "互斥时 $P(A \\cup B) = P(A) + P(B) = 0.8$。"
     },
     {
       "id": "pb-f02",
       "type": "fill",
       "chapter": "随机事件与概率",
-      "q": "P(A)=0.5，P(B|A)=0.4，则 P(AB)=____。",
+      "q": "$P(A) = 0.5$，$P(B \\mid A) = 0.4$，则 $P(AB) =$ ____。",
       "answers": [
         "0.2"
       ],
-      "explain": "P(AB)=P(B|A)P(A)=0.4×0.5=0.2。"
+      "explain": "$P(AB) = P(B \\mid A)P(A) = 0.4 \\times 0.5 = 0.2$。"
     },
     {
       "id": "pb-f03",
       "type": "fill",
       "chapter": "随机变量及其分布",
-      "q": "X~B(10,0.2)，则 E(X)=____。",
+      "q": "$X \\sim B(10, 0.2)$，则 $E(X) =$ ____。",
       "answers": [
         "2"
       ],
-      "explain": "E(X)=np=10×0.2=2。"
+      "explain": "$E(X) = np = 10 \\times 0.2 = 2$。"
     },
     {
       "id": "pb-f04",
       "type": "fill",
       "chapter": "随机变量及其分布",
-      "q": "X~B(10,0.2)，则 Var(X)=____。",
+      "q": "$X \\sim B(10, 0.2)$，则 $\\mathrm{Var}(X) =$ ____。",
       "answers": [
         "1.6"
       ],
-      "explain": "Var(X)=np(1-p)=10×0.2×0.8=1.6。"
+      "explain": "$\\mathrm{Var}(X) = np(1 - p) = 10 \\times 0.2 \\times 0.8 = 1.6$。"
     },
     {
       "id": "pb-f05",
       "type": "fill",
       "chapter": "随机变量及其分布",
-      "q": "X~P(3)，则 Var(X)=____。",
+      "q": "$X \\sim P(3)$，则 $\\mathrm{Var}(X) =$ ____。",
       "answers": [
         "3"
       ],
-      "explain": "泊松分布期望和方差都等于 λ=3。"
+      "explain": "泊松分布期望和方差都等于 $\\lambda = 3$。"
     },
     {
       "id": "pb-f06",
       "type": "fill",
       "chapter": "随机变量及其分布",
-      "q": "X~U(0,2)，则 E(X)=____。",
+      "q": "$X \\sim U(0, 2)$，则 $E(X) =$ ____。",
       "answers": [
         "1"
       ],
@@ -590,27 +590,27 @@
       "id": "pb-f07",
       "type": "fill",
       "chapter": "随机变量及其分布",
-      "q": "X~U(0,2)，则 Var(X)=____。",
+      "q": "$X \\sim U(0, 2)$，则 $\\mathrm{Var}(X) =$ ____。",
       "answers": [
         "1/3或0.3333"
       ],
-      "explain": "均匀分布方差为 (b-a)²/12=4/12=1/3。"
+      "explain": "均匀分布方差为 $\\frac{(b - a)^2}{12} = \\frac{4}{12} = \\frac{1}{3}$。"
     },
     {
       "id": "pb-f08",
       "type": "fill",
       "chapter": "随机变量及其分布",
-      "q": "X~E(2)，则 E(X)=____。",
+      "q": "$X \\sim E(2)$，则 $E(X) =$ ____。",
       "answers": [
         "0.5或1/2"
       ],
-      "explain": "指数分布期望 1/λ=1/2。"
+      "explain": "指数分布期望 $\\frac{1}{\\lambda} = \\frac{1}{2}$。"
     },
     {
       "id": "pb-f09",
       "type": "fill",
       "chapter": "随机变量及其分布",
-      "q": "X~N(0,1)，则 P(X<0)=____。",
+      "q": "$X \\sim N(0, 1)$，则 $P(X < 0) =$ ____。",
       "answers": [
         "0.5或1/2"
       ],
@@ -620,11 +620,11 @@
       "id": "pb-f10",
       "type": "fill",
       "chapter": "数字特征",
-      "q": "相关系数 ρ=0 表示 X、Y____。",
+      "q": "相关系数 $\\rho = 0$ 表示 $X$、$Y$ ____。",
       "answers": [
         "不相关"
       ],
-      "explain": "ρ=0 表示不相关。"
+      "explain": "$\\rho = 0$ 表示不相关。"
     },
     {
       "id": "pb-f11",
@@ -634,7 +634,7 @@
       "answers": [
         "n-1"
       ],
-      "explain": "除以 n-1 使样本方差无偏。"
+      "explain": "除以 $n - 1$ 使样本方差无偏。"
     },
     {
       "id": "pb-f12",
@@ -644,7 +644,7 @@
       "answers": [
         "α或alpha"
       ],
-      "explain": "第一类错误概率记为 α。"
+      "explain": "第一类错误概率记为 $\\alpha$。"
     },
     {
       "id": "pb-f13",
@@ -654,27 +654,27 @@
       "answers": [
         "β或beta"
       ],
-      "explain": "第二类错误概率记为 β。"
+      "explain": "第二类错误概率记为 $\\beta$。"
     },
     {
       "id": "pb-f14",
       "type": "fill",
       "chapter": "随机事件与概率",
-      "q": "P(A)=0.4，P(B)=0.5，A、B 独立，则 P(A∪B)=____。",
+      "q": "$P(A) = 0.4$，$P(B) = 0.5$，$A$、$B$ 独立，则 $P(A \\cup B) =$ ____。",
       "answers": [
         "0.7"
       ],
-      "explain": "P(A∪B)=P(A)+P(B)-P(A)P(B)=0.4+0.5-0.2=0.7。"
+      "explain": "$P(A \\cup B) = P(A) + P(B) - P(A)P(B) = 0.4 + 0.5 - 0.2 = 0.7$。"
     },
     {
       "id": "pb-f15",
       "type": "fill",
       "chapter": "随机变量及其分布",
-      "q": "若 X~N(μ,σ²)，则 (X-μ)/σ~____。",
+      "q": "若 $X \\sim N(\\mu, \\sigma^2)$，则 $\\frac{X - \\mu}{\\sigma} \\sim$ ____。",
       "answers": [
         "N(0,1)或标准正态分布"
       ],
-      "explain": "标准化后服从标准正态分布 N(0,1)。"
+      "explain": "标准化后服从标准正态分布 $N(0, 1)$。"
     },
     {
       "id": "pb-m01",

@@ -326,37 +326,45 @@ def p(doc, text="", size=10.2, color=INK, bold=False, italic=False, align=None,
 
 
 def add_rich(par, text, size=10, color=INK, bold=False, italic=False):
-    """Add text with $math$, **bold**, `code`, [[accent]], ^{sup}, _{sub} inline markers."""
+    """Add text with **bold** (including bold wrapping $math$), $math$, `code`, [[accent]], ^{sup}, _{sub}."""
     if text is None:
         text = ""
-    for is_math, seg in split_math_segments(str(text)):
-        if is_math:
-            append_math(par, seg, size_pt=size, color=color)
+    # Split **...** first so bold spans containing inline $...$ (e.g. **干绝热直减率 $\gamma_d$**) stay paired
+    bold_chunks = re.split(r"(\*\*(?:(?!\*\*).)+?\*\*)", str(text))
+    for chunk in bold_chunks:
+        if not chunk:
             continue
-        tokens = re.split(r"(\*\*.+?\*\*|`.+?`|\[\[.+?\]\]|\^\{[^}]*\}|_\{[^}]*\})", seg)
-        for tok in tokens:
-            if not tok:
+        if chunk.startswith("**") and chunk.endswith("**") and len(chunk) > 4:
+            chunk_bold = True
+            chunk_body = chunk[2:-2]
+        else:
+            chunk_bold = bold
+            chunk_body = chunk
+        for is_math, seg in split_math_segments(chunk_body):
+            if is_math:
+                append_math(par, seg, size_pt=size, color=color)
                 continue
-            if tok.startswith("**") and tok.endswith("**") and len(tok) > 4:
-                r = par.add_run(tok[2:-2])
-                set_run_font(r, size=size, bold=True, color=color, italic=italic)
-            elif tok.startswith("`") and tok.endswith("`") and len(tok) > 2:
-                r = par.add_run(tok[1:-1])
-                set_run_font(r, name=CODE_FONT, size=max(size - 1, 7.5), color=color)
-            elif tok.startswith("[[") and tok.endswith("]]"):
-                r = par.add_run(tok[2:-2])
-                set_run_font(r, size=size, bold=True, color=color, italic=italic)
-            elif tok.startswith("^{") and tok.endswith("}"):
-                r = par.add_run(tok[2:-1])
-                set_run_font(r, size=max(size - 1, 7.5), bold=bold, color=color, italic=italic)
-                r.font.superscript = True
-            elif tok.startswith("_{") and tok.endswith("}"):
-                r = par.add_run(tok[2:-1])
-                set_run_font(r, size=max(size - 1, 7.5), bold=bold, color=color, italic=italic)
-                r.font.subscript = True
-            else:
-                r = par.add_run(tok)
-                set_run_font(r, size=size, bold=bold, color=color, italic=italic)
+            tokens = re.split(r"(`.+?`|\[\[.+?\]\]|\^\{[^}]*\}|_\{[^}]*\})", seg)
+            for tok in tokens:
+                if not tok:
+                    continue
+                if tok.startswith("`") and tok.endswith("`") and len(tok) > 2:
+                    r = par.add_run(tok[1:-1])
+                    set_run_font(r, name=CODE_FONT, size=max(size - 1, 7.5), color=color)
+                elif tok.startswith("[[") and tok.endswith("]]"):
+                    r = par.add_run(tok[2:-2])
+                    set_run_font(r, size=size, bold=True, color=color, italic=italic)
+                elif tok.startswith("^{") and tok.endswith("}"):
+                    r = par.add_run(tok[2:-1])
+                    set_run_font(r, size=max(size - 1, 7.5), bold=chunk_bold, color=color, italic=italic)
+                    r.font.superscript = True
+                elif tok.startswith("_{") and tok.endswith("}"):
+                    r = par.add_run(tok[2:-1])
+                    set_run_font(r, size=max(size - 1, 7.5), bold=chunk_bold, color=color, italic=italic)
+                    r.font.subscript = True
+                else:
+                    r = par.add_run(tok)
+                    set_run_font(r, size=size, bold=chunk_bold, color=color, italic=italic)
 
 
 def bullets(doc, items, size=10.0, level=0):

@@ -566,19 +566,12 @@ def build_probability():
     part_exam(doc, C.PROB_EXAM)
 
     h1(doc, "第二部分 知识体系：7 章公式与题型")
-    def fix_formula(s):
-        for a, b in (("f_X", "f_{X}"), ("f_Y", "f_{Y}"), ("F_X", "F_{X}"), ("F_Y", "F_{Y}"),
-                     ("F_max", "F_{max}"), ("F_min", "F_{min}"),
-                     ("∫₀^∞", "∫_{0}^{+∞}"), ("∫₀^z", "∫_{0}^{z}"), ("^c", "^{c}")):
-            s = s.replace(a, b)
-        return s
-
     for ch in C.PROB_CHAPTERS:
         h2(doc, ch["title"])
-        bullets(doc, [fix_formula(x) for x in ch["points"]], size=9.2)
+        bullets(doc, ch["points"], size=9.2)
         h3(doc, "必背公式")
         for f in ch["formulas"]:
-            p(doc, "  " + fix_formula(f), size=9.4, space_after=2)
+            p(doc, "  " + f, size=9.4, space_after=2)
     h2(doc, "常见分布速查表")
     table(doc, C.PROB_DIST_TABLE[0], C.PROB_DIST_TABLE[1:], widths=[3.6, 8.0, 2.6, 2.8], size=8.3)
     h2(doc, "典型例题 7 道（覆盖七章）")
@@ -622,7 +615,7 @@ def build_probability():
         p(doc, q, size=9.4)
         bullets(doc, sol, size=9.2)
     h2(doc, "2022—2023 学年 · 原选择题 15 道（今年遮选项当填空/计算小题练）")
-    note(doc, "今年无选择题，本表保留原题干与结论，复习时请遮住答案直接手算或口答结论（第 14 题原为选项比较，直接记结论：样本均值 X̄ 是最有效的无偏估计）。", size=8.4)
+    note(doc, r"今年无选择题，本表保留原题干与结论，复习时请遮住答案直接手算或口答结论（第 14 题原为选项比较，直接记结论：样本均值 $\bar{X}$ 是最有效的无偏估计）。", size=8.4)
     table(doc, ["#", "题干", "答案", "要点"],
           [[a, b, c, d] for a, b, c, d in C.PROB_REAL_2023],
           widths=[0.9, 8.6, 2.6, 4.9], size=7.9)
