@@ -70,6 +70,7 @@
 .cai-msg.assistant .ai-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55;background:#fff;border:1px solid var(--line-soft)}
 .cai-msg.assistant .ai-table th,.cai-msg.assistant .ai-table td{border:1px solid var(--line-soft);padding:6px 8px;text-align:left;vertical-align:top}
 .cai-msg.assistant .ai-table th{background:var(--paper-alt);font-weight:600}
+.cai-msg.assistant .ai-math-block{text-align:center;overflow-x:auto;padding:8px 10px;margin:8px 0;background:#fff;border:1px solid var(--line-soft);border-radius:8px}
 .cai-msg.assistant .ai-think{margin:0 0 10px;border:1px solid var(--line-soft);border-radius:9px;background:#fff;padding:7px 10px;font-size:12px;color:var(--muted)}
 .cai-msg.assistant .ai-think summary{cursor:pointer;font-weight:500}
 .cai-msg.assistant .ai-think-body{margin-top:6px;padding-top:6px;border-top:1px solid var(--line-soft)}

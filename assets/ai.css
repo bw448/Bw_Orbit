@@ -51,6 +51,7 @@
 .ai-msg.assistant .ai-table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line-soft,#e8e8ed)}
 .ai-msg.assistant .ai-table th,.ai-msg.assistant .ai-table td{border:1px solid var(--line-soft,#e8e8ed);padding:6px 8px;text-align:left}
 .ai-msg.assistant .ai-table th{background:var(--paper-alt,#f5f5f7);font-weight:600}
+.ai-msg.assistant .ai-math-block{text-align:center;overflow-x:auto;padding:8px 10px;margin:8px 0;background:var(--paper-soft,#fbfbfd);border-radius:8px}
 .ai-msg.assistant .ai-think{margin:0 0 8px;border:1px solid var(--line-soft,#e8e8ed);border-radius:9px;background:var(--paper-soft,#fbfbfd);padding:7px 10px;font-size:12px;color:var(--muted,#6e6e73)}
 .ai-msg.assistant .ai-think summary{cursor:pointer;font-weight:500}
 .ai-msg.assistant .ai-think-body{margin-top:6px;padding-top:6px;border-top:1px solid var(--line-soft,#e8e8ed)}

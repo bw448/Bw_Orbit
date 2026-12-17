@@ -9,6 +9,11 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+  function fmt(s) {
+    var str = String(s == null ? '' : s);
+    if (!window.OrbitMath || str.indexOf('$') < 0) return esc(str);
+    return (window.OrbitMath.formatMathOnly || window.OrbitMath.format)(str);
+  }
 
   function norm(s) {
     return String(s == null ? '' : s)
@@ -149,8 +154,16 @@
         if (filter.source && it.source !== filter.source) return false;
         if (filter.chapter && it.chapter !== filter.chapter) return false;
         if (filter.q) {
-          var hay = (it.q + ' ' + (it.options || []).join(' ') + ' ' + (it.explain || '')).toLowerCase();
-          if (hay.indexOf(filter.q.toLowerCase()) < 0) return false;
+          var rawHay = it.q + ' ' + (it.options || []).join(' ') + ' ' + (it.explain || '');
+          var hay = rawHay.toLowerCase();
+          var qkw = filter.q.toLowerCase();
+          var qCompact = qkw.replace(/\s+/g, '');
+          var matched = hay.indexOf(qkw) >= 0 || hay.replace(/[$\\{}]/g, '').indexOf(qkw) >= 0;
+          if (!matched && window.OrbitMath && window.OrbitMath.toPlain && rawHay.indexOf('$') >= 0) {
+            var plain = window.OrbitMath.toPlain(rawHay).toLowerCase();
+            matched = plain.indexOf(qkw) >= 0 || plain.replace(/\s+/g, '').indexOf(qCompact) >= 0;
+          }
+          if (!matched) return false;
         }
         if (filter.wrong && !(state[it.id] && state[it.id].ok === false && !state[it.id].revealed)) return false;
         if (filter.marked && !(state[it.id] && state[it.id].bm)) return false;
@@ -282,13 +295,13 @@
         '<span class="qmark" aria-hidden="true"></span></div>' +
         (it.type === 'fill' ? '' : '<p class="qtext">' + formatQ(it.q) + '</p>') + body +
         '<div class="qfeedback" role="status"></div>' +
-        (it.explain ? '<details class="qexplain"><summary>看解析</summary><p>' + esc(it.explain) + '</p></details>' : '') +
+        (it.explain ? '<details class="qexplain"><summary>看解析</summary><p>' + fmt(it.explain) + '</p></details>' : '') +
       '</article>';
     }
 
     function formatQ(q) {
-      // keep blanks visible and preserve code line breaks
-      return esc(q).replace(/\n/g, '<br>');
+      // keep blanks visible and preserve line breaks while rendering inline $math$
+      return String(q == null ? '' : q).split('\n').map(fmt).join('<br>');
     }
 
     function choiceBody(it, s) {
@@ -304,7 +317,7 @@
           c += ' locked';
         }
         return '<button type="button" class="' + c + '" data-i="' + i + '"' + (locked ? ' disabled' : '') + '>' +
-          '<span class="ql">' + LETTERS[i] + '</span><span class="qt">' + esc(o) + '</span></button>';
+          '<span class="ql">' + LETTERS[i] + '</span><span class="qt">' + fmt(o) + '</span></button>';
       }).join('');
       return '<div class="qopts' + (multi ? ' multi' : '') + '">' + opts + '</div>' +
         (multi && !locked ? '<div class="qactions"><button type="button" class="qsubmit"' + (picked.length ? '' : ' disabled') + '>提交答案</button></div>' : '') +
@@ -360,7 +373,7 @@
       var revealed = s && s.revealed;
       fb.className = 'qfeedback ' + (ok ? 'ok' : (revealed ? 'revealed' : 'bad'));
       fb.innerHTML = '<b>' + (ok ? '正确' : (revealed ? '参考答案' : '再想想')) + '</b><span>' +
-        (revealed ? '' : '参考答案：') + esc(answerText) + '</span>';
+        (revealed ? '' : '参考答案：') + fmt(answerText) + '</span>';
     }
 
     function mark(it, ok, extra) {

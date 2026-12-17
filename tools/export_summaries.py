@@ -124,16 +124,16 @@ def h2(doc, text):
 
 
 def rich_runs(p, text, size=10.0, color=INK, bold=False, italic=False):
-    for is_math, seg in split_math_segments(str(text or "")):
-        if is_math:
-            append_math(p, seg, size_pt=size, color=color)
+    for chunk in re.split(r"(\*\*(?:(?!\*\*).)+?\*\*)", str(text or "")):
+        if not chunk:
             continue
-        for tok in re.split(r"(\*\*.+?\*\*)", seg):
-            if not tok:
+        is_b = bold or (chunk.startswith("**") and chunk.endswith("**") and len(chunk) > 4)
+        body = chunk[2:-2] if (chunk.startswith("**") and chunk.endswith("**") and len(chunk) > 4) else chunk
+        for is_math, seg in split_math_segments(body):
+            if is_math:
+                append_math(p, seg, size_pt=size, color=color)
                 continue
-            is_b = bold or (tok.startswith("**") and tok.endswith("**") and len(tok) > 4)
-            txt = tok[2:-2] if (tok.startswith("**") and tok.endswith("**") and len(tok) > 4) else tok
-            r = p.add_run(txt)
+            r = p.add_run(seg)
             r.font.size = Pt(size)
             if color is not None:
                 r.font.color.rgb = color

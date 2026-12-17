@@ -6,10 +6,15 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  function fmt(s) {
+    var str = String(s == null ? '' : s);
+    if (!window.OrbitMath || str.indexOf('$') < 0) return esc(str);
+    return (window.OrbitMath.formatMathOnly || window.OrbitMath.format)(str);
+  }
   var exam = document.getElementById('examGrid');
   if (exam) {
     exam.innerHTML = (C.exam || []).map(function (x) {
-      return '<div class="exam-item"><div class="k">' + esc(x[0]) + '</div><div class="v">' + esc(x[1]) + '</div></div>';
+      return '<div class="exam-item"><div class="k">' + esc(x[0]) + '</div><div class="v">' + fmt(x[1]) + '</div></div>';
     }).join('');
   }
   var sections = document.getElementById('courseSections');
@@ -20,13 +25,13 @@
         '<span class="t">' + esc(s.title) + '<span class="e">' + esc(s.en || '') + '</span></span>' +
         (s.marked ? '<span class="badge">勾画</span>' : '<span class="badge" style="opacity:.45">章节</span>') +
         '</summary><div class="course-note-body">' +
-        (s.points || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></details>';
+        (s.points || []).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('') + '</div></details>';
     }).join('');
   }
   var plan = document.getElementById('coursePlan');
   if (plan) {
     plan.innerHTML = (C.plan || []).map(function (p) {
-      return '<div class="plan-step"><b>' + esc(p[0]) + '</b><h3>' + esc(p[1]) + '</h3><p>' + esc(p[2]) + '</p></div>';
+      return '<div class="plan-step"><b>' + esc(p[0]) + '</b><h3>' + esc(p[1]) + '</h3><p>' + fmt(p[2]) + '</p></div>';
     }).join('');
   }
   var res = document.getElementById('courseResources');

@@ -26,7 +26,7 @@ SHELL = """<!doctype html>
 <title>自然地理学 · 手写稿文字版 / Orbit</title>
 <meta name="description" content="自然地理学课堂手写复习稿的文字版：绪论、地球表层、矿物与岩石、地质构造、气候、地貌、水文与土壤。可搜索、可打印，不直接转载原扫描件。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='3' fill='%230071e3'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%231d1d1f' stroke-width='1.2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/apple.css">
+<link rel="stylesheet" href="assets/apple.css?v=4">
 <link rel="stylesheet" href="assets/nature-notes.css?v=1">
 </head>
 <body>
@@ -87,7 +87,8 @@ __CONTENT__
   </footer>
 </main>
 
-<script src="assets/nature-notes.js?v=1"></script>
+<script src="assets/math-render.js?v=3"></script>
+<script src="assets/nature-notes.js?v=2"></script>
 <script src="assets/pwa.js" defer></script>
 </body>
 </html>

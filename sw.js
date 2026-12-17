@@ -1,4 +1,4 @@
-﻿const CACHE = 'orbit-shell-v50';
+﻿const CACHE = 'orbit-shell-v52';
 const PAGE_CACHE = 'orbit-ebook-pages-v1';
 const MAX_EBOOK_PAGES = 80;
 const CORE_SHELL = [
@@ -6,11 +6,13 @@ const CORE_SHELL = [
   './sem2-1.html',
   './remote.html',
   './ebook.html',
-  './assets/apple.css?v=3',
+  './assets/apple.css?v=4',
   './assets/orbit.css?v=2',
   './assets/pwa.js?v=2',
   './assets/course-tabs.js?v=4',
-  './assets/ai-core.js?v=1',
+  './assets/math-render.js?v=3',
+  './assets/ai-core.js?v=2',
+  './assets/study.js?v=4',
   './assets/ebooks/books.js?v=6'
 ];
 
