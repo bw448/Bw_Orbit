@@ -206,12 +206,42 @@ def check_python():
     if len(qs) != 599:
         err("python questions != 599: %d" % len(qs))
     ids = set()
+    by_id = {}
     for q in qs:
-        if q.get("id") in ids:
-            err("python duplicate id " + q.get("id", ""))
-        ids.add(q.get("id"))
-        if q.get("type") in ("single", "multiple") and not q.get("options"):
-            err("python %s missing options" % q.get("id"))
+        qid = q.get("id", "")
+        if qid in ids:
+            err("python duplicate id " + qid)
+        ids.add(qid)
+        by_id[qid] = q
+        opts = q.get("options") or []
+        if q.get("type") == "single":
+            if not opts:
+                err("python %s missing options" % qid)
+            elif not isinstance(q.get("a"), int) or not 0 <= q["a"] < len(opts):
+                err("python %s bad single answer index %r" % (qid, q.get("a")))
+        elif q.get("type") == "multiple":
+            ans = q.get("a")
+            if not opts:
+                err("python %s missing options" % qid)
+            elif not isinstance(ans, list) or not ans or any(not isinstance(i, int) or not 0 <= i < len(opts) for i in ans):
+                err("python %s bad multiple answer index %r" % (qid, ans))
+    # Guard against stale downloadable papers in assets/papers/
+    papers_dir = os.path.join(ROOT, "assets", "papers")
+    if os.path.isdir(papers_dir):
+        import zipfile
+        import xml.etree.ElementTree as ET
+        for n in range(1, 11):
+            dp = os.path.join(papers_dir, "paper-%02d.docx" % n)
+            if not os.path.isfile(dp):
+                continue
+            try:
+                with zipfile.ZipFile(dp) as zf:
+                    xml_bytes = zf.read("word/document.xml")
+                text = "".join(ET.fromstring(xml_bytes).itertext())
+                if "原卷合并作答" in text:
+                    err("python paper-%02d.docx contains stale '原卷合并作答' — run tools/make_python_papers.py" % n)
+            except Exception as e:
+                warn("python paper-%02d.docx check skipped: %s" % (n, e))
     print("python:", len(qs), "questions")
     t = load("python_topics.json")
     if t and sum(t.get("counts", {}).values()) != 599:

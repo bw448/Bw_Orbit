@@ -200,7 +200,7 @@
     "坐标系统",
     "投影方式"
    ],
-   "explain": "教材 P106。空间参考 = 坐标系统 ＋ 投影方式。"
+   "explain": "教材 P106 口径：空间参考 = 坐标系统 ＋ 投影方式（注意 ArcGIS 软件技术口径定义为坐标域＋坐标系，见 ag-s11）。"
   },
   {
    "id": "ag-f12",
@@ -241,7 +241,7 @@
    "id": "ag-f15",
    "type": "fill",
    "chapter": "制图与标注",
-   "q": "统计报告时根据空间数据的 ____ 统计而成的。",
+   "q": "统计报告是根据空间数据的 ____ 统计而成的。",
    "answers": [
     "属性特征值"
    ],
@@ -360,7 +360,7 @@
    "id": "ag-f25",
    "type": "fill",
    "chapter": "地统计",
-   "q": "克里格方法是以 ____ 为基础，利用原始数据和 ____ 的结构性，对区域化变量的位置采样点进行 ____ 的插值方法。",
+   "q": "克里格方法是以 ____ 为基础，利用原始数据和 ____ 的结构性，对区域化变量的未知采样点进行 ____ 的插值方法。",
    "answers": [
     "空间自相关性",
     "半方差函数",
@@ -418,7 +418,7 @@
    "id": "ag-f30",
    "type": "fill",
    "chapter": "空间分析建模",
-   "q": "建立好的模型可以转换为脚本实用，其中，脚本的形式有 ____、____ 和 ____。",
+   "q": "建立好的模型可以转换为脚本使用，其中，脚本的形式有 ____、____ 和 ____。",
    "answers": [
     "Python",
     "JScript",
@@ -591,8 +591,8 @@
     "当缩放或移动地图的时候，标注会重新显示",
     "标注的参考比例尺可以被设置"
    ],
-   "answer": 1,
-   "explain": "标注来自要素属性，不是从文档或图层文件自身生成。"
+   "answer": 0,
+   "explain": "动态标注（Label）由标注引擎按保存在 .mxd/.lyr 中的图层标注属性统一生成（B 正确），无法单独修改单个标注；若需修改单个标注必须先转为注记（Annotation），故 A 错误。"
   },
   {
    "id": "ag-s13",
@@ -648,7 +648,7 @@
     "它们只能在一个要素类中定义和使用"
    ],
    "answer": 1,
-   "explain": "子类型只能用于特定字段类型（如整型、文本等），并非所有字段类型。"
+   "explain": "子类型只能定义在短整型或长整型（Short/Long Integer）字段上，不能用于文本型、浮点型等其他字段类型。"
   },
   {
    "id": "ag-s17",
@@ -824,7 +824,7 @@
    "chapter": "矢量分析",
    "q": "当图层合并时不要求两个图层必须全部是多边形。",
    "answer": false,
-   "explain": "图层合并（Union）要求参与合并的图层几何类型一致，通常都为多边形。"
+   "explain": "图层合并/联合（Union）严格要求参与合并的所有输入图层必须全部是多边形要素类（不能是点或线要素类）。"
   },
   {
    "id": "ag-j16",
@@ -1247,7 +1247,7 @@
     "若 d < 阈值 ε，删除该点；否则保留。",
     "按顺序扫描一遍，输出保留下来的点。"
    ],
-   "code": "double pointLineDist(Point p, Point a, Point b) {\n    double dx = b.x - a.x, dy = b.y - a.y;\n    double len = sqrt(dx*dx + dy*dy);\n    if (len == 0) return hypot(p.x-a.x, p.y-a.y);\n    // 叉积的绝对值 / 底边长度 = 点到直线的垂距\n    return fabs(dx*(a.y-p.y) - (a.x-p.x)*dy) / len;\n}\n\nvoid simplify(Point src[], int n, double eps) {\n    bool keep[MAX]; keep[0] = keep[n-1] = true;\n    for (int i = 1; i < n-1; i++)\n        keep[i] = pointLineDist(src[i], src[i-1], src[i+1]) >= eps;\n    // 输出 keep 为 true 的点\n}",
+   "code": "double pointLineDist(Point p, Point a, Point b) {\n    double dx = b.x - a.x, dy = b.y - a.y;\n    double len = sqrt(dx*dx + dy*dy);\n    if (len == 0) return hypot(p.x-a.x, p.y-a.y);\n    // 叉积的绝对值 / 底边长度 = 点到直线的垂距\n    return fabs(dx*(a.y-p.y) - (a.x-p.x)*dy) / len;\n}\n\nvoid simplify(Point src[], int n, double eps) {\n    if (n <= 0) return;\n    bool keep[MAX]; keep[0] = keep[n-1] = true;\n    for (int i = 1; i < n-1; i++)\n        keep[i] = pointLineDist(src[i], src[i-1], src[i+1]) >= eps;\n    // 输出 keep 为 true 的点\n}",
    "exam": "垂距法常与 Douglas-Peucker 对比：垂距法逐点局部判断，DP 递归保留全局特征点；答题时先写原理再写步骤，代码注释写清“叉积/底边”。"
   },
   {
@@ -1262,14 +1262,14 @@
     "行末输出最后一个游程。",
     "解码时按 (v, count) 依次展开。"
    ],
-   "code": "void rleEncode(int row[], int n) {\n    int v = row[0], count = 1;\n    for (int i = 1; i < n; i++) {\n        if (row[i] == v) count++;       // 同值继续累计\n        else {\n            printf(\"(%d,%d) \", v, count); // 输出一个游程\n            v = row[i]; count = 1;        // 开始新游程\n        }\n    }\n    printf(\"(%d,%d)\\n\", v, count);      // 行末最后一个游程\n}",
+   "code": "void rleEncode(int row[], int n) {\n    if (n <= 0) return;\n    int v = row[0], count = 1;\n    for (int i = 1; i < n; i++) {\n        if (row[i] == v) count++;       // 同值继续累计\n        else {\n            printf(\"(%d,%d) \", v, count); // 输出一个游程\n            v = row[i]; count = 1;        // 开始新游程\n        }\n    }\n    printf(\"(%d,%d)\\n\", v, count);      // 行末最后一个游程\n}",
    "exam": "先说明“长度编码/终止编码”的区别，再写扫描步骤与代码；强调压缩效果取决于连续相同像元的比例。"
   },
   {
    "id": "algo-shift",
    "title": "曲线平移",
    "en": "Curve Offset",
-   "principle": "沿相邻两段法线的角平分线移动顶点，偏移量为 d/(1+n1·n2)（n1、n2 为单位法线），使新点到两条原线段的垂直距离都等于 d；平移后要检查自交和尖角。",
+   "principle": "沿相邻两段单位法线 n1、n2 的角平分线方向（n1+n2）移动顶点，偏移向量为 d·(n1+n2)/(1+n1·n2)（沿单位角平分线的实际偏移距离为 d/cos(θ/2) = d·√(2/(1+n1·n2))，θ 为 n1 与 n2 夹角），使新点到两条原线段的垂直距离严格等于 d；平移后需检查自交与尖角。",
    "steps": [
     "计算每一段的方向向量并单位化，得到两段的单位法线 n1、n2。",
     "以 n1+n2 的方向作为顶点的角平分线方向。",
@@ -1278,7 +1278,7 @@
     "输出平移后的曲线。"
    ],
    "code": "Point offsetPoint(Point prev, Point cur, Point next, double d) {\n    double dx1 = cur.x - prev.x, dy1 = cur.y - prev.y;\n    double dx2 = next.x - cur.x, dy2 = next.y - cur.y;\n    double l1 = hypot(dx1, dy1), l2 = hypot(dx2, dy2);\n    if (l1 == 0 || l2 == 0) return cur;      // 重合点，无法定法线\n    double n1x = -dy1 / l1, n1y = dx1 / l1;  // 第一段左法线\n    double n2x = -dy2 / l2, n2y = dx2 / l2;  // 第二段左法线\n    double denom = 1.0 + n1x * n2x + n1y * n2y;\n    if (fabs(denom) < 1e-9) return cur;      // 180° 折返，尖角特殊处理\n    Point q = { cur.x + d * (n1x + n2x) / denom,\n                cur.y + d * (n1y + n2y) / denom };\n    return q;\n}",
-   "exam": "先写法线方向与角平分线，再写偏移量 d/(1+n1·n2)，最后提醒 180° 折返和自交检查；代码注释要能看出每一步在做什么。"
+   "exam": "先写单位法线 n1、n2 与角平分线方向 n1+n2，再写偏移向量 d·(n1+n2)/(1+n1·n2)（注意区分系数 d/(1+n1·n2) 与实际偏移距离 d/cos(θ/2)），最后提醒 180° 折返和自交检查；代码注释要能看出每一步在做什么。"
   }
  ],
  "workflows": [
@@ -1447,8 +1447,8 @@
     "① 回放历史数据；",
     "② 基于一定原理的制图；",
     "③ 数据中的时间模型；",
-    "④ 在 GIS 系统中积分时间数据；",
-    "⑤ 平衡现有的 GIS 数据来创建时间序列可视化和创建分析历史数据；",
+    "④ 在 GIS 系统中集成（整合）时间数据；",
+    "⑤ 利用现有的 GIS 数据创建时间序列可视化并分析历史数据；",
     "⑥ 实现数据变化的图表。"
    ],
    "tip": "题干原扫描件写“空间分析”，答案实为追踪分析功能；此按答案主题改题，考场若见原题按“追踪分析”写。"
@@ -1531,7 +1531,7 @@
     "然后对流域数据、坡度、起伏度数据进行重分类，得到相同的等级范围；",
     "再按照这些影响最佳路径因子的重要程度设置权重，按照权重合并这些数据得到成本数据集；",
     "基于成本数据集计算栅格数据中各单元到起始点的成本距离和方向成本数据集；",
-    "最后利用终点数据及成本距离和方向成本数据集得到最佳短路径图。"
+    "最后利用终点数据及成本距离和方向成本数据集得到最佳路径图。"
    ],
    "tip": "坡度＋起伏度＋流域 → 重分类 → 权重 → 成本数据 → 成本距离 → 路径。"
   },
@@ -1577,10 +1577,10 @@
   },
   {
    "id": "ag-a06",
-   "q": "沟谷网络的提取及沟壑密度的计算。要求：① 利用水文分析工具提取阳区的沟谷网络；② 计算出该样区的沟壑密度。",
+   "q": "沟谷网络的提取及沟壑密度的计算。要求：① 利用水文分析工具提取样区的沟谷网络；② 计算出该样区的沟壑密度。",
    "answer": [
     "1. 提取沟谷网络：① 加载原始 DEM 数据，打开 Hydrology 工具箱；② 计算流水方向和洼地并对洼地进行填充；③ 计算无洼地流水方向和汇流累积数据；④ 栅格河网的生成和矢量化；⑤ 删除伪沟谷。",
-    "2. 计算沟壑密度：① 加载 Xtool 扩展模块并通过统计计算沟壑长度；② 计算样区面积。",
+    "2. 计算沟壑密度：① 加载 XTools 扩展模块并通过统计计算沟壑长度；② 计算样区面积。",
     "沟壑密度 = 沟壑总长度 / 样区面积。"
    ],
    "tip": "填洼—流向—流量—河网—矢量化—删伪沟谷；密度＝长度/面积。"

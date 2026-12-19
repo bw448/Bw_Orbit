@@ -309,7 +309,7 @@ PROB_REAL_2023 = [
     ("11", r"设相互独立的 $X$、$Y$ 的方差都是 $1$，则 $5X - 2Y$ 的方差是（ ）。", "29", r"$25 + 4 = 29$。"),
     ("12", r"$X \sim \chi^2(10)$，$Y \sim \chi^2(20)$，$X$、$Y$ 独立，则 $\frac{2X}{Y}$ 服从（ ）。", r"$F(10, 20)$", r"$\frac{X/10}{Y/20} = \frac{2X}{Y}$。"),
     ("13", r"总体 $X \sim N(\mu, \sigma^2)$，$\sigma^2$ 已知，$\mu$ 未知，则 $\mu$ 的极大似然估计量为（ ）。", r"$\bar{X}$", "正态均值 MLE 为样本均值。"),
-    ("14", r"$X_1, \dots, X_4$ 来自均值为 $\theta$ 的指数分布总体，$\theta$ 未知，下列估计量中最有效的无偏估计是（ ）。", r"$T_4 = \bar{X}$", r"样本均值 $T_4 = \frac{1}{4}\sum_{i=1}^{4} X_i$ 的方差 $\frac{\theta^2}{4}$ 最小。"),
+    ("14", r"$X_1, \dots, X_4$ 来自均值为 $\theta$ 的指数分布总体，$\theta$ 未知，最有效的无偏估计量是（ ）。", r"$\bar{X}$", r"样本均值 $\bar{X} = \frac{1}{4}\sum_{i=1}^{4} X_i$ 的方差 $\frac{\theta^2}{4}$ 最小。"),
     ("15", "单个正态总体方差未知时，均值假设检验选择的统计量为（ ）。", r"$t = \frac{\bar{X} - \mu_0}{S / \sqrt{n}}$", r"$\sigma$ 未知用 $t$ 统计量。"),
 ]
 
@@ -371,7 +371,7 @@ PROB_EXAMPLES = [
      r"总体 $X$ 的密度 $f(x) = \lambda e^{-\lambda x}$（$x > 0$），$\lambda > 0$ 未知。$x_1, \dots, x_n$ 为样本值，求 $\lambda$ 的极大似然估计。", [
         r"$L(\lambda) = \prod_{i=1}^{n} \lambda e^{-\lambda x_i} = \lambda^n e^{-\lambda \sum_{i=1}^{n} x_i}$。",
         r"$\ln L = n\ln\lambda - \lambda \sum_{i=1}^{n} x_i$。",
-        r"令 $\frac{d(\ln L)}{d\lambda} = \frac{n}{\lambda} - \sum_{i=1}^{n} x_i = 0$，得 $\hat{\lambda} = \frac{n}{\sum_{i=1}^{n} x_i} = \frac{1}{\bar{X}}$。",
+        r"令 $\frac{d(\ln L)}{d\lambda} = \frac{n}{\lambda} - \sum_{i=1}^{n} x_i = 0$，得极大似然估计值 $\hat{\lambda} = \frac{n}{\sum_{i=1}^{n} x_i} = \frac{1}{\bar{x}}$（对应估计量 $\hat{\lambda} = \frac{1}{\bar{X}}$）。",
     ]),
     ("例 7 · 假设检验",
      r"某零件长度服从正态分布，标准差未知。抽 16 件，样本均值 10.2，样本标准差 0.4。检验 $\mu = 10$（双侧），$\alpha = 0.05$。", [
@@ -397,16 +397,16 @@ PROB_FILL_2023 = [
 PROB_REAL_2026 += [
     ("计算题 4（6 分）",
      r"设 $X_1, X_2, X_3, X_4, X_5$ 相互独立，均服从标准正态分布 $N(0, 1)$。若 $\frac{c(X_1 + X_2)}{\sqrt{X_3^2 + X_4^2 + X_5^2}} \sim t$ 分布。(1) 说明分子、分母分别服从何种分布；(2) 求常数 $c$。", [
-        r"分子 $X_1 + X_2 \sim N(0, 2)$，标准化得 $\frac{X_1 + X_2}{\sqrt{2}} \sim N(0, 1)$。",
-        r"分母 $X_3^2 + X_4^2 + X_5^2 \sim \chi^2(3)$。",
+        r"分子 $c(X_1 + X_2) \sim N(0, 2c^2)$，标准化得 $Z = \frac{X_1 + X_2}{\sqrt{2}} \sim N(0, 1)$。",
+        r"分母 $\sqrt{X_3^2 + X_4^2 + X_5^2} \sim \chi(3)$，其平方（根号内）$X_3^2 + X_4^2 + X_5^2 \sim \chi^2(3)$，且与 $Z$ 独立。",
         r"$t = \frac{Z}{\sqrt{\chi^2(3)/3}} = \frac{(X_1 + X_2)/\sqrt{2}}{\sqrt{(X_3^2 + X_4^2 + X_5^2)/3}} = \sqrt{\frac{3}{2}} \cdot \frac{X_1 + X_2}{\sqrt{X_3^2 + X_4^2 + X_5^2}}$。",
         r"所以 $c = \sqrt{\frac{3}{2}} = \frac{\sqrt{6}}{2} \approx 1.2247$。",
     ]),
     ("计算题 5（6 分）",
      r"设总体服从帕累托分布 $f(x) = \theta c^{\theta} x^{-(\theta + 1)}$（$x \ge c$），$c > 0$ 已知，$X_1, \dots, X_n$ 为简单随机样本。(1) 求 $\theta$ 的矩估计量与矩估计值；(2) 求 $\theta$ 的极大似然估计量与极大似然估计值。", [
-        r"$E(X) = \frac{\theta c}{\theta - 1}$（$\theta > 1$）。令 $E(X) = \bar{X}$，得 $\hat{\theta} = \frac{\bar{X}}{\bar{X} - c}$。",
+        r"$E(X) = \frac{\theta c}{\theta - 1}$（$\theta > 1$）。令 $E(X) = \bar{X}$，得矩估计量 $\hat{\theta}_1 = \frac{\bar{X}}{\bar{X} - c}$，矩估计值 $\hat{\theta}_1 = \frac{\bar{x}}{\bar{x} - c}$。",
         r"$L(\theta) = \theta^n c^{n\theta} \prod_{i=1}^{n} x_i^{-(\theta + 1)}$；$\ln L = n\ln\theta + n\theta\ln c - (\theta + 1)\sum_{i=1}^{n} \ln x_i$。",
-        r"令 $\frac{d(\ln L)}{d\theta} = \frac{n}{\theta} + n\ln c - \sum_{i=1}^{n} \ln x_i = 0$，得 $\hat{\theta} = \frac{n}{\sum_{i=1}^{n} \ln x_i - n\ln c}$。",
+        r"令 $\frac{d(\ln L)}{d\theta} = \frac{n}{\theta} + n\ln c - \sum_{i=1}^{n} \ln x_i = 0$，得极大似然估计量 $\hat{\theta}_2 = \frac{n}{\sum_{i=1}^{n} \ln X_i - n\ln c}$，极大似然估计值 $\hat{\theta}_2 = \frac{n}{\sum_{i=1}^{n} \ln x_i - n\ln c}$。",
     ]),
     ("综合题 1（15 分）",
      r"已知二维离散型联合分布表（行 $X = -1, 0, 1$；列 $Y = -1, 0, 1$）：$X = -1$ 行 $a, 0, 0.2$；$X = 0$ 行 $0.1, b, 0.2$；$X = 1$ 行 $0, 0.1, c$。且 $E(X) = -0.2$，$P\{Y \le 0 \mid X \le 0\} = 0.5$。(1) 求 $a, b, c$；(2) 令 $Z = X + Y$，求 $Z$ 的分布律；(3) 求 $P\{X = Z\}$。", [
@@ -432,15 +432,15 @@ PROB_REAL_2023_CALC = [
     ]),
     ("计算题 2（8 分）",
      r"设总体 $X$ 的密度 $f(x) = \theta x^{\theta - 1}$（$0 < x < 1$），$\theta > 0$ 未知，$X_1, \dots, X_n$ 为样本。(1) 求 $\theta$ 的矩估计量与矩估计值；(2) 求 $\theta$ 的极大似然估计量与极大似然估计值。", [
-        r"$E(X) = \int_{0}^{1} \theta x^{\theta}\,dx = \frac{\theta}{\theta + 1}$。令 $\bar{X} = \frac{\theta}{\theta + 1}$，得 $\hat{\theta} = \frac{\bar{X}}{1 - \bar{X}}$。",
+        r"$E(X) = \int_{0}^{1} \theta x^{\theta}\,dx = \frac{\theta}{\theta + 1}$。令 $\bar{X} = \frac{\theta}{\theta + 1}$，得矩估计量 $\hat{\theta}_1 = \frac{\bar{X}}{1 - \bar{X}}$，矩估计值 $\hat{\theta}_1 = \frac{\bar{x}}{1 - \bar{x}}$。",
         r"$L(\theta) = \theta^n \prod_{i=1}^{n} x_i^{\theta - 1}$；$\ln L = n\ln\theta + (\theta - 1)\sum_{i=1}^{n} \ln x_i$。",
-        r"令 $\frac{d(\ln L)}{d\theta} = \frac{n}{\theta} + \sum_{i=1}^{n} \ln x_i = 0$，得 $\hat{\theta} = -\frac{n}{\sum_{i=1}^{n} \ln x_i}$。",
+        r"令 $\frac{d(\ln L)}{d\theta} = \frac{n}{\theta} + \sum_{i=1}^{n} \ln x_i = 0$，得极大似然估计量 $\hat{\theta}_2 = -\frac{n}{\sum_{i=1}^{n} \ln X_i}$，极大似然估计值 $\hat{\theta}_2 = -\frac{n}{\sum_{i=1}^{n} \ln x_i}$。",
     ]),
 ]
 
 PROB_REAL_2023_APP2 = (
     "应用题 2（14 分）",
-    r"由经验知道某零件重量 $X \sim N(\mu, \sigma^2)$，$\mu$、$\sigma^2$ 均未知。抽查 25 个样品，样本均值 $\bar{x} = 18$（单位：g），样本标准差 $s = 0.8$。(1) 求零件重量置信度为 0.95 的置信区间（6 分）；(2) 在显著性水平 $\alpha = 0.05$ 下，试问重量的方差 $\sigma^2$ 是否为 0.3（8 分）。（$t_{0.025}(24) = 2.0639$；$\chi^2_{0.975}(24) = 12.401$，$\chi^2_{0.025}(24) = 39.364$）",
+    r"由经验知道某零件重量 $X \sim N(\mu, \sigma^2)$，$\mu$、$\sigma^2$ 均未知。抽查 25 个样品，样本均值 $\bar{x} = 18$（单位：g），样本标准差 $s = 0.8$。(1) 求零件重量均值 $\mu$ 置信度为 0.95 的置信区间（6 分）；(2) 在显著性水平 $\alpha = 0.05$ 下，试问重量的方差 $\sigma^2$ 是否为 0.3（8 分）。（$t_{0.025}(24) = 2.0639$；$\chi^2_{0.975}(24) = 12.401$，$\chi^2_{0.025}(24) = 39.364$）",
     [
         r"$\mu$ 的 95% 置信区间：$\bar{x} \pm t_{0.025}(24) \cdot \frac{s}{\sqrt{n}} = 18 \pm 2.0639 \times \frac{0.8}{5} = 18 \pm 0.3302 = (17.67,\ 18.33)$。",
         r"$H_0$：$\sigma^2 = 0.3$；$H_1$：$\sigma^2 \neq 0.3$。统计量 $\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2} = \frac{24 \times 0.64}{0.3} = 51.2$。",

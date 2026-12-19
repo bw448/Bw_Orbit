@@ -817,8 +817,7 @@ def build_python():
         ("版本", "v1.0 · " + C.TODAY),
     ], meta["running"])
     part_exam(doc, C.PY_EXAM)
-    note(doc, "题库统计：上表合计 598；另有 py-287 一题标签误归 GDAL，实为 Pandas 时间序列重采样题，按题干计入后共 599。"
-              "Matplotlib/GeoPandas/GDAL 在十套卷中题量很少，必须回到课件 notebook 亲手跑。", size=8.6)
+    note(doc, "题库统计：上表合计 599 题；Matplotlib/GeoPandas/GDAL 在十套卷中题量很少，必须回到课件 notebook 亲手跑。", size=8.6)
 
     guide = load("python_guide.json")
     h1(doc, "第二部分 知识地图：10 个模块")

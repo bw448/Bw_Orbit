@@ -33,7 +33,7 @@
       var a = norm(list[i]);
       if (v === a) return true;
       // allow a shorter answer when the official answer lists alternatives with "或"
-      var parts = String(list[i]).split(/[／/|或]/);
+      var parts = String(list[i]).split(/[／|或]|\s+\/\s+/);
       for (var j = 0; j < parts.length; j++) {
         if (norm(parts[j]) === v) return true;
       }
