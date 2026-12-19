@@ -201,10 +201,11 @@ def check_appendix():
 
 def check_python():
     qs = load("python_questions.json")
-    if not qs:
+    if qs is None:
         return
-    if len(qs) != 599:
-        err("python questions != 599: %d" % len(qs))
+    if not isinstance(qs, list) or len(qs) != 599:
+        err("python questions != 599: %r" % (len(qs) if isinstance(qs, list) else type(qs).__name__))
+        return
     ids = set()
     by_id = {}
     for q in qs:
@@ -213,35 +214,44 @@ def check_python():
             err("python duplicate id " + qid)
         ids.add(qid)
         by_id[qid] = q
-        opts = q.get("options") or []
+        opts = q.get("options")
         if q.get("type") == "single":
-            if not opts:
+            if not isinstance(opts, list) or not opts:
                 err("python %s missing options" % qid)
-            elif not isinstance(q.get("a"), int) or not 0 <= q["a"] < len(opts):
-                err("python %s bad single answer index %r" % (qid, q.get("a")))
+            else:
+                a = q.get("a")
+                if isinstance(a, bool) or not isinstance(a, int) or not 0 <= a < len(opts):
+                    err("python %s bad single answer index %r" % (qid, a))
         elif q.get("type") == "multiple":
             ans = q.get("a")
-            if not opts:
+            if not isinstance(opts, list) or not opts:
                 err("python %s missing options" % qid)
-            elif not isinstance(ans, list) or not ans or any(not isinstance(i, int) or not 0 <= i < len(opts) for i in ans):
+            elif (not isinstance(ans, list) or not ans
+                  or len(set(ans)) != len(ans)
+                  or any(isinstance(i, bool) or not isinstance(i, int) or not 0 <= i < len(opts) for i in ans)):
                 err("python %s bad multiple answer index %r" % (qid, ans))
     # Guard against stale downloadable papers in assets/papers/
     papers_dir = os.path.join(ROOT, "assets", "papers")
     if os.path.isdir(papers_dir):
         import zipfile
         import xml.etree.ElementTree as ET
-        for n in range(1, 11):
-            dp = os.path.join(papers_dir, "paper-%02d.docx" % n)
+        paper_files = ["paper-%02d" % n for n in range(1, 11)] + ["python-all-papers"]
+        for stem in paper_files:
+            dp = os.path.join(papers_dir, stem + ".docx")
+            pp = os.path.join(papers_dir, stem + ".pdf")
             if not os.path.isfile(dp):
+                err("python missing %s.docx" % stem)
                 continue
+            if not os.path.isfile(pp):
+                err("python missing %s.pdf" % stem)
             try:
                 with zipfile.ZipFile(dp) as zf:
                     xml_bytes = zf.read("word/document.xml")
                 text = "".join(ET.fromstring(xml_bytes).itertext())
                 if "原卷合并作答" in text:
-                    err("python paper-%02d.docx contains stale '原卷合并作答' — run tools/make_python_papers.py" % n)
+                    err("python %s.docx contains stale '原卷合并作答' — run tools/make_python_papers.py" % stem)
             except Exception as e:
-                warn("python paper-%02d.docx check skipped: %s" % (n, e))
+                err("python %s.docx unreadable: %s" % (stem, e))
     print("python:", len(qs), "questions")
     t = load("python_topics.json")
     if t and sum(t.get("counts", {}).values()) != 599:

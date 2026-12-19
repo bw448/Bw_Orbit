@@ -20,6 +20,7 @@
       .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) {
         return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
       })
+      .replace(/／/g, '/')
       .toLowerCase()
       .replace(/[\s　]+/g, '')
       .replace(/[，,。.、；;：:！!？?（）()【】\[\]"“”'‘’]/g, '');
@@ -83,6 +84,27 @@
     });
     var key = cfg.id || 'quiz';
     var state = load(key);
+    var stateDirty = false;
+    items.forEach(function (it) {
+      var st = state[it.id];
+      if (!st || st.ok === undefined || st.redo || st.revealed) return;
+      var nextOk = st.ok;
+      if (it.type === 'single' && typeof st.a === 'number') {
+        nextOk = st.a === it.answer[0];
+      } else if (it.type === 'multi' && Array.isArray(st.a)) {
+        nextOk = sameSet(st.a, it.answer || []);
+      } else if (it.type === 'judge' && typeof st.a === 'boolean') {
+        nextOk = st.a === it.answer;
+      } else if (it.type === 'fill' && Array.isArray(st.v)) {
+        nextOk = st.v.length >= (it.answers || []).length &&
+          st.v.every(function (v, idx) { return matches(v, (it.answers || [])[idx]); });
+      }
+      if (nextOk !== st.ok) {
+        st.ok = nextOk;
+        stateDirty = true;
+      }
+    });
+    if (stateDirty) save(key, state);
     var perPage = cfg.perPage || 12;
 
     var filter = { type: 'all', chapter: '', source: '', q: '', wrong: false, marked: false, due: false, random: false };

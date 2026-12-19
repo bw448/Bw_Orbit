@@ -400,7 +400,7 @@ PROB_REAL_2026 += [
         r"分子 $c(X_1 + X_2) \sim N(0, 2c^2)$，标准化得 $Z = \frac{X_1 + X_2}{\sqrt{2}} \sim N(0, 1)$。",
         r"分母 $\sqrt{X_3^2 + X_4^2 + X_5^2} \sim \chi(3)$，其平方（根号内）$X_3^2 + X_4^2 + X_5^2 \sim \chi^2(3)$，且与 $Z$ 独立。",
         r"$t = \frac{Z}{\sqrt{\chi^2(3)/3}} = \frac{(X_1 + X_2)/\sqrt{2}}{\sqrt{(X_3^2 + X_4^2 + X_5^2)/3}} = \sqrt{\frac{3}{2}} \cdot \frac{X_1 + X_2}{\sqrt{X_3^2 + X_4^2 + X_5^2}}$。",
-        r"所以 $c = \sqrt{\frac{3}{2}} = \frac{\sqrt{6}}{2} \approx 1.2247$。",
+        r"所以 $c = \pm\sqrt{\frac{3}{2}} = \pm\frac{\sqrt{6}}{2}$（由对称性正负均满足 $t(3)$ 分布；若题干限定 $c > 0$，则 $c = \frac{\sqrt{6}}{2} \approx 1.2247$）。",
     ]),
     ("计算题 5（6 分）",
      r"设总体服从帕累托分布 $f(x) = \theta c^{\theta} x^{-(\theta + 1)}$（$x \ge c$），$c > 0$ 已知，$X_1, \dots, X_n$ 为简单随机样本。(1) 求 $\theta$ 的矩估计量与矩估计值；(2) 求 $\theta$ 的极大似然估计量与极大似然估计值。", [

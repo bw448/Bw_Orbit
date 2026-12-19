@@ -13,10 +13,10 @@ SRC = os.path.join(ROOT, "src", "python_questions.json")
 OUT = os.path.join(ROOT, "src", "python_topics.json")
 
 RULES = [
-    ("gdal", r"gdal|ogr|栅格|波段|geotransform|raster|readasarray|投影变换|栅格重采样"),
+    ("gdal", r"gdal|\bogr\b|栅格|波段|geotransform|raster|readasarray|投影变换|栅格重采样"),
     ("geopandas", r"geopandas|gpd\b|geodataframe|read_file|to_crs|\.shp|overlay|dissolve|sjoin|geometry|\bcrs\b"),
     ("matplotlib", r"matplotlib|plt\.|figure|subplot|scatter|legend|xlabel|ylabel|savefig|柱状图|折线图|散点图"),
-    ("pandas", r"pandas|dataframe|series|iloc|\bloc\b|groupby|merge|concat|read_csv|read_excel|dropna|fillna|qcut|cut\(|rolling|pivot|value_counts|nunique"),
+    ("pandas", r"pandas|dataframe|series|iloc|\bloc\b|groupby|pd\.merge|df\d*\.merge\(|concat|read_csv|read_excel|dropna|fillna|qcut|cut\(|rolling|pivot|value_counts|nunique"),
     ("oop2", r"继承|多态|重写|super\(|mro|鸭子类型|模块导入|from .* import|\bimport\b|__all__"),
     ("oop1", r"__init__|\bself\b|实例|类的|定义类|创建一个类|类属性|类方法|静态方法|封装|魔术方法|构造方法|__str__|__repr__|@property|classmethod|staticmethod|面向对象"),
     ("decorator", r"装饰器|生成器|迭代器|yield|__iter__|__next__"),
