@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="图 7.3 土壤垂直带和水平带相关性示意图">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="389" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="380.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 7.3 土壤垂直带和水平带相关性示意图</text>
+  <text x="380.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P264 图 7.3；纬度愈低、山体愈高，带谱愈完整</text>
+  <defs><clipPath id="soil-clip"><rect x="78" y="76" width="612" height="250"/></clipPath></defs>
+  <g clip-path="url(#soil-clip)">
+  <rect x="78" y="76" width="612" height="250" fill="#eff6ff"/>
+  <path d="M 78 110 Q 375.0 187.8 672 326 L 78 326 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+  <path d="M 78 148 Q 328.0 212.1 578 326 L 78 326 Z" fill="#bbf7d0" stroke="#64748b" stroke-width="1"/>
+  <path d="M 78 186 Q 283.0 236.4 488 326 L 78 326 Z" fill="#d9f99d" stroke="#64748b" stroke-width="1"/>
+  <path d="M 78 224 Q 240.0 260.7 402 326 L 78 326 Z" fill="#fef08a" stroke="#64748b" stroke-width="1"/>
+  <path d="M 78 262 Q 197.0 285.0 316 326 L 78 326 Z" fill="#fed7aa" stroke="#64748b" stroke-width="1"/>
+  <path d="M 78 296 Q 151.0 306.8 224 326 L 78 326 Z" fill="#fca5a5" stroke="#64748b" stroke-width="1"/>
+  <polygon points="96,326 152,86 208,326" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="6,4"/>
+  <polygon points="314,326 362,134 410,326" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="6,4"/>
+  <polygon points="582,326 618,214 654,326" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="6,4"/>
+  </g>
+  <line x1="78" y1="326" x2="78" y2="66" stroke="#1d1d1f" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="78" y1="326" x2="716" y2="326" stroke="#1d1d1f" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="44" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f" transform="rotate(-90 44 196)">海拔高度</text>
+  <line x1="88" y1="326" x2="88" y2="332" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="88" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">赤道</text>
+  <line x1="168" y1="326" x2="168" y2="332" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="168" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">热带</text>
+  <line x1="362" y1="326" x2="362" y2="332" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="362" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">温带</text>
+  <line x1="606" y1="326" x2="606" y2="332" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="606" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">寒带</text>
+  <line x1="684" y1="326" x2="684" y2="332" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="684" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">极地</text>
+  <text x="540" y="140.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0071e3">终年积雪</text>
+  <text x="512" y="280.2" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">寒冻土壤</text>
+  <text x="466" y="300.8" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2f7d5a">高山草甸土壤</text>
+  <text x="264" y="261.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2f7d5a">寒温带土壤</text>
+  <text x="264" y="296.1" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b45309">温带土壤</text>
+  <text x="248" y="318.8" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b45309">亚热带土壤</text>
+  <text x="146" y="320.7" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c83e32">热带土壤</text>
+  <text x="152" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#1d1d1f">热带山地（基带→雪线 7 带）</text>
+  <text x="362" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#1d1d1f">温带山地（5 带）</text>
+  <text x="618" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#1d1d1f">寒带山地（2 带）</text>
+  <text x="380" y="372" text-anchor="middle" font-size="9.8" fill="#5c5c63">注：依据教材 P264 图 7.3 绘制；垂直带谱由基带决定且受山体高度与坡向影响，垂直带不能简单视为水平带的立体化。</text>
+</svg>

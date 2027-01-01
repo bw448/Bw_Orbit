@@ -783,6 +783,22 @@ def write_index(names):
     print("written", path)
 
 
+def doc_nature():
+    return doc_course(
+        "nature-geo", "自然地理学复习总纲.docx",
+        "自然地理学 · 期末复习总纲",
+        "大二上 · 14 页手写原稿主线 + 吴成基《自然地理学》逐字校准 + 21 张同步图 + 150 题全 8 章题库",
+        ["src/courses.json", "src/nature_notes.md", "src/nature_bank.json"],
+        ["nature-geo.html", "nature-notes.html"],
+        extra_rows=[
+            ["考试范围", "绪论 + 第二章§4（地球圈层与表层特征）+ 第三至八章（第九章不考）"],
+            ["考试题型", "填空、名词解释、简答、判断、选择、论述（含核心绘图题）"],
+            ["权威校准", "吴成基《自然地理学》（科学出版社 2008 第 1 版，PDF 页 = 印刷页 + 8）；原书笔误已附【教材勘误】"],
+            ["最核心 11 项", "水力/水情要素、黄土沟间/沟谷地貌、自然/耕作土壤剖面、三种地下水绘图、河漫滩绘图、三大岩转化图、地球表层特征、潜水、自然资源、风化作用"],
+        ],
+    )
+
+
 def main():
     out_dir = OUT_DIR
     args = sys.argv[1:]
@@ -794,6 +810,7 @@ def main():
     if args:
         single_map = {
             "remote": doc_remote,
+            "nature": doc_nature,
             "python": doc_python,
             "arcgis": doc_arcgis,
             "maogai": doc_maogai,
@@ -809,11 +826,7 @@ def main():
             print("written", path)
         return
     jobs = [doc_remote(), doc_python(), doc_arcgis(), doc_maogai()]
-    jobs.append(doc_course(
-        "nature-geo", "自然地理学复习总纲.docx",
-        "自然地理学 · 期末复习总纲", "大二上 · 老师最后一节课划重点",
-        ["src/courses.json", "src/homework.json", "src/nature_bank.json"], ["nature-geo.html"],
-        extra_rows=[["优先顺序", "勾画/画勾 ＞ 圈画 ＞ 手写问题 ＞ 教材通读"]]))
+    jobs.append(doc_nature())
     jobs.append(doc_course(
         "probability", "概率论复习总纲.docx",
         "概率论与数理统计 · 期末复习总纲", "大二上 · 2026 最新题型：填空 / 判断 / 计算 · PPT 原题优先",

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" role="img" aria-label="图 3.7 &amp; 图 3.8 海侵海退层位与地层接触关系">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="354" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="380.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 3.7 &amp; 图 3.8 海侵海退层位与地层接触关系</text>
+  <text x="380.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P61–62；教材将不整合分为平行不整合与角度不整合两类</text>
+  <rect x="28" y="60" width="328" height="256" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <text x="192" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">图 3.7 海侵层位（A）与海退层位（B）</text>
+  <text x="112" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0071e3">A. 海侵（地壳↓）</text>
+  <rect x="56" y="114" width="112" height="48" fill="#dbeafe" stroke="#475569" stroke-width="1"/>
+  <text x="112" y="142.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">页岩（细）</text>
+  <rect x="56" y="162" width="112" height="48" fill="url(#dots-sand)" stroke="#475569" stroke-width="1"/>
+  <text x="112" y="190.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">砂岩（中）</text>
+  <rect x="56" y="210" width="112" height="48" fill="url(#dots-gravel)" stroke="#475569" stroke-width="1"/>
+  <rect x="74" y="222" width="76" height="22" rx="4" fill="#ffffff" opacity="0.85"/>
+  <text x="112" y="238.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">砾岩（粗）</text>
+  <text x="112" y="278" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0071e3">下粗上细</text>
+  <text x="112" y="296" text-anchor="middle" font-size="9.5" fill="#5c5c63">海水浸漫陆地</text>
+  <text x="272" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">B. 海退（地壳↑）</text>
+  <rect x="216" y="114" width="112" height="48" fill="url(#dots-gravel)" stroke="#475569" stroke-width="1"/>
+  <rect x="234" y="126" width="76" height="22" rx="4" fill="#ffffff" opacity="0.85"/>
+  <text x="272" y="142.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">砾岩（粗）</text>
+  <rect x="216" y="162" width="112" height="48" fill="url(#dots-sand)" stroke="#475569" stroke-width="1"/>
+  <text x="272" y="190.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">砂岩（中）</text>
+  <rect x="216" y="210" width="112" height="48" fill="#dbeafe" stroke="#475569" stroke-width="1"/>
+  <text x="272" y="238.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">页岩（细）</text>
+  <text x="272" y="278" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">下细上粗</text>
+  <text x="272" y="296" text-anchor="middle" font-size="9.5" fill="#5c5c63">海水让位于大陆</text>
+  <rect x="374" y="60" width="358" height="256" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <text x="553" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">图 3.8 地层接触关系（整合 / 不整合）</text>
+  <text x="438" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#2f7d5a">整合接触</text>
+  <rect x="392" y="116" width="92" height="34" fill="#e0f2fe" stroke="#475569" stroke-width="1"/>
+  <text x="438" y="137" text-anchor="middle" font-size="10" fill="#1d1d1f">新地层 4</text>
+  <rect x="392" y="150" width="92" height="34" fill="#fef3c7" stroke="#475569" stroke-width="1"/>
+  <text x="438" y="171" text-anchor="middle" font-size="10" fill="#1d1d1f">3</text>
+  <rect x="392" y="184" width="92" height="34" fill="#e5e7eb" stroke="#475569" stroke-width="1"/>
+  <text x="438" y="205" text-anchor="middle" font-size="10" fill="#1d1d1f">2</text>
+  <rect x="392" y="218" width="92" height="34" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+  <text x="438" y="239" text-anchor="middle" font-size="10" fill="#1d1d1f">老地层 1</text>
+  <text x="438" y="274" text-anchor="middle" font-size="9.5" fill="#5c5c63">产状一致</text>
+  <text x="438" y="290" text-anchor="middle" font-size="9.5" fill="#5c5c63">连续无缺失</text>
+  <text x="553" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0071e3">a. 平行不整合</text>
+  <rect x="507" y="116" width="92" height="36" fill="#e0f2fe" stroke="#475569" stroke-width="1"/>
+  <text x="553" y="138" text-anchor="middle" font-size="10" fill="#1d1d1f">新地层 4</text>
+  <path d="M 507 152 L 599 152 L 599 184 Q 588 189 576 184 T 553 184 T 530 184 T 507 184 Z" fill="#fef3c7" stroke="#475569" stroke-width="1"/>
+  <text x="553" y="171" text-anchor="middle" font-size="10" fill="#1d1d1f">3</text>
+  <path d="M 507 184 Q 519 179 530 184 T 553 184 T 576 184 T 599 184 L 599 252 L 507 252 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+  <path d="M 507 184 Q 519 179 530 184 T 553 184 T 576 184 T 599 184" fill="none" stroke="#c83e32" stroke-width="2.2"/>
+  <text x="553" y="222" text-anchor="middle" font-size="10" fill="#1d1d1f">老地层 1（缺 2）</text>
+  <text x="553" y="274" text-anchor="middle" font-size="9.5" fill="#5c5c63">产状平行、有缺失</text>
+  <text x="553" y="290" text-anchor="middle" font-size="9.5" fill="#5c5c63">（传统称假整合）</text>
+  <defs><clipPath id="fold-clip"><path d="M 622 184 Q 634 179 645 184 T 668 184 T 691 184 T 714 184 L 714 252 L 622 252 Z"/></clipPath></defs>
+  <text x="668" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#c83e32">b. 角度不整合</text>
+  <rect x="622" y="116" width="92" height="34" fill="#e0f2fe" stroke="#475569" stroke-width="1"/>
+  <text x="668" y="137" text-anchor="middle" font-size="10" fill="#1d1d1f">新水平地层</text>
+  <path d="M 622 150 L 714 150 L 714 184 Q 703 189 691 184 T 668 184 T 645 184 T 622 184 Z" fill="#fef3c7" stroke="#475569" stroke-width="1"/>
+  <g clip-path="url(#fold-clip)">
+  <rect x="622" y="176" width="92" height="76" fill="#e5e7eb"/>
+  <path d="M 618 206 Q 645 174 672 206 T 720 198" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <path d="M 618 222 Q 645 190 672 222 T 720 214" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <path d="M 618 238 Q 645 206 672 238 T 720 230" fill="none" stroke="#475569" stroke-width="1.3"/>
+  </g>
+  <path d="M 622 184 L 622 252 L 714 252 L 714 184" fill="none" stroke="#475569" stroke-width="1"/>
+  <path d="M 622 184 Q 634 179 645 184 T 668 184 T 691 184 T 714 184" fill="none" stroke="#c83e32" stroke-width="2.2"/>
+  <rect x="632" y="232" width="72" height="16" rx="3" fill="#e5e7eb" opacity="0.93"/>
+  <text x="668" y="244" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d1d1f">褶皱老地层</text>
+  <text x="668" y="274" text-anchor="middle" font-size="9.5" fill="#5c5c63">上下产状斜交</text>
+  <text x="668" y="290" text-anchor="middle" font-size="9.5" fill="#5c5c63">升降+褶皱运动</text>
+  <text x="380" y="338" text-anchor="middle" font-size="10" fill="#5c5c63">注：红波浪线为剥蚀面（沉积间断）；依据教材 P61–62 图 3.7、图 3.8 绘制。</text>
+</svg>

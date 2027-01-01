@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" width="760" height="382" role="img" aria-label="图 4.17 沃克环流与赤道太平洋海气机制示意图">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="381" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="380.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 4.17 沃克环流与赤道太平洋海气机制示意图</text>
+  <text x="380.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P119 图 4.17 及手写稿机制简图</text>
+  <rect x="34" y="58" width="692" height="178" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <line x1="56" y1="206" x2="704" y2="206" stroke="#1d1d1f" stroke-width="1.8"/>
+  <line x1="76" y1="206" x2="76" y2="212" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="76" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d1d1f">90°W</text>
+  <line x1="232" y1="206" x2="232" y2="212" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="232" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d1d1f">0°</text>
+  <line x1="388" y1="206" x2="388" y2="212" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="388" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d1d1f">90°E</text>
+  <line x1="544" y1="206" x2="544" y2="212" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="544" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d1d1f">180°</text>
+  <line x1="690" y1="206" x2="690" y2="212" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="690" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d1d1f">90°W</text>
+  <text x="155" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#0071e3">大西洋</text>
+  <text x="262" y="199" text-anchor="middle" font-size="9.5" fill="#5c5c63">非洲</text>
+  <text x="358" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#0071e3">印度洋</text>
+  <text x="562" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0071e3">太 平 洋</text>
+  <ellipse cx="102" cy="86" rx="22" ry="10.5" fill="#dbeafe" stroke="#0071e3" stroke-width="1.2"/>
+  <text x="102" y="90" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0071e3">积雨云</text>
+  <ellipse cx="262" cy="86" rx="22" ry="10.5" fill="#dbeafe" stroke="#0071e3" stroke-width="1.2"/>
+  <text x="262" y="90" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0071e3">积雨云</text>
+  <ellipse cx="438" cy="86" rx="22" ry="10.5" fill="#dbeafe" stroke="#0071e3" stroke-width="1.2"/>
+  <text x="438" y="90" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0071e3">积雨云</text>
+  <rect x="102" y="106" width="118" height="66" rx="12" fill="none" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="102" y1="154" x2="102" y2="122" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="220" y1="122" x2="220" y2="154" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="142" y1="106" x2="180" y2="106" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="180" y1="172" x2="142" y2="172" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <rect x="230" y="106" width="38" height="66" rx="9" fill="none" stroke="#2f7d5a" stroke-width="1.6"/>
+  <line x1="268" y1="154" x2="268" y2="122" stroke="#2f7d5a" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="230" y1="118" x2="230" y2="146" stroke="#2f7d5a" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="256" y1="106" x2="240" y2="106" stroke="#2f7d5a" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="240" y1="172" x2="256" y2="172" stroke="#2f7d5a" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="296" y="106" width="134" height="66" rx="12" fill="none" stroke="#2f7d5a" stroke-width="1.8"/>
+  <line x1="430" y1="154" x2="430" y2="122" stroke="#2f7d5a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="296" y1="122" x2="296" y2="154" stroke="#2f7d5a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="380" y1="106" x2="342" y2="106" stroke="#2f7d5a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="342" y1="172" x2="380" y2="172" stroke="#2f7d5a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="444" y="104" width="238" height="68" rx="14" fill="none" stroke="#c83e32" stroke-width="2.2"/>
+  <line x1="444" y1="154" x2="444" y2="120" stroke="#c83e32" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="532" y1="104" x2="594" y2="104" stroke="#c83e32" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="682" y1="120" x2="682" y2="154" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="594" y1="172" x2="532" y2="172" stroke="#c83e32" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="563" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c83e32">太平洋沃克环流（最显著）</text>
+  <rect x="34" y="246" width="692" height="96" rx="8" fill="#e8f2fc" stroke="#0071e3" stroke-width="1.2"/>
+  <text x="52" y="268" font-size="11.2" font-weight="700" fill="#c83e32">西太平洋：暖水堆积 → 高 T 低 P → 上升多雨</text>
+  <text x="415" y="268" font-size="11.2" font-weight="700" fill="#0071e3">东太平洋：冷水上翻 → 低 T 高 P → 下沉少雨</text>
+  <line x1="420" y1="286" x2="292" y2="286" stroke="#b45309" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="356" y="306" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">偏东信风（东北与东南信风）驱动表层暖水西流</text>
+  <text x="52" y="328" font-size="10" fill="#5c5c63">环流显著异常 → 引发厄尔尼诺（El Niño）或拉尼娜（La Niña）现象。</text>
+  <text x="380" y="364" text-anchor="middle" font-size="9.8" fill="#5c5c63">注：上图依据教材 P119 图 4.17；下图保留手写稿 p05 机制简图并按确认口径将“东北信风”订正为“偏东信风（东北与东南信风）”。</text>
+</svg>

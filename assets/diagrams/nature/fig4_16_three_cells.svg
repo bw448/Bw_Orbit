@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="图 4.16 大气基本环流模式（三圈环流与气压带风带）">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="389" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="380.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 4.16 大气基本环流模式（三圈环流与气压带风带）</text>
+  <text x="380.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P118–119 图 4.16</text>
+  <rect x="290" y="74" width="405" height="268" rx="8" fill="#f8f9fb" stroke="#1d1d1f" stroke-width="1.3"/>
+  <rect x="291" y="75" width="403" height="88" fill="#e0f2fe" opacity="0.65"/>
+  <rect x="291" y="163" width="403" height="89" fill="#dcfce7" opacity="0.65"/>
+  <rect x="291" y="252" width="403" height="89" fill="#fef3c7" opacity="0.65"/>
+  <rect x="530" y="63" width="155" height="21" rx="4" fill="#ffffff" stroke="#0071e3" stroke-width="1"/>
+  <text x="607" y="78" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0071e3">90°N 极地高压</text>
+  <line x1="292" y1="163" x2="693" y2="163" stroke="#c83e32" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <rect x="530" y="152" width="155" height="21" rx="4" fill="#ffffff" stroke="#c83e32" stroke-width="1"/>
+  <text x="607" y="167" text-anchor="middle" font-size="10.8" font-weight="700" fill="#c83e32">60°N 副极地低压带</text>
+  <line x1="292" y1="252" x2="693" y2="252" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <rect x="530" y="241" width="155" height="21" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1"/>
+  <text x="607" y="256" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b45309">30°N 副热带高压带</text>
+  <rect x="530" y="331" width="155" height="21" rx="4" fill="#ffffff" stroke="#c83e32" stroke-width="1"/>
+  <text x="607" y="346" text-anchor="middle" font-size="10.8" font-weight="700" fill="#c83e32">0° 赤道低压带</text>
+  <text x="415" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0071e3">极地东风（带）</text>
+  <line x1="368" y1="114" x2="330" y2="144" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="438" y1="114" x2="400" y2="144" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="508" y1="114" x2="470" y2="144" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="415" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d5a">中纬西风（带）</text>
+  <line x1="330" y1="234" x2="368" y2="204" stroke="#2f7d5a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="400" y1="234" x2="438" y2="204" stroke="#2f7d5a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="470" y1="234" x2="508" y2="204" stroke="#2f7d5a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="415" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">低纬信风（东北信风带）</text>
+  <line x1="368" y1="292" x2="330" y2="322" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <line x1="438" y1="292" x2="400" y2="322" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <line x1="508" y1="292" x2="470" y2="322" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="132" y="78" width="138" height="81" rx="18" fill="none" stroke="#0071e3" stroke-width="2.2"/>
+  <text x="201" y="115.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0071e3">极地环流</text>
+  <text x="201" y="130.5" text-anchor="middle" font-size="9.5" fill="#5c5c63">高纬下沉/60°N爬升</text>
+  <line x1="132" y1="130.5" x2="132" y2="106.5" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="270" y1="106.5" x2="270" y2="130.5" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="186" y1="78" x2="216" y2="78" stroke="#0071e3" stroke-width="2.0" marker-end="url(#arr)"/>
+  <line x1="216" y1="159" x2="186" y2="159" stroke="#0071e3" stroke-width="2.0" marker-end="url(#arr)"/>
+  <rect x="132" y="167" width="138" height="81" rx="18" fill="none" stroke="#2f7d5a" stroke-width="2.2"/>
+  <text x="201" y="204.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2f7d5a">费雷尔环流</text>
+  <text x="201" y="219.5" text-anchor="middle" font-size="9.5" fill="#5c5c63">动力间接环流</text>
+  <line x1="132" y1="195.5" x2="132" y2="219.5" stroke="#2f7d5a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="270" y1="219.5" x2="270" y2="195.5" stroke="#2f7d5a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="216" y1="167" x2="186" y2="167" stroke="#2f7d5a" stroke-width="2.0" marker-end="url(#arr)"/>
+  <line x1="186" y1="248" x2="216" y2="248" stroke="#2f7d5a" stroke-width="2.0" marker-end="url(#arr)"/>
+  <rect x="132" y="256" width="138" height="82" rx="18" fill="none" stroke="#c83e32" stroke-width="2.2"/>
+  <text x="201" y="294.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c83e32">哈德莱环流</text>
+  <text x="201" y="309.0" text-anchor="middle" font-size="9.5" fill="#5c5c63">赤道辐合上升</text>
+  <line x1="132" y1="309.0" x2="132" y2="285.0" stroke="#c83e32" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="270" y1="285.0" x2="270" y2="309.0" stroke="#c83e32" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="186" y1="256" x2="216" y2="256" stroke="#c83e32" stroke-width="2.0" marker-end="url(#arr)"/>
+  <line x1="216" y1="338" x2="186" y2="338" stroke="#c83e32" stroke-width="2.0" marker-end="url(#arr)"/>
+  <text x="72" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="#0071e3">冷却下沉</text>
+  <text x="72" y="167" text-anchor="middle" font-size="10" font-weight="600" fill="#c83e32">锋面爬升</text>
+  <text x="72" y="256" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">辐合下沉</text>
+  <text x="72" y="344" text-anchor="middle" font-size="10" font-weight="700" fill="#c83e32">辐合上升</text>
+  <text x="201" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d1d1f">高空 ←  经向三圈剖面  → 地面</text>
+  <text x="380" y="374" text-anchor="middle" font-size="10" fill="#5c5c63">注：依据教材 P118–119 图 4.16 绘制（北半球示意，南半球对称）；原手写稿 p04 在赤道低压带旁注“辐合上”。</text>
+</svg>
