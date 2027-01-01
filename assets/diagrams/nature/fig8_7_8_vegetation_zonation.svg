@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 444" width="780" height="444" role="img" aria-label="图 8.7–8.8 欧亚大陆植物水平地带性与热带安第斯山脉垂直带谱">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="779" height="443" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="390.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 8.7–8.8 欧亚大陆植物水平地带性与热带安第斯山脉垂直带谱</text>
+  <text x="390.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材第八章第四节（P299–301）</text>
+  <rect x="24" y="58" width="404" height="344" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <text x="226" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f">北半球欧亚大陆植物水平地带性分布（P299–300）</text>
+  <text x="95.0" y="98" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0071e3">大陆西岸（大西洋）</text>
+  <rect x="36" y="106.0" width="118" height="26.0" rx="4" fill="#e0f2fe" stroke="#64748b" stroke-width="0.7"/>
+  <text x="95.0" y="123.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">苔原</text>
+  <rect x="36" y="134.0" width="118" height="26.0" rx="4" fill="#bbf7d0" stroke="#64748b" stroke-width="0.7"/>
+  <text x="95.0" y="151.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">北方针叶林</text>
+  <rect x="36" y="162.0" width="118" height="26.0" rx="4" fill="#a7f3d0" stroke="#64748b" stroke-width="0.7"/>
+  <text x="95.0" y="179.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">针阔混交林</text>
+  <rect x="36" y="190.0" width="118" height="26.0" rx="4" fill="#86efac" stroke="#64748b" stroke-width="0.7"/>
+  <text x="95.0" y="207.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">温带落叶阔叶林</text>
+  <rect x="36" y="218.0" width="118" height="26.0" rx="4" fill="#fde68a" stroke="#64748b" stroke-width="0.7"/>
+  <text x="95.0" y="235.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">亚热带常绿硬叶林</text>
+  <rect x="36" y="246.0" width="118" height="26.0" rx="4" fill="#fed7aa" stroke="#64748b" stroke-width="0.7"/>
+  <text x="95.0" y="263.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">热带及亚热带荒漠</text>
+  <rect x="36" y="274.0" width="118" height="26.0" rx="4" fill="#fcd34d" stroke="#64748b" stroke-width="0.7"/>
+  <text x="95.0" y="291.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">热带稀树草原</text>
+  <rect x="36" y="302.0" width="118" height="26.0" rx="4" fill="#4ade80" stroke="#64748b" stroke-width="0.7"/>
+  <text x="95.0" y="319.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">热带雨林</text>
+  <text x="225.0" y="98" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0071e3">大陆内部（北极↔印度洋）</text>
+  <rect x="162" y="106.0" width="126" height="35.3" rx="4" fill="#e0f2fe" stroke="#64748b" stroke-width="0.7"/>
+  <text x="225.0" y="127.7" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">苔原</text>
+  <rect x="162" y="143.3" width="126" height="35.3" rx="4" fill="#bbf7d0" stroke="#64748b" stroke-width="0.7"/>
+  <text x="225.0" y="165.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">北方针叶林</text>
+  <rect x="162" y="180.7" width="126" height="35.3" rx="4" fill="#fef08a" stroke="#64748b" stroke-width="0.7"/>
+  <text x="225.0" y="202.3" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">温带草原</text>
+  <rect x="162" y="218.0" width="126" height="35.3" rx="4" fill="#fed7aa" stroke="#64748b" stroke-width="0.7"/>
+  <text x="225.0" y="239.7" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">温带内陆荒漠</text>
+  <rect x="162" y="255.3" width="126" height="35.3" rx="4" fill="#fdba74" stroke="#64748b" stroke-width="0.7"/>
+  <text x="225.0" y="277.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">亚热带荒漠</text>
+  <rect x="162" y="292.7" width="126" height="35.3" rx="4" fill="#4ade80" stroke="#64748b" stroke-width="0.7"/>
+  <text x="225.0" y="314.3" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">热带雨林或季雨林</text>
+  <text x="356.0" y="98" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0071e3">大陆东岸（太平洋）</text>
+  <rect x="296" y="106.0" width="120" height="35.3" rx="4" fill="#e0f2fe" stroke="#64748b" stroke-width="0.7"/>
+  <text x="356.0" y="127.7" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">苔原</text>
+  <rect x="296" y="143.3" width="120" height="35.3" rx="4" fill="#bbf7d0" stroke="#64748b" stroke-width="0.7"/>
+  <text x="356.0" y="165.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">北方针叶林</text>
+  <rect x="296" y="180.7" width="120" height="35.3" rx="4" fill="#a7f3d0" stroke="#64748b" stroke-width="0.7"/>
+  <text x="356.0" y="202.3" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">针阔混交林</text>
+  <rect x="296" y="218.0" width="120" height="35.3" rx="4" fill="#86efac" stroke="#64748b" stroke-width="0.7"/>
+  <text x="356.0" y="239.7" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">温带落叶阔叶林</text>
+  <rect x="296" y="255.3" width="120" height="35.3" rx="4" fill="#34d399" stroke="#64748b" stroke-width="0.7"/>
+  <text x="356.0" y="277.0" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">亚热带常绿阔叶林</text>
+  <rect x="296" y="292.7" width="120" height="35.3" rx="4" fill="#4ade80" stroke="#64748b" stroke-width="0.7"/>
+  <text x="356.0" y="314.3" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d1d1f">热带雨林或季雨林</text>
+  <rect x="36" y="340" width="380" height="52" rx="6" fill="#e8f2fc" stroke="#0071e3" stroke-width="0.9"/>
+  <text x="226" y="357" text-anchor="middle" font-size="10" font-weight="700" fill="#0071e3">经向地带性（欧亚大陆自西向东水分减少）</text>
+  <text x="226" y="373" text-anchor="middle" font-size="9.3" fill="#1d1d1f">东欧→乌拉尔→西/东西伯利亚：夏绿阔叶林→针阔混交林→松林→落叶松林</text>
+  <text x="226" y="387" text-anchor="middle" font-size="8.6" fill="#c83e32">勘误：原书 P300 误作“自东向西逐渐减少”，大西洋水汽实为自西向东减少。</text>
+  <rect x="440" y="58" width="316" height="344" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <text x="598" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f">热带安第斯山脉完整垂直带谱（P301）</text>
+  <polygon points="518.0,94.0 590.0,94.0 598.2,126.0 509.8,126.0" fill="#eff6ff" stroke="#475569" stroke-width="0.9"/>
+  <text x="554" y="113.0" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0071e3">高山冰雪带</text>
+  <line x1="596.1" y1="110.0" x2="664" y2="110.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="668" y="113.0" font-size="8.7" font-weight="600" fill="#5c5c63">&gt;4800 m</text>
+  <polygon points="509.8,126.0 598.2,126.0 606.4,158.0 501.6,158.0" fill="#dcfce7" stroke="#475569" stroke-width="0.9"/>
+  <text x="554" y="145.0" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2f7d5a">高山草甸</text>
+  <line x1="604.3" y1="142.0" x2="664" y2="142.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="668" y="145.0" font-size="8.7" font-weight="600" fill="#5c5c63">4400~4800 m</text>
+  <polygon points="501.6,158.0 606.4,158.0 614.6,190.0 493.4,190.0" fill="#bbf7d0" stroke="#475569" stroke-width="0.9"/>
+  <text x="554" y="177.0" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2f7d5a">亚高山灌丛草甸</text>
+  <line x1="612.5" y1="174.0" x2="664" y2="174.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="668" y="177.0" font-size="8.7" font-weight="600" fill="#5c5c63">3700~4100 m*</text>
+  <polygon points="493.4,190.0 614.6,190.0 622.8,222.0 485.2,222.0" fill="#86efac" stroke="#475569" stroke-width="0.9"/>
+  <text x="554" y="209.0" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2f7d5a">针叶林</text>
+  <line x1="620.7" y1="206.0" x2="664" y2="206.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="668" y="209.0" font-size="8.7" font-weight="600" fill="#5c5c63">3100~3700 m</text>
+  <polygon points="485.2,222.0 622.8,222.0 631.0,254.0 477.0,254.0" fill="#bef264" stroke="#475569" stroke-width="0.9"/>
+  <text x="554" y="241.0" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1d1d1f">落叶阔叶林</text>
+  <line x1="628.9" y1="238.0" x2="664" y2="238.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="668" y="241.0" font-size="8.7" font-weight="600" fill="#5c5c63">2500~3100 m*</text>
+  <polygon points="477.0,254.0 631.0,254.0 639.2,286.0 468.8,286.0" fill="#fde68a" stroke="#475569" stroke-width="0.9"/>
+  <text x="554" y="273.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b45309">常绿与落叶阔叶混交林</text>
+  <line x1="637.1" y1="270.0" x2="664" y2="270.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="668" y="273.0" font-size="8.7" font-weight="600" fill="#5c5c63">1500~2400 m</text>
+  <polygon points="468.8,286.0 639.2,286.0 647.4,318.0 460.6,318.0" fill="#6ee7b7" stroke="#475569" stroke-width="0.9"/>
+  <text x="554" y="305.0" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1d1d1f">常绿阔叶林</text>
+  <line x1="645.3" y1="302.0" x2="664" y2="302.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="668" y="305.0" font-size="8.7" font-weight="600" fill="#5c5c63">600~1500 m</text>
+  <polygon points="460.6,318.0 647.4,318.0 655.6,350.0 452.4,350.0" fill="#34d399" stroke="#475569" stroke-width="0.9"/>
+  <text x="554" y="337.0" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1d1d1f">热带雨林</text>
+  <line x1="653.5" y1="334.0" x2="664" y2="334.0" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="668" y="337.0" font-size="8.7" font-weight="600" fill="#5c5c63">≤600 m</text>
+  <text x="598" y="368" text-anchor="middle" font-size="9" fill="#c83e32">* 教材勘误提示（P301 正文两处海拔断层）：</text>
+  <text x="598" y="382" text-anchor="middle" font-size="8.8" fill="#5c5c63">原文 2400~2500m 与 4100~4400m 间存在断档；</text>
+  <text x="598" y="395" text-anchor="middle" font-size="8.8" fill="#5c5c63">图 8.8 另标热带雨林→山地林→云雾林(Ceja)→帕拉莫→雪线。</text>
+  <text x="390" y="426" text-anchor="middle" font-size="9.8" fill="#5c5c63">注：依据教材 P299–301 图 8.7、图 8.8 与正文绘制；热带山地因基带为热带雨林且高差巨大，垂直带谱最为完整。</text>
+</svg>

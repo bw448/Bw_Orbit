@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 425" width="780" height="425" role="img" aria-label="图 5.9–5.12 河流阶地形态要素与按形成物质分类">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="779" height="424" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="390.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 5.9–5.12 河流阶地形态要素与按形成物质分类</text>
+  <text x="390.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P151–153（真题高频考点：按形成物质分类）</text>
+  <rect x="28" y="58" width="724" height="132" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <text x="42" y="77" font-size="11.5" font-weight="700" fill="#1d1d1f">图 5.9 河流阶地形态要素（级数自下而上：一级→二级…；阶地愈高年代愈老）</text>
+  <polygon points="56,156 76,170 132,170 144,156 222,154 252,126 408,122 442,96 592,92 632,74 736,74 736,180 56,180" fill="#f1f5f9" stroke="#1d1d1f" stroke-width="1.5"/>
+  <polygon points="70,162 76,170 132,170 138,162" fill="#7dd3fc" stroke="#0071e3" stroke-width="1"/>
+  <text x="104" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#0071e3">R 河床</text>
+  <text x="184" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#2f7d5a">P 河漫滩</text>
+  <circle cx="252" cy="126" r="3" fill="#c83e32"/><text x="246" y="114" text-anchor="end" font-size="9.8" font-weight="700" fill="#c83e32">A 阶地前缘</text>
+  <text x="330" y="114" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d1d1f">ABD 一级阶地面（T1）</text>
+  <circle cx="408" cy="122" r="3" fill="#c83e32"/><text x="404" y="138" text-anchor="end" font-size="9.5" fill="#c83e32">D 阶地后缘</text>
+  <text x="220" y="136" text-anchor="end" font-size="9" font-weight="600" fill="#b45309">AF陡坎</text>
+  <text x="518" y="88" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d1d1f">二级阶地面（T2，年代更老）</text>
+  <text x="424" y="106" text-anchor="end" font-size="9" font-weight="600" fill="#b45309">ED陡坎</text>
+  <line x1="138" y1="162" x2="670" y2="162" stroke="#0071e3" stroke-width="0.9" stroke-dasharray="4,3"/>
+  <line x1="286" y1="126" x2="286" y2="162" stroke="#0071e3" stroke-width="1.4" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="292" y="148" font-size="9.5" font-weight="700" fill="#0071e3">h1</text>
+  <line x1="512" y1="95" x2="512" y2="162" stroke="#0071e3" stroke-width="1.4" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="518" y="134" font-size="9.5" font-weight="700" fill="#0071e3">h3</text>
+  <text x="668" y="156" text-anchor="end" font-size="9" fill="#0071e3">平水期水面基准</text>
+  <rect x="28" y="204" width="208" height="190" rx="8" fill="#f8f9fb" stroke="#b45309" stroke-width="1.2"/>
+  <text x="132" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">1. 侵蚀阶地（基岩构成）</text>
+  <polygon points="40,256 88,256 102,292 162,292 174,256 224,256 224,334 40,334" fill="url(#hatch-rock)" stroke="#475569" stroke-width="1.2"/>
+  <polygon points="114,292 120,304 144,304 150,292" fill="#7dd3fc" stroke="#0071e3" stroke-width="1"/>
+  <rect x="64" y="312" width="136" height="16" rx="3" fill="#ffffff" opacity="0.86"/>
+  <text x="132" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#1d1d1f">纯基岩（极少冲积物）</text>
+  <text x="132" y="352" text-anchor="middle" font-size="9.5" fill="#5c5c63">发育于构造抬升山区河谷</text>
+  <text x="132" y="368" text-anchor="middle" font-size="9.5" fill="#5c5c63">阶面仅有少量坡积/残积物</text>
+  <rect x="248" y="204" width="284" height="190" rx="8" fill="#f8f9fb" stroke="#0071e3" stroke-width="1.2"/>
+  <text x="390" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0071e3">2. 堆积阶地（全由冲积物构成，图 5.11）</text>
+  <text x="321" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#1d1d1f">A. 上叠阶地（新覆老上）</text>
+  <rect x="260" y="298" width="122" height="34" fill="#fde68a" stroke="#92400e" stroke-width="1"/>
+  <text x="321" y="320" text-anchor="middle" font-size="9.5" fill="#b45309">老冲积层</text>
+  <polygon points="260,256 304,256 312,276 334,276 342,256 382,256 382,298 260,298" fill="#dbeafe" stroke="#0071e3" stroke-width="1"/>
+  <polygon points="310,268 314,276 332,276 336,268" fill="#38bdf8"/>
+  <text x="282" y="282" text-anchor="middle" font-size="9" font-weight="600" fill="#0071e3">新冲积层</text>
+  <text x="459" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#1d1d1f">B. 内叠阶地（新嵌老内）</text>
+  <polygon points="398,256 426,256 436,332 482,332 492,256 520,256 520,332 398,332" fill="#fde68a" stroke="#92400e" stroke-width="1"/>
+  <polygon points="428,282 446,282 452,300 468,300 474,282 490,282 482,332 436,332" fill="#dbeafe" stroke="#0071e3" stroke-width="1"/>
+  <polygon points="450,292 454,300 466,300 470,292" fill="#38bdf8"/>
+  <text x="412" y="294" text-anchor="middle" font-size="8.8" fill="#b45309">老</text>
+  <text x="506" y="294" text-anchor="middle" font-size="8.8" fill="#b45309">老</text>
+  <text x="459" y="320" text-anchor="middle" font-size="9" font-weight="600" fill="#0071e3">新冲积层</text>
+  <text x="390" y="352" text-anchor="middle" font-size="9.3" fill="#5c5c63">下切深度未超过冲积层厚度（中下游常见）</text>
+  <text x="390" y="368" text-anchor="middle" font-size="9" fill="#c83e32">勘误：内叠按新老应为“由外向内”叠生（原书 P152 写反）</text>
+  <rect x="544" y="204" width="208" height="190" rx="8" fill="#f8f9fb" stroke="#2f7d5a" stroke-width="1.2"/>
+  <text x="648" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2f7d5a">3. 基座阶地（图 5.12）</text>
+  <rect x="556" y="250" width="54" height="24" fill="#fde68a" stroke="#92400e" stroke-width="1"/>
+  <rect x="686" y="250" width="54" height="24" fill="#fde68a" stroke="#92400e" stroke-width="1"/>
+  <polygon points="556,274 610,274 624,310 672,310 686,274 740,274 740,334 556,334" fill="url(#hatch-rock)" stroke="#475569" stroke-width="1.2"/>
+  <polygon points="628,300 634,310 662,310 668,300" fill="#7dd3fc" stroke="#0071e3" stroke-width="1"/>
+  <text x="583" y="266" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">冲积物</text>
+  <text x="713" y="266" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">冲积物</text>
+  <rect x="606" y="314" width="84" height="16" rx="3" fill="#ffffff" opacity="0.86"/>
+  <text x="648" y="326" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d1d1f">下部出露基岩</text>
+  <text x="648" y="352" text-anchor="middle" font-size="9.5" fill="#5c5c63">下切超过原冲积层厚度、切入基岩</text>
+  <text x="648" y="368" text-anchor="middle" font-size="9.5" fill="#5c5c63">上覆冲积物，陡坎下部露基岩</text>
+  <text x="390" y="412" text-anchor="middle" font-size="9.8" fill="#5c5c63">注：依据吴成基教材 P151–153 绘制；按形成物质及结构仅分上述 3 类（本教材未单列埋藏阶地）。</text>
+</svg>

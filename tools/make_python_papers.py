@@ -21,7 +21,7 @@ OUT = ROOT / "assets" / "papers"
 DATA = json.load(open(ROOT / "src" / "python_questions.json", encoding="utf-8"))
 TYPE_NAME = {"single": "单项选择", "multiple": "不定项选择", "short": "填空 / 简答"}
 
-FONT_DIR = Path("C:/Windows/Fonts")
+FONT_DIR = Path("C:/Windows/Fonts") if Path("C:/Windows/Fonts").exists() else Path("/mnt/c/Windows/Fonts")
 pdfmetrics.registerFont(TTFont("SimSun", str(FONT_DIR / "simsun.ttc"), subfontIndex=0))
 pdfmetrics.registerFont(TTFont("SimSunBold", str(FONT_DIR / "simhei.ttf")))
 pdfmetrics.registerFont(TTFont("YaHei", str(FONT_DIR / "msyh.ttc"), subfontIndex=0))

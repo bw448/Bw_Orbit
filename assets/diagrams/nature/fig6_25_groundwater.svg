@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 456" width="780" height="456" role="img" aria-label="图 6.25 地下水按埋藏条件分类示意图（重点绘图题）">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="779" height="455" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="390.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 6.25 地下水按埋藏条件分类示意图（重点绘图题）</text>
+  <text x="390.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P234 图 6.25 完整还原（上层滞水、潜水、承压水）</text>
+  <line x1="52" y1="62" x2="52" y2="366" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="176" y1="62" x2="176" y2="128" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="608" y1="62" x2="608" y2="288" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="56" y1="74" x2="172" y2="74" stroke="#0071e3" stroke-width="1.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="114" y="68" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0071e3">g 承压水补给区</text>
+  <line x1="180" y1="74" x2="604" y2="74" stroke="#6d28d9" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="392" y="68" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6d28d9">h 承压区</text>
+  <polygon points="52,202 176,256 380,318 608,336 728,308 728,366 52,366" fill="url(#hatch-clay)" stroke="#475569" stroke-width="1.2"/>
+  <polygon points="52,108 176,128 176,158 210,214 380,264 560,282 608,288 728,256 728,308 608,336 380,318 176,256 52,202" fill="url(#dots-sand)" stroke="#0071e3" stroke-width="1.2"/>
+  <text x="112" y="182" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0071e3">b 承压水含水层</text>
+  <text x="380" y="294" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0071e3">b 承压水含水层（承）</text>
+  <polygon points="176,128 210,186 380,234 560,256 608,288 560,282 380,264 210,214 176,158" fill="url(#hatch-clay)" stroke="#475569" stroke-width="1.2"/>
+  <rect x="336" y="242" width="88" height="16" rx="3" fill="#e2e8f0" opacity="0.92"/>
+  <text x="380" y="254" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">c 稳定隔水层</text>
+  <polygon points="176,128 380,152 518,224 560,256 380,234 210,186" fill="#fffdf7" stroke="none"/>
+  <path d="M 204 176 Q 320 189 518 224 L 560 256 L 380 234 L 210 186 Z" fill="#bae6fd" stroke="#0071e3" stroke-width="1.1"/>
+  <text x="380" y="213" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0071e3">a 潜水含水层（潜）</text>
+  <path d="M 204 176 Q 320 189 518 224" fill="none" stroke="#0071e3" stroke-width="2.4"/>
+  <text x="274" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0071e3">e 潜水面</text>
+  <path d="M 318 164 Q 352 180 386 167 Q 352 188 318 170 Z" fill="#64748b" stroke="#334155" stroke-width="1"/>
+  <path d="M 326 167 L 378 167 Q 352 178 326 167 Z" fill="#38bdf8" stroke="#0071e3" stroke-width="0.9"/>
+  <line x1="356" y1="165" x2="404" y2="122" stroke="#b45309" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+  <rect x="406" y="106" width="110" height="22" rx="4" fill="#fef3c7" stroke="#b45309"/>
+  <text x="461" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">d 上层滞水</text>
+  <path d="M 52 108 L 176 128 L 380 152 L 518 224 L 608 288 L 728 242" fill="none" stroke="#1d1d1f" stroke-width="2.2"/>
+  <text x="242" y="152" font-size="9.5" fill="#5c5c63">包气带</text>
+  <line x1="88" y1="88" x2="88" y2="108" stroke="#0071e3" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="128" y1="88" x2="128" y2="108" stroke="#0071e3" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="286" y1="88" x2="286" y2="108" stroke="#0071e3" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <text x="114" y="86" text-anchor="middle" font-size="9" fill="#0071e3">降水直接补给</text>
+  <circle cx="518" cy="224" r="4.8" fill="#0071e3" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M 524.0 223.0 C 534.7 227.7, 544.7 233.7, 554.0 241.0" fill="none" stroke="#0071e3" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="521" y1="220" x2="548" y2="196" stroke="#0071e3" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <text x="552" y="196" font-size="10.2" font-weight="700" fill="#0071e3">f 潜水排泄区（下降泉）</text>
+  <circle cx="608" cy="288" r="5.2" fill="#c83e32" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="608" y1="283" x2="608" y2="246" stroke="#c83e32" stroke-width="2.1" marker-end="url(#arr-red)"/>
+  <text x="616" y="236" font-size="10.2" font-weight="700" fill="#c83e32">i 承压水排泄区</text>
+  <text x="616" y="250" font-size="10" font-weight="700" fill="#c83e32">（上升泉）</text>
+  <rect x="28" y="380" width="724" height="62" rx="8" fill="#e8f2fc" stroke="#0071e3" stroke-width="1"/>
+  <text x="42" y="399" font-size="10.2" font-weight="700" fill="#1d1d1f">教材图 6.25 完整图例（a–i）：</text>
+  <text x="42" y="416" font-size="9.8" fill="#1d1d1f">a. 潜水含水层；b. 承压水含水层；c. 隔水层；d. 上层滞水；e. 潜水面；</text>
+  <text x="42" y="432" font-size="9.8" fill="#1d1d1f">f. 潜水排泄区（下降泉）；g. 承压水补给区；h. 承压区；i. 承压水排泄区（上升泉）。</text>
+</svg>

@@ -490,51 +490,37 @@ def build_remote():
 # ---------------------------------------------------------------------------
 def build_nature():
     meta = C.NATURE_META
+    bank = load("nature_bank.json")["items"]
     doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
-        ("科目", "自然地理学 · 大二上"),
-        ("适用", "期末复习 / 打印背诵 / 读图题"),
-        ("数据", "Orbit nature-geo.html；手写复习稿文字版；80 题自测"),
-        ("版本", "v1.0 · " + C.TODAY),
+        ("科目", "自然地理学 · 大二上（吴成基 2008 第 1 版，PDF 页 = 印刷页 + 8）"),
+        ("题型与范围", "填空、名词解释、简答、判断、选择、论述；绪论 + 第 2 章§4 + 第 3–8 章（第 9 章不考）"),
+        ("数据", "Orbit nature-geo.html；14 页手写稿权威精校版；21 张教材同步矢量图；%d 题全章自测" % len(bank)),
+        ("版本", "v2.0 · " + C.TODAY),
     ], meta["running"])
     part_exam(doc, C.NATURE_EXAM)
 
-    h1(doc, "第二部分 知识体系：手写复习稿（文字版）")
-    p(doc, "以下按手写稿的五部分整理；标“原稿留白”的是原稿只列问题、本册按教材补全的内容，答题以教材为准。",
+    h1(doc, "第二部分 知识体系：权威手写稿与教材精编版")
+    p(doc, "以下以 14 页课堂手写复习稿为核心脉络，全部答案严格核对唯一教材吴成基《自然地理学》（2008 年第 1 版），融合全部补充关键词与 21 张教材同步示意图，并逐处标注【教材勘误】与【课堂/通识补充】。",
       size=9.4)
-    note(doc, "讲稿中的“教材 Pxx”沿用课程扫描 PDF 的页码，可能与纸质书印刷页码差 10 页左右；按章节标题找内容更稳。", size=8.2)
-    # 第五部分紧接“海岸地貌”剩两行，强制换页会留下近乎空白的整页
-    md_to_doc(doc, read("nature_notes.md"), meta["accent"],
-              no_break=("手写稿 · 第五部分 · 海洋、陆地水与土壤",))
-    h2(doc, "手写稿留白补全（续）：教材有、原稿没展开的考点")
-    note(doc, "以下按教材与课程重点补全，不是手写稿原文；页码沿用课程 PDF 的扫描页码。", size=8.4)
-    bullets(doc, [
-        "地球内部圈层：地壳、地幔、地核；莫霍面分地壳/地幔，古登堡面分地幔/地核；岩石圈=地壳+上地幔顶部（软流圈以上），软流圈是岩浆发源地。",
-        "地球表层（地理圈）六大基本特征（教材 P41）：①太阳能的转化主要在地表进行；②固、液、气三相物质并存；③具有地表特有的物质和现象（生物、风化壳、土壤、沉积岩、地貌等）；④各圈层间进行复杂的物质能量交换循环与信息传输；⑤存在复杂的内部分异；⑥是人类社会发生、发展的环境。",
-        "地貌定义：地球表面由内外动力作用形成的各种形态的总称；内动力塑造大轮廓，外动力削高填低。",
-        "构造运动：水平运动（挤压、拉张、剪切）与垂直运动（上升、下降）；上升成山地/高原，下降成盆地/谷地。",
-        "地震要素：震源、震中、震源深度、震级、烈度；一次地震一个震级，烈度随距离/场地变化。",
-        "外力作用主线：风化—块体运动—流水—喀斯特—冰川—风沙—海岸；每种地貌抓“作用过程+典型形态”。",
-        "岩溶作用的区域差异：气候（温度高、降水多更发育）、岩性（可溶性岩石）、构造（裂隙/断裂）、植被与土壤（CO₂ 来源）。",
-        "含水层与隔水层：含水层能储存并让水通过（砂砾层、裂隙岩石）；隔水层不能（黏土、致密页岩）。",
-    ], size=9.1)
+    note(doc, "页码口径：全文标注均为吴成基《自然地理学》（2008 第 1 版）印刷页码 Pxx，配套扫描电子书恒定满足 PDF 页码 = 印刷页码 + 8。", size=8.2)
+    md_to_doc(doc, read("nature_notes.md"), meta["accent"])
 
-    h1(doc, "第三部分 题型模板与对比表")
-    h2(doc, "3.1 题型模板：怎么把答案写成分")
+    h1(doc, "第三部分 题型模板与核心对比表")
+    h2(doc, "3.1 六大题型答题模板")
     for title, items in C.NATURE_TEMPLATES:
         h3(doc, title)
         bullets(doc, items, size=9.1)
-    h2(doc, "3.2 对比表：简答/选择的得分骨架")
-    p(doc, "自然地理的对比题很多。先记维度，再记每格的关键词；考场上先把表头写出来，分数就稳了一半。", size=9.5)
+    h2(doc, "3.2 核心对比表：简答/选择/判断得分骨架")
+    p(doc, "自然地理的对比题极多。先记维度，再记唯一教材精确口径与勘误避坑点；考场上先把表头写出来，分数就稳了一半。", size=9.5)
     for title, headers, rows in C.NATURE_TABLES:
         h2(doc, title)
-        table(doc, headers, rows, size=8.4)
+        table(doc, headers, rows, size=8.3)
 
-    h1(doc, "第四部分 名词解释 24 条")
-    table(doc, ["名词", "释义"], [[a, b] for a, b in C.NATURE_TERMS], widths=[3.4, 13.6], size=8.5)
+    h1(doc, "第四部分 高频名词解释 %d 条" % len(C.NATURE_TERMS))
+    table(doc, ["名词", "教材权威释义（含出处与勘误注）"], [[a, b] for a, b in C.NATURE_TERMS], widths=[3.6, 13.4], size=8.4)
 
-    h1(doc, "第五部分 80 题自测（附答案）")
-    bank = load("nature_bank.json")["items"]
-    p(doc, "80 题集中在绪论—构造运动（地质部分）；气候、地貌、水文、土壤用讲稿和对比表复述。", size=9.4)
+    h1(doc, "第五部分 %d 题全章自测（附答案与解析）" % len(bank))
+    p(doc, "全覆盖绪论、地球圈层与表层、矿物岩石、地质与板块构造、气候、地貌、水文、土壤、植被全部 8 章重点，严格校订自唯一教材（已剔除非教材地震要素题）。", size=9.4)
     for typ, label in (("single", "一、单项选择题"), ("multi", "二、多项选择题"),
                        ("fill", "三、填空题"), ("judge", "四、判断题")):
         items = [x for x in bank if x.get("type") == typ]
@@ -542,15 +528,15 @@ def build_nature():
             continue
         h2(doc, "%s（%d 题）" % (label, len(items)))
         for i, q in enumerate(items, 1):
-            mcq(doc, i, q, size=8.7)
+            mcq(doc, i, q, size=8.6)
 
-    h1(doc, "第六部分 气候/地貌/水文/土壤自测 40 问（自编）")
-    note(doc, "这 40 问是本册依据手写讲稿与教材自编的自测题，不是学校官方题；答案按讲稿/教材整理，遇到分歧以教材和老师讲解为准。", size=8.5)
-    table(doc, ["#", "问题", "答案"],
+    h1(doc, "第六部分 简答与论述高频自测 %d 问（全章主观题）" % len(C.NATURE_SELFTEST))
+    note(doc, "以下 %d 问紧扣手写稿、补充关键词与去年回忆版难度自编，答案严格对照吴成基教材（2008 第 1 版）逐字核定；非教材通识补充均已标出。" % len(C.NATURE_SELFTEST), size=8.5)
+    table(doc, ["#", "问题", "权威参考答案"],
           [[str(i), q, a] for i, (tag, q, a) in enumerate(C.NATURE_SELFTEST, 1)],
-          widths=[1.0, 7.0, 9.0], size=8.0)
+          widths=[1.0, 6.8, 9.2], size=8.0)
 
-    part_checklist(doc, "第七部分 考前清单", C.NATURE_CHECKLIST, meta["accent"])
+    part_checklist(doc, "第七部分 考前必背与绘图清单", C.NATURE_CHECKLIST, meta["accent"])
     return meta, doc
 
 
@@ -817,8 +803,7 @@ def build_python():
         ("版本", "v1.0 · " + C.TODAY),
     ], meta["running"])
     part_exam(doc, C.PY_EXAM)
-    note(doc, "题库统计：上表合计 598；另有 py-287 一题标签误归 GDAL，实为 Pandas 时间序列重采样题，按题干计入后共 599。"
-              "Matplotlib/GeoPandas/GDAL 在十套卷中题量很少，必须回到课件 notebook 亲手跑。", size=8.6)
+    note(doc, "题库统计：上表合计 599 题；Matplotlib/GeoPandas/GDAL 在十套卷中题量很少，必须回到课件 notebook 亲手跑。", size=8.6)
 
     guide = load("python_guide.json")
     h1(doc, "第二部分 知识地图：10 个模块")
@@ -1092,14 +1077,64 @@ BUILDERS = {
 }
 
 
+def _decode_win(raw):
+    if not raw:
+        return ""
+    for enc in ("utf-8", "gbk"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            pass
+    return raw.decode("utf-8", errors="replace")
+
+
 def convert(docx_path, pdf_path):
+    import base64
     ps_bin = "powershell" if os.name == "nt" else "powershell.exe"
-    cmd = [ps_bin, "-NoProfile", "-InputFormat", "None", "-ExecutionPolicy", "Bypass", "-File", _to_win_path(PS1),
-           "-Docx", _to_win_path(docx_path), "-Pdf", _to_win_path(pdf_path)]
-    r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=600)
-    if r.returncode != 0:
-        raise RuntimeError("Word convert failed: %s\n%s\n%s" % (docx_path, r.stdout, r.stderr))
-    return r.stdout.strip()
+    tmp_dir = "/mnt/c/Users/Lenovo/AppData/Local/Temp" if os.name != "nt" and os.path.isdir("/mnt/c/Users/Lenovo/AppData/Local/Temp") else os.path.dirname(docx_path)
+    tag = "orbit_hb_%d" % os.getpid()
+    tmp_docx = os.path.join(tmp_dir, tag + ".docx")
+    tmp_pdf = os.path.join(tmp_dir, tag + ".pdf")
+    shutil.copy2(docx_path, tmp_docx)
+    if os.path.exists(tmp_pdf):
+        os.remove(tmp_pdf)
+    win_docx = _to_win_path(tmp_docx)
+    win_pdf = _to_win_path(tmp_pdf)
+    ps = (
+        '$ErrorActionPreference = "Stop"\n'
+        '$word = New-Object -ComObject Word.Application\n'
+        '$word.Visible = $false\n'
+        '$word.DisplayAlerts = 0\n'
+        'try {\n'
+        f'  $doc = $word.Documents.Open("{win_docx}", $false, $true, $false)\n'
+        '  try { $doc.Fields.Update() | Out-Null } catch {}\n'
+        '  try { if ($doc.TablesOfContents.Count -gt 0) { $doc.TablesOfContents.Item(1).Update() | Out-Null } } catch {}\n'
+        '  $pages = $doc.ComputeStatistics(2)\n'
+        f'  $doc.SaveAs2("{win_pdf}", 17)\n'
+        '  $doc.Close($false)\n'
+        '  Write-Output ("OK pages=" + $pages)\n'
+        '} finally {\n'
+        '  $word.Quit()\n'
+        '  [System.Runtime.InteropServices.Marshal]::ReleaseComObject($word) | Out-Null\n'
+        '}\n'
+    )
+    enc = base64.b64encode(ps.encode("utf-16le")).decode("ascii")
+    cmd = [ps_bin, "-NoProfile", "-InputFormat", "None", "-ExecutionPolicy", "Bypass", "-EncodedCommand", enc]
+    try:
+        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
+        out = _decode_win(r.stdout)
+        err = _decode_win(r.stderr)
+        if r.returncode != 0 or not os.path.exists(tmp_pdf):
+            raise RuntimeError("Word convert failed: %s\n%s\n%s" % (docx_path, out, err))
+        shutil.copy2(tmp_pdf, pdf_path)
+        return out.strip()
+    finally:
+        for fp in (tmp_docx, tmp_pdf):
+            if os.path.exists(fp):
+                try:
+                    os.remove(fp)
+                except OSError:
+                    pass
 
 
 def main():

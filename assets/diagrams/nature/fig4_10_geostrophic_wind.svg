@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 325" width="760" height="325" role="img" aria-label="图 4.10 地转风形成（北半球）与风压律示意图">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="324" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="380.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 4.10 地转风形成（北半球）与风压律示意图</text>
+  <text x="380.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P114–115 图 4.10</text>
+  <rect x="36" y="64" width="460" height="222" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <line x1="56" y1="104" x2="420" y2="104" stroke="#64748b" stroke-width="1.4"/>
+  <text x="426" y="108" font-size="10.5" font-weight="600" fill="#1d1d1f">1009.0 hPa</text>
+  <line x1="56" y1="174" x2="420" y2="174" stroke="#64748b" stroke-width="1.4"/>
+  <text x="426" y="178" font-size="10.5" font-weight="600" fill="#1d1d1f">1009.5 hPa</text>
+  <line x1="56" y1="244" x2="420" y2="244" stroke="#64748b" stroke-width="1.4"/>
+  <text x="426" y="248" font-size="10.5" font-weight="600" fill="#1d1d1f">1010.0 hPa</text>
+  <text x="76" y="88" font-size="12" font-weight="700" fill="#0071e3">低气压（L）</text>
+  <text x="76" y="272" font-size="12" font-weight="700" fill="#c83e32">高气压（H）</text>
+  <path d="M 132 244 C 132 175, 182 110, 286 104 L 398 104" fill="none" stroke="#2f7d5a" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <circle cx="132" cy="244" r="4.5" fill="#1d1d1f"/>
+  <line x1="132" y1="244" x2="132" y2="200" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="124" y="220" text-anchor="end" font-size="10.2" font-weight="700" fill="#0071e3">气压梯度力 G</text>
+  <circle cx="170" cy="150.4" r="4.2" fill="#1d1d1f"/>
+  <line x1="170" y1="150.4" x2="170" y2="110.4" stroke="#0071e3" stroke-width="1.9" marker-end="url(#arr-blue)"/>
+  <line x1="170" y1="150.4" x2="198" y2="182.4" stroke="#c83e32" stroke-width="1.9" marker-end="url(#arr-red)"/>
+  <text x="204" y="196" font-size="10" font-weight="600" fill="#c83e32">地转偏向力 A</text>
+  <circle cx="318" cy="104" r="4.8" fill="#2f7d5a"/>
+  <line x1="318" y1="104" x2="318" y2="68" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="318" y1="104" x2="318" y2="140" stroke="#c83e32" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="328" y="80" font-size="10.5" font-weight="700" fill="#0071e3">G（向上）</text>
+  <text x="328" y="138" font-size="10.5" font-weight="700" fill="#c83e32">A（向下）</text>
+  <text x="355" y="96" font-size="11.5" font-weight="700" fill="#2f7d5a">地转风 Vg →</text>
+  <rect x="514" y="64" width="210" height="222" rx="8" fill="#e8f2fc" stroke="#0071e3" stroke-width="1.2"/>
+  <text x="619" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0071e3">风压律（背风而立）</text>
+  <text x="528" y="114" font-size="10.8" font-weight="700" fill="#1d1d1f">平衡条件：G = A</text>
+  <text x="528" y="131" font-size="10.8" font-weight="400" fill="#1d1d1f">方向：平行于等压线</text>
+  <text x="528" y="148" font-size="10.8" font-weight="400" fill="#1d1d1f">（垂直于气压梯度力）</text>
+  <text x="528" y="182" font-size="10.8" font-weight="700" fill="#c83e32">• 北半球：高压在右方</text>
+  <text x="528" y="199" font-size="10.8" font-weight="700" fill="#0071e3">• 南半球：高压在左方</text>
+  <text x="528" y="233" font-size="10.8" font-weight="400" fill="#1d1d1f">适用范围：</text>
+  <text x="528" y="250" font-size="10.8" font-weight="400" fill="#1d1d1f">低纬度地转偏向力很小，</text>
+  <text x="528" y="267" font-size="10.8" font-weight="400" fill="#1d1d1f">地转风概念已不适用。</text>
+  <text x="380" y="308" text-anchor="middle" font-size="10" fill="#5c5c63">注：依据教材 P114–115 图 4.10 绘制；公式 G = -(1/ρ)(ΔP/ΔN)，单位质量地转偏向力 2Vgωsinφ。</text>
+</svg>

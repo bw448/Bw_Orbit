@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" width="760" height="305" role="img" aria-label="图 5.27 风沙运动的三种基本形式">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="304" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="380.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 5.27 风沙运动的三种基本形式</text>
+  <text x="380.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P171 图 5.27；注意与风蚀五种形式区分</text>
+  <line x1="60" y1="80" x2="210" y2="80" stroke="#0071e3" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="135" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0071e3">风向 →（起沙风速 &gt;4 m/s）</text>
+  <rect x="36" y="230" width="688" height="28" fill="url(#dots-loess)" stroke="#b45309" stroke-width="1.3"/>
+  <text x="380" y="249" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">沙床地表（风沙流主要集中在近地面 10 cm 薄层内；90%以上在 30 cm 以内）</text>
+  <rect x="488" y="60" width="228" height="28" rx="6" fill="#e8f2fc" stroke="#0071e3" stroke-width="1"/>
+  <text x="602" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#0071e3">① 悬移（粒径 &lt; 0.2 mm，长距离搬运）</text>
+  <path d="M 64 116 Q 160 100 260 118 T 460 112 T 680 114" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
+  <circle cx="130" cy="111" r="2.2" fill="#0071e3"/>
+  <circle cx="255" cy="117" r="2.2" fill="#0071e3"/>
+  <circle cx="390" cy="109" r="2.2" fill="#0071e3"/>
+  <circle cx="540" cy="114" r="2.2" fill="#0071e3"/>
+  <circle cx="630" cy="112" r="2.2" fill="#0071e3"/>
+  <path d="M 74 222 Q 100 144 206 218 Q 232 146 340 218 Q 366 150 472 214" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <circle cx="112" cy="178" r="3.2" fill="#b45309"/>
+  <circle cx="170" cy="200" r="3.2" fill="#b45309"/>
+  <circle cx="246" cy="178" r="3.2" fill="#b45309"/>
+  <circle cx="305" cy="200" r="3.2" fill="#b45309"/>
+  <circle cx="382" cy="180" r="3.2" fill="#b45309"/>
+  <rect x="236" y="132" width="212" height="28" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="342" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">② 跃移（粒径 2～0.2 mm，主要方式）</text>
+  <line x1="120" y1="225" x2="672" y2="225" stroke="#c83e32" stroke-width="2" marker-end="url(#arr-red)"/>
+  <circle cx="165" cy="225" r="5" fill="#fed7aa" stroke="#c83e32" stroke-width="1.3"/>
+  <circle cx="285" cy="225" r="5" fill="#fed7aa" stroke="#c83e32" stroke-width="1.3"/>
+  <circle cx="415" cy="225" r="5" fill="#fed7aa" stroke="#c83e32" stroke-width="1.3"/>
+  <circle cx="555" cy="225" r="5" fill="#fed7aa" stroke="#c83e32" stroke-width="1.3"/>
+  <circle cx="625" cy="225" r="5" fill="#fed7aa" stroke="#c83e32" stroke-width="1.3"/>
+  <rect x="504" y="164" width="212" height="28" rx="6" fill="#fee2e2" stroke="#c83e32" stroke-width="1"/>
+  <text x="610" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#c83e32">③ 蠕移（粗粒贴地滚动/蠕动）</text>
+  <text x="380" y="286" text-anchor="middle" font-size="9.8" fill="#5c5c63">区分注意（教材 P171）：风沙运动三种基本形式为悬移、跃移、蠕移（图 5.27）；风蚀作用五种形式为吹扬、跳跃、溜动、磨蚀、擦蚀（口诀：吹跳溜摩擦）。</text>
+</svg>

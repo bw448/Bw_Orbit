@@ -613,6 +613,12 @@ def make_document(title, en, subtitle, accent, meta_rows, running_title, toc_lev
 
 
 # ---------------------------------------------------------------- markdown
+def _clean_hd(t):
+    t = re.sub(r"`([^`]+)`", r"\1", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"\1", t)
+    return t.strip()
+
+
 def md_to_doc(doc, text, accent, skip_title=True, no_break=()):
     """Render the site's nature-notes markdown into the handbook."""
     lines = text.replace("\r\n", "\n").split("\n")
@@ -621,7 +627,7 @@ def md_to_doc(doc, text, accent, skip_title=True, no_break=()):
     while i < len(lines):
         line = lines[i].rstrip()
         s = line.strip()
-        if not s:
+        if not s or re.match(r"^[-_*]{3,}$", s):
             i += 1
             continue
         if s.startswith("```"):
@@ -633,23 +639,27 @@ def md_to_doc(doc, text, accent, skip_title=True, no_break=()):
             code(doc, "\n".join(buf))
             i += 1
             continue
+        if s.startswith("$$") and s.endswith("$$") and len(s) > 4:
+            math_box(doc, s, size=9.2)
+            i += 1
+            continue
         if s.startswith("# "):
             if first_h1 and skip_title:
                 first_h1 = False
                 i += 1
                 continue
-            heading = s[2:].strip()
+            heading = _clean_hd(s[2:])
             if heading.startswith("第") and "部分" in heading:
                 heading = "手写稿 · " + heading
             h1(doc, heading, page_break=heading not in no_break)
         elif s.startswith("## "):
-            h2(doc, s[3:].strip())
+            h2(doc, _clean_hd(s[3:]))
         elif s.startswith("### "):
-            h3(doc, s[4:].strip())
+            h3(doc, _clean_hd(s[4:]))
         elif s.startswith("#### "):
-            h3(doc, s[5:].strip())
+            h3(doc, _clean_hd(s[5:]))
         elif s.startswith("##### "):
-            p(doc, s[6:].strip(), size=10, bold=True, color=_rgb(accent))
+            p(doc, _clean_hd(s[6:]), size=10, bold=True, color=_rgb(accent))
         elif s.startswith("|") and i + 1 < len(lines) and re.match(r"^\|?\s*:?-{3,}", lines[i + 1].strip()):
             rows = []
             header = [c.strip() for c in s.strip("|").split("|")]
@@ -661,6 +671,28 @@ def md_to_doc(doc, text, accent, skip_title=True, no_break=()):
             continue
         elif s.startswith(">"):
             quote(doc, s.lstrip("> ").strip(), accent)
+        elif re.match(r"^!\[(.*?)\]\(([^)]+)\)$", s):
+            m_img = re.match(r"^!\[(.*?)\]\(([^)]+)\)$", s)
+            cap, src = m_img.group(1).strip(), m_img.group(2).strip()
+            root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            stem = os.path.splitext(os.path.basename(src))[0]
+            png_path = os.path.join(root_dir, ".work", "handbooks", "diagrams", stem + ".png")
+            if not os.path.exists(png_path):
+                cand = os.path.join(root_dir, src.replace("/", os.sep))
+                if os.path.exists(cand) and cand.lower().endswith((".png", ".jpg", ".jpeg")):
+                    png_path = cand
+            if os.path.exists(png_path):
+                par = doc.add_paragraph()
+                par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                par.paragraph_format.space_before = Pt(4)
+                par.paragraph_format.space_after = Pt(2)
+                par.paragraph_format.keep_with_next = True
+                par.add_run().add_picture(png_path, width=Cm(15.2))
+                cpar = doc.add_paragraph()
+                cpar.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                cpar.paragraph_format.space_before = Pt(0)
+                cpar.paragraph_format.space_after = Pt(5)
+                add_rich(cpar, cap, size=8.4, color=MUTED)
         elif re.match(r"^[-*]\s+", s):
             indent = len(line) - len(line.lstrip())
             level = 1 if indent >= 2 else 0

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 418" width="780" height="418" role="img" aria-label="图 5.33–5.34 黄土沟间地貌与黄土沟谷地貌对比图（真题核心）">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1d1d1f"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#0071e3"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#c83e32"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#2f7d5a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <pattern id="hatch-clay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.3" opacity="0.65"/>
+    </pattern>
+    <pattern id="hatch-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="10" height="10" fill="#eceef1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#9ca3af" stroke-width="1.0" opacity="0.55"/>
+      <line x1="0" y1="5" x2="10" y2="5" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-sand" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e0f2fe"/>
+      <circle cx="2" cy="2" r="0.85" fill="#0284c7" opacity="0.4"/>
+      <circle cx="6" cy="6" r="0.85" fill="#0284c7" opacity="0.4"/>
+    </pattern>
+    <pattern id="dots-gravel" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#f3f4f6"/>
+      <ellipse cx="3.5" cy="4" rx="2.2" ry="1.4" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+      <circle cx="9.2" cy="7.2" r="1.3" fill="none" stroke="#6b7280" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots-loess" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8ecd1"/>
+      <circle cx="2.5" cy="3" r="0.7" fill="#b45309" opacity="0.45"/>
+      <circle cx="7" cy="7" r="0.7" fill="#b45309" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-sed" width="14" height="7" patternUnits="userSpaceOnUse">
+      <rect width="14" height="7" fill="#f5efe6"/>
+      <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#a88b6a" stroke-width="0.8"/>
+      <line x1="7" y1="0" x2="7" y2="3.5" stroke="#a88b6a" stroke-width="0.7"/>
+      <line x1="2" y1="3.5" x2="2" y2="7" stroke="#a88b6a" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatch-ign" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fde8e8"/>
+      <path d="M2 5h4M4 3v4M7 8l2-2M7 6l2 2" stroke="#b91c1c" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-meta" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#ede9fe"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#6d28d9" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="779" height="417" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="390.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 5.33–5.34 黄土沟间地貌与黄土沟谷地貌对比图（真题核心）</text>
+  <text x="390.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P175–177；墹地（音 jiàn）为教材正字</text>
+  <rect x="26" y="60" width="334" height="320" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <text x="193" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f">图 5.33 黄土沟间地貌类型（P176）</text>
+  <text x="40" y="102" font-size="11" font-weight="700" fill="#b45309">A. 黄土塬（顶面平坦宽阔，边缘 3°~5°）</text>
+  <polygon points="46,150 70,114 272,114 298,150" fill="url(#dots-loess)" stroke="#b45309" stroke-width="1.3"/>
+  <rect x="46" y="150" width="252" height="14" fill="url(#hatch-rock)" stroke="#64748b" stroke-width="0.9"/>
+  <text x="172" y="136" text-anchor="middle" font-size="10" font-weight="600" fill="#1d1d1f">黄土（最高堆积面，如董志塬、洛川塬）</text>
+  <text x="310" y="160" font-size="9" fill="#5c5c63">基岩</text>
+  <text x="40" y="190" font-size="11" font-weight="700" fill="#b45309">B. 黄土梁（长条状黄土丘陵：斜梁/平梁/峁梁）</text>
+  <path d="M 46 250 L 94 206 L 234 202 L 298 250 Z" fill="url(#dots-loess)" stroke="#b45309" stroke-width="1.3"/>
+  <line x1="94" y1="206" x2="104" y2="250" stroke="#b45309" stroke-width="0.7" stroke-dasharray="3,2" opacity="0.5"/>
+  <line x1="234" y1="202" x2="224" y2="250" stroke="#b45309" stroke-width="0.7" stroke-dasharray="3,2" opacity="0.5"/>
+  <rect x="46" y="250" width="252" height="12" fill="url(#hatch-rock)" stroke="#64748b" stroke-width="0.8"/>
+  <rect x="86" y="222" width="172" height="17" rx="3" fill="#f8ecd1" opacity="0.92"/>
+  <text x="172" y="234" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d1d1f">长条状分水岭脊（平梁又称破碎塬）</text>
+  <text x="40" y="286" font-size="11" font-weight="700" fill="#b45309">C. 黄土峁（浑圆状黄土丘，峁坡 15°~35°）</text>
+  <path d="M 46 348 Q 90 292 140 344 Q 184 296 230 344 Q 266 302 298 348 Z" fill="url(#dots-loess)" stroke="#b45309" stroke-width="1.3"/>
+  <rect x="46" y="348" width="252" height="12" fill="url(#hatch-rock)" stroke="#64748b" stroke-width="0.8"/>
+  <text x="172" y="372" text-anchor="middle" font-size="9.2" fill="#5c5c63">另含：墹地（老沟谷堆积平坦谷地）、破墹、坪地（黄土坪）</text>
+  <rect x="372" y="60" width="384" height="320" rx="8" fill="#f8f9fb" stroke="#d2d2d7"/>
+  <text x="564" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f">黄土沟谷横剖面形态与发育尺度（P176–177）</text>
+  <rect x="384" y="98" width="102" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M 390 114 L 412 114 L 416 120 L 420 114 L 436 114 L 440 120 L 444 114 L 480 114" fill="none" stroke="#b45309" stroke-width="1.8"/>
+  <text x="495" y="115" font-size="11" font-weight="700" fill="#1d1d1f">1. 细沟</text>
+  <text x="495" y="132" font-size="9" fill="#5c5c63">深几cm~10~20cm；宽十几~几十cm；农耕坡地密如蛛网</text>
+  <rect x="384" y="152" width="102" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M 390 166 L 418 180 L 435 184 L 452 180 L 480 166" fill="none" stroke="#b45309" stroke-width="2"/>
+  <text x="435" y="174" text-anchor="middle" font-size="8.4" fill="#0071e3">倒“人”字</text>
+  <text x="495" y="169" font-size="11" font-weight="700" fill="#1d1d1f">2. 浅沟</text>
+  <text x="495" y="186" font-size="9" fill="#5c5c63">深 0.5~1.0m；宽 2~3m；横剖面倒“人”字形</text>
+  <rect x="384" y="206" width="102" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M 390 218 L 414 218 L 435 244 L 456 218 L 480 218" fill="none" stroke="#c83e32" stroke-width="2"/>
+  <text x="435" y="230" text-anchor="middle" font-size="9" font-weight="700" fill="#c83e32">V</text>
+  <text x="495" y="223" font-size="11" font-weight="700" fill="#1d1d1f">3. 切沟（含悬沟）</text>
+  <text x="495" y="240" font-size="9" fill="#5c5c63">深1~2m至十多m，宽2~3m至数十m；V形，沟头1~3m陡崖</text>
+  <rect x="384" y="260" width="102" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M 390 270 L 410 270 Q 414 298 435 298 Q 456 298 460 270 L 480 270" fill="none" stroke="#0071e3" stroke-width="2"/>
+  <text x="435" y="286" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0071e3">U</text>
+  <text x="495" y="277" font-size="11" font-weight="700" fill="#1d1d1f">4. 冲沟</text>
+  <text x="495" y="294" font-size="9" fill="#5c5c63">深 10多m至40~50m；长数百m至数km；“U”字形</text>
+  <rect x="384" y="314" width="102" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M 388 323 L 398 323 L 403 345 L 424 345 L 435 355 L 446 345 L 467 345 L 472 323 L 482 323" fill="none" stroke="#2f7d5a" stroke-width="2"/>
+  <text x="435" y="337" text-anchor="middle" font-size="8" font-weight="700" fill="#2f7d5a">箱形+V槽</text>
+  <text x="495" y="331" font-size="11" font-weight="700" fill="#1d1d1f">5. 坳沟（干沟）/河沟</text>
+  <text x="495" y="348" font-size="9" fill="#5c5c63">古代侵蚀沟现代发展；箱形横剖面 + 谷底“V”形沟槽</text>
+  <text x="390" y="401" text-anchor="middle" font-size="9.8" fill="#5c5c63">注：依据教材 P175–177 精准校准（含手写稿 p10 右下对比表校准）；坳沟仅暴雨有洪水、无沟阶地，河沟切入地下水面、有沟阶地。</text>
+</svg>
