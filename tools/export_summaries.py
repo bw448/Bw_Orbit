@@ -50,11 +50,24 @@ ACCENT = RGBColor(0x00, 0x71, 0xE3)
 
 
 # ---------- docx helpers ----------
+_THEME_FONT_ATTRS = ("w:asciiTheme", "w:eastAsiaTheme", "w:hAnsiTheme", "w:cstheme")
+
+
+def _set_rfonts(rPr, name="微软雅黑"):
+    rFonts = rPr.get_or_add_rFonts()
+    for attr in _THEME_FONT_ATTRS:
+        key = qn(attr)
+        if key in rFonts.attrib:
+            del rFonts.attrib[key]
+    rFonts.set(qn("w:ascii"), name)
+    rFonts.set(qn("w:hAnsi"), name)
+    rFonts.set(qn("w:eastAsia"), name)
+    rFonts.set(qn("w:cs"), name)
+
+
 def cjk(run, name="微软雅黑"):
     run.font.name = name
-    rPr = run._element.get_or_add_rPr()
-    rFonts = rPr.get_or_add_rFonts()
-    rFonts.set(qn("w:eastAsia"), name)
+    _set_rfonts(run._element.get_or_add_rPr(), name)
 
 
 def new_doc(title, subtitle):
@@ -65,11 +78,31 @@ def new_doc(title, subtitle):
     sec.left_margin = Cm(2.4)
     sec.right_margin = Cm(2.4)
 
+    styles_el = doc.styles.element
+    dd = styles_el.find(qn("w:docDefaults"))
+    if dd is not None:
+        rpr_def = dd.find(qn("w:rPrDefault"))
+        if rpr_def is not None:
+            rpr = rpr_def.find(qn("w:rPr"))
+            if rpr is not None:
+                _set_rfonts(rpr, "微软雅黑")
+                lang = rpr.find(qn("w:lang"))
+                if lang is None:
+                    lang = OxmlElement("w:lang")
+                    rpr.append(lang)
+                lang.set(qn("w:eastAsia"), "zh-CN")
+    for st_el in styles_el.findall(qn("w:style")):
+        rpr = st_el.find(qn("w:rPr"))
+        if rpr is not None and rpr.find(qn("w:rFonts")) is not None:
+            rf = rpr.find(qn("w:rFonts"))
+            if any(qn(a) in rf.attrib for a in _THEME_FONT_ATTRS):
+                _set_rfonts(rpr, "微软雅黑")
+
     normal = doc.styles["Normal"]
-    normal.font.name = "Microsoft YaHei"
+    normal.font.name = "微软雅黑"
     normal.font.size = Pt(10.5)
     normal.font.color.rgb = INK
-    normal.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "微软雅黑")
+    _set_rfonts(normal.element.get_or_add_rPr(), "微软雅黑")
     normal.paragraph_format.line_spacing = 1.45
     normal.paragraph_format.space_after = Pt(4)
 
@@ -232,7 +265,7 @@ def note(doc, text):
 
 def sync_note(doc, sources, pages, num="六"):
     h1(doc, num + "、网站同步记录")
-    para(doc, "这份文档不是手写稿，由网站数据自动生成；网站内容变化后重新导出即可保持一致。")
+    para(doc, "这份文档由网站数据自动生成；网站内容变化后重新导出即可保持一致。")
     table(doc, ["项目", "内容"], [
         ["生成脚本", "tools/export_summaries.py"],
         ["数据来源", "；".join(sources)],
@@ -786,15 +819,13 @@ def write_index(names):
 def doc_nature():
     return doc_course(
         "nature-geo", "自然地理学复习总纲.docx",
-        "自然地理学 · 期末复习总纲",
-        "大二上 · 14 页手写原稿主线 + 吴成基《自然地理学》逐字校准 + 21 张同步图 + 150 题全 8 章题库",
+        "自然地理学 · 期末复习总纲（极简清爽版 v3.0）",
+        "大二上 · 11 道核心重点精讲 + 全 8 章知识体系 + 21 张高清晰矢量图 + 150 题交互自测",
         ["src/courses.json", "src/nature_notes.md", "src/nature_bank.json"],
         ["nature-geo.html", "nature-notes.html"],
         extra_rows=[
-            ["考试范围", "绪论 + 第二章§4（地球圈层与表层特征）+ 第三至八章（第九章不考）"],
-            ["考试题型", "填空、名词解释、简答、判断、选择、论述（含核心绘图题）"],
-            ["权威校准", "吴成基《自然地理学》（科学出版社 2008 第 1 版，PDF 页 = 印刷页 + 8）；原书笔误已附【教材勘误】"],
-            ["最核心 11 项", "水力/水情要素、黄土沟间/沟谷地貌、自然/耕作土壤剖面、三种地下水绘图、河漫滩绘图、三大岩转化图、地球表层特征、潜水、自然资源、风化作用"],
+            ["版本", "v3.0 · 2027-01（极简清爽高分版）"],
+            ["手册同步", "02_自然地理学_期末满分手册_2027-01.pdf（已移出选择题，按考卷顺序编排）"],
         ],
     )
 

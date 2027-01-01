@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="图 4.16 大气基本环流模式（三圈环流与气压带风带）">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="图 10 大气基本环流模式（三圈环流与气压带风带）">
   <defs>
     <style>
       text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -61,8 +61,8 @@
     </pattern>
   </defs>
   <rect x="0.5" y="0.5" width="759" height="389" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
-  <text x="380.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 4.16 大气基本环流模式（三圈环流与气压带风带）</text>
-  <text x="380.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">依据教材 P118–119 图 4.16</text>
+  <text x="380.0" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">图 10 大气基本环流模式（三圈环流与气压带风带）</text>
+  <text x="380.0" y="44" text-anchor="middle" font-size="11.5" fill="#5c5c63">北半球经向三圈剖面与近地面气压带、风带分布（南半球对称）</text>
   <rect x="290" y="74" width="405" height="268" rx="8" fill="#f8f9fb" stroke="#1d1d1f" stroke-width="1.3"/>
   <rect x="291" y="75" width="403" height="88" fill="#e0f2fe" opacity="0.65"/>
   <rect x="291" y="163" width="403" height="89" fill="#dcfce7" opacity="0.65"/>
@@ -115,5 +115,5 @@
   <text x="72" y="256" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">辐合下沉</text>
   <text x="72" y="344" text-anchor="middle" font-size="10" font-weight="700" fill="#c83e32">辐合上升</text>
   <text x="201" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d1d1f">高空 ←  经向三圈剖面  → 地面</text>
-  <text x="380" y="374" text-anchor="middle" font-size="10" fill="#5c5c63">注：依据教材 P118–119 图 4.16 绘制（北半球示意，南半球对称）；原手写稿 p04 在赤道低压带旁注“辐合上”。</text>
+  <text x="380" y="374" text-anchor="middle" font-size="10" fill="#5c5c63">要点：哈德莱与极地环流为热力直接环流，费雷尔环流为动力间接环流；赤道低压带辐合上升，副热带高压带辐合下沉。</text>
 </svg>

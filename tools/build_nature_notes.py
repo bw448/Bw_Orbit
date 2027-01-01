@@ -28,8 +28,8 @@ SHELL = """<!doctype html>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<title>自然地理学 · 权威手写稿与教材精编版 / Orbit</title>
-<meta name="description" content="以 14 页课堂手写复习稿为核心、唯一教材《自然地理学》（吴成基主编，科学出版社 2008 年第 1 版）逐字核验校订并配 21 张同步矢量图的权威复习文字版。">
+<title>自然地理学 · 极简清爽高分版 / Orbit</title>
+<meta name="description" content="自然地理学极简清爽高分版：前置 11 道核心重点考场精讲，覆盖全 8 章考点与 21 张高清晰矢量示意图。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='3' fill='%230071e3'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%231d1d1f' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/apple.css?v=4">
 <link rel="stylesheet" href="assets/nature-notes.css?v=2">
@@ -52,22 +52,22 @@ SHELL = """<!doctype html>
       <a href="competitions.html">竞赛</a>
       <a href="bw-talk.html">BW有话说</a>
     </nav>
-    <div class="gn-right"><span>自然地理 · 权威文字版</span></div>
+    <div class="gn-right"><span>自然地理 · 清爽高分版</span></div>
   </div>
 </header>
 
 <main class="nn-page">
   <section class="nn-hero">
     <div class="nn-shell">
-      <div class="nn-eyebrow">NAT · 201 / AUTHORITATIVE EDITION</div>
-      <h1>手写稿为核心，<br>教材逐字校订。</h1>
-      <p class="nn-lede">以 14 页课堂手写复习稿为脉络，逐字核对唯一教材《自然地理学》（吴成基主编，2008 年第 1 版，PDF 页 = 印刷页 + 8），补全全部补充考点、教材勘误与 21 张教材同步矢量示意图。</p>
+      <div class="nn-eyebrow">NAT · 201 / CLEAN HIGH-SCORE EDITION · v3.0</div>
+      <h1>核心重点直出，<br>极简清爽高分版。</h1>
+      <p class="nn-lede">全覆盖绪论、地球圈层与表层及第三至八章全部核心考点，前置 11 道【核心重点】考场得分精讲，配 21 张高清晰矢量图，零冗余废话，一页读透。</p>
       <div class="nn-actions">
         <a class="btn-primary" href="#nn-start">开始阅读</a>
         <button class="btn-secondary" type="button" onclick="window.print()">打印 / 存为 PDF</button>
         <a class="nn-back" href="nature-geo.html">返回自然地理 <span>↗</span></a>
       </div>
-      <div class="nn-meta"><span><b>14</b> 页手写原稿</span><span><b>6</b> 大知识模块</span><span><b>21</b> 张教材同步图</span><span><b>2027</b> 逐字精校</span></div>
+      <div class="nn-meta"><span><b>11</b> 道核心重点精讲</span><span><b>8</b> 大知识模块</span><span><b>21</b> 张矢量示意图</span><span><b>v3.0</b> 2027-01</span></div>
     </div>
   </section>
 
@@ -86,7 +86,7 @@ __CONTENT__
 
   <footer class="site-foot nn-foot">
     <div class="foot-inner">
-      <span>Orbit · 大二上 · 自然地理学<br>手写稿与教材逐字精校版 · 2027</span>
+      <span>Orbit · 大二上 · 自然地理学<br>极简清爽高分版 · v3.0 · 2027-01</span>
       <div class="foot-links"><a href="index.html">首页</a><a href="sem2-1.html">大二上</a><a href="nature-geo.html">自然地理</a><a href="ebook.html">电子书</a><a href="https://github.com/bw448/Bw_Orbit">GitHub</a></div>
     </div>
   </footer>
@@ -306,6 +306,8 @@ def add_ids_and_wrap(html_text):
 
 def main():
     md = open(MD, encoding="utf-8").read()
+    # Strip internal HTML bookmark/section marker comments before rendering
+    md = re.sub(r"<!--[^>]*-->\s*", "", md)
     if mistune is not None:
         body = mistune.html(md)
     else:

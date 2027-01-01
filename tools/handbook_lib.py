@@ -51,13 +51,40 @@ def shade_cell(cell, hexcolor):
     tcPr.append(shd)
 
 
+_PPR_ORDER = [
+    qn("w:pStyle"), qn("w:keepNext"), qn("w:keepLines"), qn("w:pageBreakBefore"),
+    qn("w:framePr"), qn("w:widowControl"), qn("w:numPr"), qn("w:suppressLineNumbers"),
+    qn("w:pBdr"), qn("w:shd"), qn("w:tabs"), qn("w:suppressAutoHyphens"),
+    qn("w:kinsoku"), qn("w:wordWrap"), qn("w:overflowPunct"), qn("w:topLinePunct"),
+    qn("w:autoSpaceDE"), qn("w:autoSpaceDN"), qn("w:bidi"), qn("w:adjustRightInd"),
+    qn("w:snapToGrid"), qn("w:spacing"), qn("w:ind"), qn("w:contextualSpacing"),
+    qn("w:mirrorIndents"), qn("w:suppressOverlap"), qn("w:jc"), qn("w:textDirection"),
+    qn("w:textAlignment"), qn("w:textboxTightWrap"), qn("w:outlineLvl"),
+    qn("w:divId"), qn("w:cnfStyle"), qn("w:rPr"), qn("w:sectPr"), qn("w:pPrChange"),
+]
+
+
+def _insert_ppr_ordered(pPr, el):
+    """Insert a child element into w:pPr in strict OOXML CT_PPr schema order."""
+    rank = _PPR_ORDER.index(el.tag) if el.tag in _PPR_ORDER else len(_PPR_ORDER)
+    for idx, existing in enumerate(list(pPr)):
+        ex_rank = _PPR_ORDER.index(existing.tag) if existing.tag in _PPR_ORDER else len(_PPR_ORDER)
+        if ex_rank > rank:
+            pPr.insert(idx, el)
+            return
+    pPr.append(el)
+
+
 def shade_paragraph(paragraph, hexcolor):
     pPr = paragraph._p.get_or_add_pPr()
+    old = pPr.find(qn("w:shd"))
+    if old is not None:
+        pPr.remove(old)
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
     shd.set(qn("w:color"), "auto")
     shd.set(qn("w:fill"), hexcolor.lstrip("#"))
-    pPr.append(shd)
+    _insert_ppr_ordered(pPr, shd)
 
 
 def cell_margins(cell, top=60, bottom=60, left=90, right=90):
@@ -116,13 +143,27 @@ def keep_row_with_next(row, flag=True):
 
 
 # ---------------------------------------------------------------- fonts/styles
-def set_run_font(run, name=BODY_FONT, size=None, bold=None, color=None, italic=None):
-    run.font.name = name
-    rPr = run._element.get_or_add_rPr()
+_THEME_FONT_ATTRS = ("w:asciiTheme", "w:eastAsiaTheme", "w:hAnsiTheme", "w:cstheme")
+
+
+def _set_rfonts(rPr, name):
+    """Set explicit fonts and strip OOXML *Theme attributes that override w:eastAsia."""
     rFonts = rPr.get_or_add_rFonts()
+    for attr in _THEME_FONT_ATTRS:
+        key = qn(attr)
+        if key in rFonts.attrib:
+            del rFonts.attrib[key]
     rFonts.set(qn("w:ascii"), name)
     rFonts.set(qn("w:hAnsi"), name)
     rFonts.set(qn("w:eastAsia"), name)
+    rFonts.set(qn("w:cs"), name)
+    return rFonts
+
+
+def set_run_font(run, name=BODY_FONT, size=None, bold=None, color=None, italic=None):
+    run.font.name = name
+    rPr = run._element.get_or_add_rPr()
+    _set_rfonts(rPr, name)
     if size is not None:
         run.font.size = Pt(size)
     if bold is not None:
@@ -134,11 +175,39 @@ def set_run_font(run, name=BODY_FONT, size=None, bold=None, color=None, italic=N
 
 
 def setup_styles(doc, accent):
+    # Fix python-docx's English template defaults so Word never falls back to Japanese MS-Gothic
+    styles_el = doc.styles.element
+    dd = styles_el.find(qn("w:docDefaults"))
+    if dd is not None:
+        rpr_def = dd.find(qn("w:rPrDefault"))
+        if rpr_def is not None:
+            rpr = rpr_def.find(qn("w:rPr"))
+            if rpr is not None:
+                _set_rfonts(rpr, BODY_FONT)
+                lang = rpr.find(qn("w:lang"))
+                if lang is None:
+                    lang = OxmlElement("w:lang")
+                    rpr.append(lang)
+                lang.set(qn("w:eastAsia"), "zh-CN")
+
+    for st_el in styles_el.findall(qn("w:style")):
+        rpr = st_el.find(qn("w:rPr"))
+        if rpr is None:
+            continue
+        rf = rpr.find(qn("w:rFonts"))
+        if rf is None:
+            continue
+        ea_theme = rf.get(qn("w:eastAsiaTheme")) or rf.get(qn("w:asciiTheme")) or ""
+        if "major" in ea_theme:
+            _set_rfonts(rpr, HEAD_FONT)
+        elif "minor" in ea_theme:
+            _set_rfonts(rpr, BODY_FONT)
+
     normal = doc.styles["Normal"]
     normal.font.name = BODY_FONT
     normal.font.size = Pt(10.5)
     normal.font.color.rgb = INK
-    normal.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), BODY_FONT)
+    _set_rfonts(normal.element.get_or_add_rPr(), BODY_FONT)
     pf = normal.paragraph_format
     pf.line_spacing = 1.35
     pf.space_after = Pt(2.5)
@@ -155,7 +224,7 @@ def setup_styles(doc, accent):
         st.font.size = Pt(size)
         st.font.bold = True
         st.font.color.rgb = color
-        st.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), HEAD_FONT)
+        _set_rfonts(st.element.get_or_add_rPr(), HEAD_FONT)
         st.paragraph_format.space_before = Pt(before)
         st.paragraph_format.space_after = Pt(after)
         st.paragraph_format.keep_with_next = True
@@ -165,21 +234,23 @@ def setup_styles(doc, accent):
         st = doc.styles[name]
         st.font.name = BODY_FONT
         st.font.size = Pt(10)
-        st.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), BODY_FONT)
+        _set_rfonts(st.element.get_or_add_rPr(), BODY_FONT)
         st.paragraph_format.space_after = Pt(1.5)
         st.paragraph_format.line_spacing = 1.28
 
 
 def add_bottom_border(paragraph, color, sz=8, space=4):
     pPr = paragraph._p.get_or_add_pPr()
-    pbdr = OxmlElement("w:pBdr")
+    pbdr = pPr.find(qn("w:pBdr"))
+    if pbdr is None:
+        pbdr = OxmlElement("w:pBdr")
+        _insert_ppr_ordered(pPr, pbdr)
     bottom = OxmlElement("w:bottom")
     bottom.set(qn("w:val"), "single")
     bottom.set(qn("w:sz"), str(sz))
     bottom.set(qn("w:space"), str(space))
     bottom.set(qn("w:color"), color.lstrip("#"))
     pbdr.append(bottom)
-    pPr.append(pbdr)
 
 
 def add_left_border(cell, color, sz=18):
@@ -194,22 +265,95 @@ def add_left_border(cell, color, sz=18):
     tcPr.append(borders)
 
 
-# ---------------------------------------------------------------- fields
-def add_field(paragraph, instr, placeholder=""):
-    run = paragraph.add_run()
-    fld_begin = OxmlElement("w:fldChar")
-    fld_begin.set(qn("w:fldCharType"), "begin")
-    instr_el = OxmlElement("w:instrText")
-    instr_el.set(qn("xml:space"), "preserve")
-    instr_el.text = instr
-    fld_sep = OxmlElement("w:fldChar")
-    fld_sep.set(qn("w:fldCharType"), "separate")
-    text = OxmlElement("w:t")
-    text.text = placeholder
-    fld_end = OxmlElement("w:fldChar")
-    fld_end.set(qn("w:fldCharType"), "end")
-    for el in (fld_begin, instr_el, fld_sep, text, fld_end):
-        run._r.append(el)
+def add_left_p_border(paragraph, color, sz=18, space=8):
+    """Add a clean left accent rail border to a paragraph (strict OOXML order)."""
+    pPr = paragraph._p.get_or_add_pPr()
+    pbdr = pPr.find(qn("w:pBdr"))
+    if pbdr is None:
+        pbdr = OxmlElement("w:pBdr")
+        _insert_ppr_ordered(pPr, pbdr)
+    left = OxmlElement("w:left")
+    left.set(qn("w:val"), "single")
+    left.set(qn("w:sz"), str(sz))
+    left.set(qn("w:space"), str(space))
+    left.set(qn("w:color"), color.lstrip("#"))
+    pbdr.append(left)
+
+
+# ---------------------------------------------------------------- fields & bookmarks
+_BOOKMARK_ID = 1000
+
+
+def add_bookmark(paragraph, name):
+    """Wrap a paragraph with an OOXML bookmark so Word PAGEREF resolves its exact page."""
+    global _BOOKMARK_ID
+    _BOOKMARK_ID += 1
+    bm_id = str(_BOOKMARK_ID)
+    safe_name = re.sub(r"[^A-Za-z0-9_]", "_", str(name))[:40]
+    start = OxmlElement("w:bookmarkStart")
+    start.set(qn("w:id"), bm_id)
+    start.set(qn("w:name"), safe_name)
+    end = OxmlElement("w:bookmarkEnd")
+    end.set(qn("w:id"), bm_id)
+    p_el = paragraph._p
+    insert_idx = 1 if (len(p_el) > 0 and p_el[0].tag == qn("w:pPr")) else 0
+    p_el.insert(insert_idx, start)
+    p_el.append(end)
+    return safe_name
+
+
+def add_field(paragraph, instr, placeholder="", size=None, color=None, bold=None):
+    if size is None and color is None and bold is None:
+        run = paragraph.add_run()
+        fld_begin = OxmlElement("w:fldChar")
+        fld_begin.set(qn("w:fldCharType"), "begin")
+        instr_el = OxmlElement("w:instrText")
+        instr_el.set(qn("xml:space"), "preserve")
+        instr_el.text = instr
+        fld_sep = OxmlElement("w:fldChar")
+        fld_sep.set(qn("w:fldCharType"), "separate")
+        text = OxmlElement("w:t")
+        text.text = placeholder
+        fld_end = OxmlElement("w:fldChar")
+        fld_end.set(qn("w:fldCharType"), "end")
+        for el in (fld_begin, instr_el, fld_sep, text, fld_end):
+            run._r.append(el)
+        return
+
+    # Styled multi-run field so Word preserves font/size/color/bold on PAGEREF refresh
+    r_beg = paragraph.add_run()
+    set_run_font(r_beg, size=size, color=color, bold=bold)
+    el_beg = OxmlElement("w:fldChar")
+    el_beg.set(qn("w:fldCharType"), "begin")
+    r_beg._r.append(el_beg)
+
+    r_ins = paragraph.add_run()
+    set_run_font(r_ins, size=size, color=color, bold=bold)
+    el_ins = OxmlElement("w:instrText")
+    el_ins.set(qn("xml:space"), "preserve")
+    el_ins.text = " " + instr + " "
+    r_ins._r.append(el_ins)
+
+    r_sep = paragraph.add_run()
+    set_run_font(r_sep, size=size, color=color, bold=bold)
+    el_sep = OxmlElement("w:fldChar")
+    el_sep.set(qn("w:fldCharType"), "separate")
+    r_sep._r.append(el_sep)
+
+    r_val = paragraph.add_run(placeholder)
+    set_run_font(r_val, size=size, color=color, bold=bold)
+
+    r_end = paragraph.add_run()
+    set_run_font(r_end, size=size, color=color, bold=bold)
+    el_end = OxmlElement("w:fldChar")
+    el_end.set(qn("w:fldCharType"), "end")
+    r_end._r.append(el_end)
+
+
+def add_pageref(paragraph, bookmark_name, size=8.6, color=None, bold=True):
+    """Insert a styled Word PAGEREF field resolving to the bookmark's exact PDF page."""
+    safe_name = re.sub(r"[^A-Za-z0-9_]", "_", str(bookmark_name))[:40]
+    add_field(paragraph, "PAGEREF %s \\h" % safe_name, "?", size=size, color=color, bold=bold)
 
 
 def add_toc(doc, levels="1-2"):
@@ -234,15 +378,72 @@ def setup_page(doc):
     return sec
 
 
-def setup_chrome(doc, sec, running_title, accent):
+def setup_toc_styles(doc):
+    """Tune TOC 1–3 styles so detailed 1–3 level TOCs stay crisp and compact."""
+    from docx.enum.style import WD_STYLE_TYPE
+    toc_specs = [
+        ("TOC 1", HEAD_FONT, 10.0, True, INK, 0.0, 4.0, 1.0, 1.15),
+        ("TOC 2", BODY_FONT, 9.0, True, INK, 0.45, 1.5, 0.5, 1.12),
+        ("TOC 3", BODY_FONT, 8.2, False, MUTED, 0.95, 0.0, 0.5, 1.08),
+    ]
+    for name, fname, fsize, fbold, fcol, indent_cm, sb, sa, ls in toc_specs:
+        try:
+            st = doc.styles[name]
+        except KeyError:
+            st = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        st.font.name = fname
+        st.font.size = Pt(fsize)
+        st.font.bold = fbold
+        st.font.color.rgb = fcol
+        _set_rfonts(st.element.get_or_add_rPr(), fname)
+        pf = st.paragraph_format
+        pf.left_indent = Cm(indent_cm)
+        pf.space_before = Pt(sb)
+        pf.space_after = Pt(sa)
+        pf.line_spacing = ls
+
+
+def setup_chrome(doc, sec, running_title, accent, header_right=None):
     header = sec.header
+    right_txt = header_right or "Orbit · 期末满分手册 · 2026"
+    # Use a 2-column borderless table with a clean bottom rule so right text is
+    # always flush-right regardless of Word's built-in Header style center tab stop.
     hp = header.paragraphs[0]
-    hp.paragraph_format.tab_stops.add_tab_stop(Cm(17.0), WD_TAB_ALIGNMENT.RIGHT)
-    r = hp.add_run(running_title)
-    set_run_font(r, size=8, color=FAINT)
-    r = hp.add_run("\tOrbit · 期末满分手册 · 2026")
-    set_run_font(r, size=8, color=FAINT)
-    add_bottom_border(hp, "C0C0C0", sz=4, space=2)
+    hp.paragraph_format.space_before = Pt(0)
+    hp.paragraph_format.space_after = Pt(0)
+    hp.paragraph_format.line_spacing = 0.2
+    ht = header.add_table(rows=1, cols=2, width=Cm(17.0))
+    ht.alignment = WD_TABLE_ALIGNMENT.CENTER
+    ht.autofit = False
+    tblPr = ht._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "right", "insideH", "insideV"):
+        el = OxmlElement("w:" + edge)
+        el.set(qn("w:val"), "none")
+        borders.append(el)
+    bot = OxmlElement("w:bottom")
+    bot.set(qn("w:val"), "single")
+    bot.set(qn("w:sz"), "4")
+    bot.set(qn("w:space"), "0")
+    bot.set(qn("w:color"), "C0C0C0")
+    borders.append(bot)
+    tblPr.append(borders)
+    c0, c1 = ht.rows[0].cells
+    c0.width = Cm(10.5)
+    c1.width = Cm(6.5)
+    cell_margins(c0, top=0, bottom=40, left=0, right=40)
+    cell_margins(c1, top=0, bottom=40, left=40, right=0)
+    p0 = c0.paragraphs[0]
+    p0.paragraph_format.space_after = Pt(0)
+    r0 = p0.add_run(running_title)
+    set_run_font(r0, size=8, color=FAINT)
+    p1 = c1.paragraphs[0]
+    p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p1.paragraph_format.space_after = Pt(0)
+    r1 = p1.add_run(right_txt)
+    set_run_font(r1, size=8, color=FAINT)
+    # Remove the empty initial paragraph above the header table
+    hp._element.getparent().remove(hp._element)
 
     footer = sec.footer
     fp = footer.paragraphs[0]
@@ -557,12 +758,125 @@ def quote(doc, text, accent):
     spacer.paragraph_format.line_spacing = 0.6
 
 
+_CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"
+
+
+def qa_card(doc, q_title, points, accent="2F7D5A", badge=None, locator_refs=None,
+            draw_tip=None, heading_level=None, sub_prompt=None, size=9.4):
+    """Render an airy, publication-grade Q&A block (tinted header bar + numbered bold-keyword points)."""
+    acc_rgb = _rgb(accent)
+    bar_fill = tint(accent, 0.92)
+
+    if heading_level == 2:
+        hp = doc.add_heading(q_title, level=2)
+        hp.paragraph_format.space_before = Pt(10)
+        hp.paragraph_format.space_after = Pt(2.5)
+        hp.paragraph_format.keep_with_next = True
+        hp.paragraph_format.left_indent = Cm(0.08)
+        shade_paragraph(hp, bar_fill)
+        add_left_p_border(hp, accent, sz=20, space=8)
+    else:
+        hp = doc.add_paragraph()
+        hp.paragraph_format.space_before = Pt(8)
+        hp.paragraph_format.space_after = Pt(2.5)
+        hp.paragraph_format.line_spacing = 1.25
+        hp.paragraph_format.left_indent = Cm(0.08)
+        hp.paragraph_format.keep_with_next = True
+        shade_paragraph(hp, bar_fill)
+        add_left_p_border(hp, accent, sz=18, space=8)
+        if badge:
+            rb = hp.add_run(badge + "　")
+            set_run_font(rb, name=HEAD_FONT, size=size + 0.3, bold=True, color=acc_rgb)
+        add_rich(hp, q_title, size=size + 0.4, color=INK, bold=True)
+
+    if sub_prompt:
+        sp = doc.add_paragraph()
+        sp.paragraph_format.left_indent = Cm(0.22)
+        sp.paragraph_format.space_before = Pt(1.0)
+        sp.paragraph_format.space_after = Pt(2.5)
+        sp.paragraph_format.line_spacing = 1.25
+        sp.paragraph_format.keep_with_next = True
+        r_sp = sp.add_run("设问：")
+        set_run_font(r_sp, name=HEAD_FONT, size=size, bold=True, color=acc_rgb)
+        add_rich(sp, sub_prompt, size=size, color=INK, bold=True)
+
+    if locator_refs:
+        lp = doc.add_paragraph()
+        lp.paragraph_format.left_indent = Cm(0.22)
+        lp.paragraph_format.space_before = Pt(0.5)
+        lp.paragraph_format.space_after = Pt(3)
+        lp.paragraph_format.line_spacing = 1.18
+        lp.paragraph_format.keep_with_next = True
+        for idx, (prefix, bm_name, suffix) in enumerate(locator_refs):
+            if idx:
+                rsep = lp.add_run("　｜　")
+                set_run_font(rsep, size=8.4, color=FAINT)
+            r1 = lp.add_run(prefix)
+            set_run_font(r1, size=8.5, color=MUTED)
+            add_pageref(lp, bm_name, size=8.6, color=acc_rgb, bold=True)
+            if suffix:
+                r2 = lp.add_run(suffix)
+                set_run_font(r2, size=8.5, color=MUTED)
+
+    for idx, pt in enumerate(points):
+        par = doc.add_paragraph()
+        par.paragraph_format.left_indent = Cm(0.76)
+        par.paragraph_format.first_line_indent = Cm(-0.42)
+        par.paragraph_format.space_before = Pt(0.5)
+        is_last_pt = idx == len(points) - 1
+        is_last = is_last_pt and not draw_tip
+        par.paragraph_format.space_after = Pt(5.5 if is_last else 1.8)
+        par.paragraph_format.line_spacing = 1.30
+        if is_last_pt and draw_tip:
+            par.paragraph_format.keep_with_next = True
+        stripped = str(pt).strip()
+        if re.match(r"^[①-⑫]", stripped):
+            add_rich(par, stripped, size=size, color=INK)
+        else:
+            marker = (_CIRCLED[idx] + " ") if idx < len(_CIRCLED) else ("%d. " % (idx + 1))
+            rm = par.add_run(marker)
+            set_run_font(rm, size=size, bold=True, color=acc_rgb)
+            add_rich(par, stripped, size=size, color=INK)
+
+    if draw_tip:
+        dp = doc.add_paragraph()
+        dp.paragraph_format.left_indent = Cm(0.36)
+        dp.paragraph_format.space_before = Pt(1.5)
+        dp.paragraph_format.space_after = Pt(6)
+        dp.paragraph_format.line_spacing = 1.26
+        dp.paragraph_format.keep_together = True
+        shade_paragraph(dp, tint(accent, 0.95))
+        add_left_p_border(dp, accent, sz=10, space=7)
+        rt = dp.add_run("【绘图必标】")
+        set_run_font(rt, size=size - 0.3, bold=True, color=acc_rgb)
+        add_rich(dp, draw_tip, size=size - 0.3, color=INK)
+
+
+def term_item(doc, idx, term, definition, accent="2F7D5A", size=9.3):
+    """Render one glossary term cleanly without cramped narrow table cells."""
+    par = doc.add_paragraph()
+    par.paragraph_format.left_indent = Cm(0.62)
+    par.paragraph_format.first_line_indent = Cm(-0.62)
+    par.paragraph_format.space_before = Pt(1.0)
+    par.paragraph_format.space_after = Pt(3.5)
+    par.paragraph_format.line_spacing = 1.30
+    rn = par.add_run("%02d. " % idx)
+    set_run_font(rn, size=size, bold=True, color=_rgb(accent))
+    rt = par.add_run(term + "：")
+    set_run_font(rt, name=HEAD_FONT, size=size + 0.1, bold=True, color=INK)
+    add_rich(par, definition, size=size, color=INK)
+
+
 # ---------------------------------------------------------------- cover
-def make_document(title, en, subtitle, accent, meta_rows, running_title, toc_levels="1-2"):
+def make_document(title, en, subtitle, accent, meta_rows, running_title,
+                  toc_levels="1-2", cover_term=None, header_right=None, compact_toc=False,
+                  cover_footer=None):
     doc = Document()
     setup_styles(doc, accent)
+    if compact_toc:
+        setup_toc_styles(doc)
     sec = setup_page(doc)
-    setup_chrome(doc, sec, running_title, accent)
+    setup_chrome(doc, sec, running_title, accent, header_right=header_right)
     doc.core_properties.title = title
     doc.core_properties.subject = subtitle
     doc.core_properties.author = "Orbit · 个人复习资料"
@@ -570,7 +884,7 @@ def make_document(title, en, subtitle, accent, meta_rows, running_title, toc_lev
     doc.core_properties.comments = "由 Orbit 地信复习系统数据生成；仅供个人学习使用。"
 
     p(doc, "ORBIT · 期末复习手册", size=8.5, bold=True, color=MUTED, space_after=4)
-    p(doc, "2026 秋季学期 · 大二上 · 个人复习资料", size=9, color=MUTED, space_after=18)
+    p(doc, cover_term or "2026 秋季学期 · 大二上 · 个人复习资料", size=9, color=MUTED, space_after=18)
     par = doc.add_paragraph()
     par.paragraph_format.space_after = Pt(4)
     r = par.add_run(title)
@@ -600,7 +914,7 @@ def make_document(title, en, subtitle, accent, meta_rows, running_title, toc_lev
     set_col_widths(meta, [4.6, 12.4])
 
     p(doc, "", size=6, space_after=0)
-    p(doc, "资料来源：课程 PPT、教材、手写稿、作业与真题参考答案；仅供个人复习，请勿商业传播。",
+    p(doc, cover_footer or "资料来源：课程 PPT、教材、手写稿、作业与真题参考答案；仅供个人复习，请勿商业传播。",
       size=8, color=MUTED, space_after=3)
 
     # TOC page
@@ -619,15 +933,40 @@ def _clean_hd(t):
     return t.strip()
 
 
-def md_to_doc(doc, text, accent, skip_title=True, no_break=()):
-    """Render the site's nature-notes markdown into the handbook."""
-    lines = text.replace("\r\n", "\n").split("\n")
+def md_to_doc(doc, text, accent, skip_title=True, no_break=(),
+              heading_shift=0, skip_quick_focus=False):
+    """Render the site's nature-notes markdown into the handbook.
+
+    Supports:
+    - skip_quick_focus=True: omits content between <!-- QUICK_FOCUS_START/END -->
+    - <!-- BM:name --> comments: attaches a Word bookmark to the next heading
+    - heading_shift=1: maps # -> H2, ## -> H3, ### -> bold subheading (for 1-3 TOC)
+    - Auto-bookmarks every embedded figure as fig_<stem> for PAGEREF links
+    """
+    src_text = text.replace("\r\n", "\n")
+    if skip_quick_focus:
+        src_text = re.sub(
+            r"<!--\s*QUICK_FOCUS_START\s*-->[\s\S]*?<!--\s*QUICK_FOCUS_END\s*-->",
+            "",
+            src_text,
+        )
+    lines = src_text.split("\n")
     i = 0
     first_h1 = True
+    first_shifted_h2 = True
+    pending_bm = None
     while i < len(lines):
         line = lines[i].rstrip()
         s = line.strip()
         if not s or re.match(r"^[-_*]{3,}$", s):
+            i += 1
+            continue
+        m_bm = re.match(r"^<!--\s*BM:([A-Za-z0-9_]+)\s*-->$", s)
+        if m_bm:
+            pending_bm = m_bm.group(1)
+            i += 1
+            continue
+        if s.startswith("<!--") and s.endswith("-->"):
             i += 1
             continue
         if s.startswith("```"):
@@ -649,15 +988,37 @@ def md_to_doc(doc, text, accent, skip_title=True, no_break=()):
                 i += 1
                 continue
             heading = _clean_hd(s[2:])
-            if heading.startswith("第") and "部分" in heading:
-                heading = "手写稿 · " + heading
-            h1(doc, heading, page_break=heading not in no_break)
+            if heading_shift >= 1:
+                hp = h2(doc, heading, page_break=(not first_shifted_h2 and heading not in no_break))
+                add_bottom_border(hp, tint(accent, 0.55), sz=6, space=3)
+                first_shifted_h2 = False
+            else:
+                if heading.startswith("第") and "部分" in heading:
+                    heading = "手写稿 · " + heading
+                hp = h1(doc, heading, page_break=heading not in no_break)
+            if pending_bm:
+                add_bookmark(hp, pending_bm)
+                pending_bm = None
         elif s.startswith("## "):
-            h2(doc, _clean_hd(s[3:]))
+            heading = _clean_hd(s[3:])
+            hp = h3(doc, heading) if heading_shift >= 1 else h2(doc, heading)
+            if pending_bm:
+                add_bookmark(hp, pending_bm)
+                pending_bm = None
         elif s.startswith("### "):
-            h3(doc, _clean_hd(s[4:]))
+            heading = _clean_hd(s[4:])
+            if heading_shift >= 1:
+                hp = p(doc, heading, size=10.0, bold=True, color=_rgb(accent), space_after=2, keep=True)
+            else:
+                hp = h3(doc, heading)
+            if pending_bm:
+                add_bookmark(hp, pending_bm)
+                pending_bm = None
         elif s.startswith("#### "):
-            h3(doc, _clean_hd(s[5:]))
+            hp = p(doc, _clean_hd(s[5:]), size=9.8, bold=True, color=INK, space_after=2, keep=True) if heading_shift >= 1 else h3(doc, _clean_hd(s[5:]))
+            if pending_bm:
+                add_bookmark(hp, pending_bm)
+                pending_bm = None
         elif s.startswith("##### "):
             p(doc, _clean_hd(s[6:]), size=10, bold=True, color=_rgb(accent))
         elif s.startswith("|") and i + 1 < len(lines) and re.match(r"^\|?\s*:?-{3,}", lines[i + 1].strip()):
@@ -670,29 +1031,40 @@ def md_to_doc(doc, text, accent, skip_title=True, no_break=()):
             table(doc, header, rows, size=8.4)
             continue
         elif s.startswith(">"):
+            # Skip top meta blockquote when heading_shift >= 1 (clean handbook has its own exam info)
+            if heading_shift >= 1 and first_shifted_h2:
+                i += 1
+                continue
             quote(doc, s.lstrip("> ").strip(), accent)
         elif re.match(r"^!\[(.*?)\]\(([^)]+)\)$", s):
             m_img = re.match(r"^!\[(.*?)\]\(([^)]+)\)$", s)
             cap, src = m_img.group(1).strip(), m_img.group(2).strip()
             root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             stem = os.path.splitext(os.path.basename(src))[0]
-            png_path = os.path.join(root_dir, ".work", "handbooks", "diagrams", stem + ".png")
+            png_dir = os.path.join(root_dir, ".work", "handbooks", "diagrams")
+            png_path = os.path.join(png_dir, stem + ".png")
             if not os.path.exists(png_path):
                 cand = os.path.join(root_dir, src.replace("/", os.sep))
                 if os.path.exists(cand) and cand.lower().endswith((".png", ".jpg", ".jpeg")):
                     png_path = cand
-            if os.path.exists(png_path):
-                par = doc.add_paragraph()
-                par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                par.paragraph_format.space_before = Pt(4)
-                par.paragraph_format.space_after = Pt(2)
-                par.paragraph_format.keep_with_next = True
-                par.add_run().add_picture(png_path, width=Cm(15.2))
-                cpar = doc.add_paragraph()
-                cpar.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                cpar.paragraph_format.space_before = Pt(0)
-                cpar.paragraph_format.space_after = Pt(5)
-                add_rich(cpar, cap, size=8.4, color=MUTED)
+                elif os.path.exists(cand) and cand.lower().endswith(".svg"):
+                    import cairosvg
+                    os.makedirs(png_dir, exist_ok=True)
+                    cairosvg.svg2png(url=cand, write_to=png_path, scale=2.2)
+            if not os.path.exists(png_path):
+                raise FileNotFoundError("Missing handbook diagram image for %s (expected %s)" % (src, png_path))
+            par = doc.add_paragraph()
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            par.paragraph_format.space_before = Pt(3)
+            par.paragraph_format.space_after = Pt(1.5)
+            par.paragraph_format.keep_with_next = True
+            par.add_run().add_picture(png_path, width=Cm(14.2))
+            add_bookmark(par, "fig_" + stem)
+            cpar = doc.add_paragraph()
+            cpar.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            cpar.paragraph_format.space_before = Pt(0)
+            cpar.paragraph_format.space_after = Pt(4)
+            add_rich(cpar, cap, size=8.4, color=MUTED)
         elif re.match(r"^[-*]\s+", s):
             indent = len(line) - len(line.lstrip())
             level = 1 if indent >= 2 else 0
