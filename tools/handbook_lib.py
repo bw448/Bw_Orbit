@@ -143,13 +143,27 @@ def keep_row_with_next(row, flag=True):
 
 
 # ---------------------------------------------------------------- fonts/styles
-def set_run_font(run, name=BODY_FONT, size=None, bold=None, color=None, italic=None):
-    run.font.name = name
-    rPr = run._element.get_or_add_rPr()
+_THEME_FONT_ATTRS = ("w:asciiTheme", "w:eastAsiaTheme", "w:hAnsiTheme", "w:cstheme")
+
+
+def _set_rfonts(rPr, name):
+    """Set explicit fonts and strip OOXML *Theme attributes that override w:eastAsia."""
     rFonts = rPr.get_or_add_rFonts()
+    for attr in _THEME_FONT_ATTRS:
+        key = qn(attr)
+        if key in rFonts.attrib:
+            del rFonts.attrib[key]
     rFonts.set(qn("w:ascii"), name)
     rFonts.set(qn("w:hAnsi"), name)
     rFonts.set(qn("w:eastAsia"), name)
+    rFonts.set(qn("w:cs"), name)
+    return rFonts
+
+
+def set_run_font(run, name=BODY_FONT, size=None, bold=None, color=None, italic=None):
+    run.font.name = name
+    rPr = run._element.get_or_add_rPr()
+    _set_rfonts(rPr, name)
     if size is not None:
         run.font.size = Pt(size)
     if bold is not None:
@@ -161,11 +175,39 @@ def set_run_font(run, name=BODY_FONT, size=None, bold=None, color=None, italic=N
 
 
 def setup_styles(doc, accent):
+    # Fix python-docx's English template defaults so Word never falls back to Japanese MS-Gothic
+    styles_el = doc.styles.element
+    dd = styles_el.find(qn("w:docDefaults"))
+    if dd is not None:
+        rpr_def = dd.find(qn("w:rPrDefault"))
+        if rpr_def is not None:
+            rpr = rpr_def.find(qn("w:rPr"))
+            if rpr is not None:
+                _set_rfonts(rpr, BODY_FONT)
+                lang = rpr.find(qn("w:lang"))
+                if lang is None:
+                    lang = OxmlElement("w:lang")
+                    rpr.append(lang)
+                lang.set(qn("w:eastAsia"), "zh-CN")
+
+    for st_el in styles_el.findall(qn("w:style")):
+        rpr = st_el.find(qn("w:rPr"))
+        if rpr is None:
+            continue
+        rf = rpr.find(qn("w:rFonts"))
+        if rf is None:
+            continue
+        ea_theme = rf.get(qn("w:eastAsiaTheme")) or rf.get(qn("w:asciiTheme")) or ""
+        if "major" in ea_theme:
+            _set_rfonts(rpr, HEAD_FONT)
+        elif "minor" in ea_theme:
+            _set_rfonts(rpr, BODY_FONT)
+
     normal = doc.styles["Normal"]
     normal.font.name = BODY_FONT
     normal.font.size = Pt(10.5)
     normal.font.color.rgb = INK
-    normal.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), BODY_FONT)
+    _set_rfonts(normal.element.get_or_add_rPr(), BODY_FONT)
     pf = normal.paragraph_format
     pf.line_spacing = 1.35
     pf.space_after = Pt(2.5)
@@ -182,7 +224,7 @@ def setup_styles(doc, accent):
         st.font.size = Pt(size)
         st.font.bold = True
         st.font.color.rgb = color
-        st.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), HEAD_FONT)
+        _set_rfonts(st.element.get_or_add_rPr(), HEAD_FONT)
         st.paragraph_format.space_before = Pt(before)
         st.paragraph_format.space_after = Pt(after)
         st.paragraph_format.keep_with_next = True
@@ -192,7 +234,7 @@ def setup_styles(doc, accent):
         st = doc.styles[name]
         st.font.name = BODY_FONT
         st.font.size = Pt(10)
-        st.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), BODY_FONT)
+        _set_rfonts(st.element.get_or_add_rPr(), BODY_FONT)
         st.paragraph_format.space_after = Pt(1.5)
         st.paragraph_format.line_spacing = 1.28
 
@@ -353,7 +395,7 @@ def setup_toc_styles(doc):
         st.font.size = Pt(fsize)
         st.font.bold = fbold
         st.font.color.rgb = fcol
-        st.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), fname)
+        _set_rfonts(st.element.get_or_add_rPr(), fname)
         pf = st.paragraph_format
         pf.left_indent = Cm(indent_cm)
         pf.space_before = Pt(sb)

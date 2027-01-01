@@ -50,11 +50,24 @@ ACCENT = RGBColor(0x00, 0x71, 0xE3)
 
 
 # ---------- docx helpers ----------
+_THEME_FONT_ATTRS = ("w:asciiTheme", "w:eastAsiaTheme", "w:hAnsiTheme", "w:cstheme")
+
+
+def _set_rfonts(rPr, name="微软雅黑"):
+    rFonts = rPr.get_or_add_rFonts()
+    for attr in _THEME_FONT_ATTRS:
+        key = qn(attr)
+        if key in rFonts.attrib:
+            del rFonts.attrib[key]
+    rFonts.set(qn("w:ascii"), name)
+    rFonts.set(qn("w:hAnsi"), name)
+    rFonts.set(qn("w:eastAsia"), name)
+    rFonts.set(qn("w:cs"), name)
+
+
 def cjk(run, name="微软雅黑"):
     run.font.name = name
-    rPr = run._element.get_or_add_rPr()
-    rFonts = rPr.get_or_add_rFonts()
-    rFonts.set(qn("w:eastAsia"), name)
+    _set_rfonts(run._element.get_or_add_rPr(), name)
 
 
 def new_doc(title, subtitle):
@@ -65,11 +78,31 @@ def new_doc(title, subtitle):
     sec.left_margin = Cm(2.4)
     sec.right_margin = Cm(2.4)
 
+    styles_el = doc.styles.element
+    dd = styles_el.find(qn("w:docDefaults"))
+    if dd is not None:
+        rpr_def = dd.find(qn("w:rPrDefault"))
+        if rpr_def is not None:
+            rpr = rpr_def.find(qn("w:rPr"))
+            if rpr is not None:
+                _set_rfonts(rpr, "微软雅黑")
+                lang = rpr.find(qn("w:lang"))
+                if lang is None:
+                    lang = OxmlElement("w:lang")
+                    rpr.append(lang)
+                lang.set(qn("w:eastAsia"), "zh-CN")
+    for st_el in styles_el.findall(qn("w:style")):
+        rpr = st_el.find(qn("w:rPr"))
+        if rpr is not None and rpr.find(qn("w:rFonts")) is not None:
+            rf = rpr.find(qn("w:rFonts"))
+            if any(qn(a) in rf.attrib for a in _THEME_FONT_ATTRS):
+                _set_rfonts(rpr, "微软雅黑")
+
     normal = doc.styles["Normal"]
-    normal.font.name = "Microsoft YaHei"
+    normal.font.name = "微软雅黑"
     normal.font.size = Pt(10.5)
     normal.font.color.rgb = INK
-    normal.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "微软雅黑")
+    _set_rfonts(normal.element.get_or_add_rPr(), "微软雅黑")
     normal.paragraph_format.line_spacing = 1.45
     normal.paragraph_format.space_after = Pt(4)
 
