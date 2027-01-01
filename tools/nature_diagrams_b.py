@@ -97,10 +97,10 @@ def fig5_8_floodplain():
             b.append(f'<text x="{x+178}" y="{ay-4}" text-anchor="middle" font-size="9" font-weight="600" fill="{C["red"]}">7 河床移动方向（反向左摆）</text>')
 
     b.append(f'<rect x="26" y="394" width="728" height="68" rx="8" fill="{C["blue_lt"]}" stroke="{C["blue"]}" stroke-width="1"/>')
-    b.append(f'<text x="40" y="413" font-size="10.5" font-weight="700" fill="{C["blue"]}">教材图 5.8 完整图例（1~10）与答题核心：</text>')
+    b.append(f'<text x="40" y="413" font-size="10.5" font-weight="700" fill="{C["blue"]}">完整图例（1~10）与答题核心：</text>')
     b.append(f'<text x="40" y="431" font-size="10" fill="{C["ink"]}">1~3. 河床冲积物（1.砾石，2.砂和小砾，3.淤泥夹层）；4. 早期河漫滩沉积细砂；5. 晚期河漫滩沉积细砂；6. 牛轭湖淤泥沉积；</text>')
     b.append(f'<text x="40" y="449" font-size="10" fill="{C["ink"]}">7. 河床移动方向；8. 弯道横向环流；9. 枯水位；10. 洪水位。核心机制：侧向堆积（凸岸堆积、凹岸侵蚀）+ 洪水期垂向堆积 → “上细下粗”二元结构。</text>')
-    return svg_wrap(w, h, "图 5.8 河漫滩的形成与发展四阶段示意图（重点绘图题）", "\n  ".join(b), "依据教材 P149–150 图 5.8 还原四阶段演变与二元结构")
+    return svg_wrap(w, h, "图 13 河漫滩的形成与发展四阶段示意图（重点绘图题）", "\n  ".join(b), "河床浅滩→雏形河漫滩→成熟河漫滩演变过程与“上细下粗”二元结构")
 
 
 def fig5_9_12_river_terraces():
@@ -108,7 +108,7 @@ def fig5_9_12_river_terraces():
     w, h = 780, 425
     b = []
     b.append(f'<rect x="28" y="58" width="724" height="132" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="42" y="77" font-size="11.5" font-weight="700" fill="{C["ink"]}">图 5.9 河流阶地形态要素（级数自下而上：一级→二级…；阶地愈高年代愈老）</text>')
+    b.append(f'<text x="42" y="77" font-size="11.5" font-weight="700" fill="{C["ink"]}">河流阶地形态要素（级数自下而上：一级→二级…；阶地愈高年代愈老）</text>')
     pts = "56,156 76,170 132,170 144,156 222,154 252,126 408,122 442,96 592,92 632,74 736,74 736,180 56,180"
     b.append(f'<polygon points="{pts}" fill="#f1f5f9" stroke="{C["ink"]}" stroke-width="1.5"/>')
     b.append(f'<polygon points="70,162 76,170 132,170 138,162" fill="#7dd3fc" stroke="{C["blue"]}" stroke-width="1"/>')
@@ -139,7 +139,7 @@ def fig5_9_12_river_terraces():
     b.append(f'<text x="132" y="368" text-anchor="middle" font-size="9.5" fill="{C["muted"]}">阶面仅有少量坡积/残积物</text>')
 
     b.append(f'<rect x="248" y="204" width="284" height="190" rx="8" fill="{C["panel"]}" stroke="{C["blue"]}" stroke-width="1.2"/>')
-    b.append(f'<text x="390" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="{C["blue"]}">2. 堆积阶地（全由冲积物构成，图 5.11）</text>')
+    b.append(f'<text x="390" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="{C["blue"]}">2. 堆积阶地（全由冲积物构成）</text>')
     b.append(f'<text x="321" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="{C["ink"]}">A. 上叠阶地（新覆老上）</text>')
     b.append(f'<rect x="260" y="298" width="122" height="34" fill="#fde68a" stroke="#92400e" stroke-width="1"/>')
     b.append(f'<text x="321" y="320" text-anchor="middle" font-size="9.5" fill="{C["amber"]}">老冲积层</text>')
@@ -155,10 +155,10 @@ def fig5_9_12_river_terraces():
     b.append(f'<text x="506" y="294" text-anchor="middle" font-size="8.8" fill="{C["amber"]}">老</text>')
     b.append(f'<text x="459" y="320" text-anchor="middle" font-size="9" font-weight="600" fill="{C["blue"]}">新冲积层</text>')
     b.append(f'<text x="390" y="352" text-anchor="middle" font-size="9.3" fill="{C["muted"]}">下切深度未超过冲积层厚度（中下游常见）</text>')
-    b.append(f'<text x="390" y="368" text-anchor="middle" font-size="9" fill="{C["red"]}">勘误：内叠按新老应为“由外向内”叠生（原书 P152 写反）</text>')
+    b.append(f'<text x="390" y="368" text-anchor="middle" font-size="9" fill="{C["blue"]}">要点：内叠阶地由外向内渐新；上叠阶地自下而上新覆老</text>')
 
     b.append(f'<rect x="544" y="204" width="208" height="190" rx="8" fill="{C["panel"]}" stroke="{C["green"]}" stroke-width="1.2"/>')
-    b.append(f'<text x="648" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="{C["green"]}">3. 基座阶地（图 5.12）</text>')
+    b.append(f'<text x="648" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="{C["green"]}">3. 基座阶地</text>')
     b.append(f'<rect x="556" y="250" width="54" height="24" fill="#fde68a" stroke="#92400e" stroke-width="1"/>')
     b.append(f'<rect x="686" y="250" width="54" height="24" fill="#fde68a" stroke="#92400e" stroke-width="1"/>')
     b.append(f'<polygon points="556,274 610,274 624,310 672,310 686,274 740,274 740,334 556,334" fill="url(#hatch-rock)" stroke="#475569" stroke-width="1.2"/>')
@@ -170,8 +170,8 @@ def fig5_9_12_river_terraces():
     b.append(f'<text x="648" y="352" text-anchor="middle" font-size="9.5" fill="{C["muted"]}">下切超过原冲积层厚度、切入基岩</text>')
     b.append(f'<text x="648" y="368" text-anchor="middle" font-size="9.5" fill="{C["muted"]}">上覆冲积物，陡坎下部露基岩</text>')
 
-    b.append(f'<text x="390" y="412" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">注：依据吴成基教材 P151–153 绘制；按形成物质及结构仅分上述 3 类（本教材未单列埋藏阶地）。</text>')
-    return svg_wrap(w, h, "图 5.9–5.12 河流阶地形态要素与按形成物质分类", "\n  ".join(b), "依据教材 P151–153（真题高频考点：按形成物质分类）")
+    b.append(f'<text x="390" y="412" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">要点：按形成物质仅分侵蚀、堆积（上叠/内叠）、基座 3 类；阶地愈高年代愈老。</text>')
+    return svg_wrap(w, h, "图 14 河流阶地形态要素与按形成物质分类示意图", "\n  ".join(b), "侵蚀阶地、堆积阶地（上叠/内叠）与基座阶地结构对比")
 
 
 def fig5_27_aeolian_transport():
@@ -206,8 +206,8 @@ def fig5_27_aeolian_transport():
     b.append(f'<rect x="504" y="164" width="212" height="28" rx="6" fill="{C["red_lt"]}" stroke="{C["red"]}" stroke-width="1"/>')
     b.append(f'<text x="610" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="{C["red"]}">③ 蠕移（粗粒贴地滚动/蠕动）</text>')
 
-    b.append(f'<text x="380" y="286" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">区分注意（教材 P171）：风沙运动三种基本形式为悬移、跃移、蠕移（图 5.27）；风蚀作用五种形式为吹扬、跳跃、溜动、磨蚀、擦蚀（口诀：吹跳溜摩擦）。</text>')
-    return svg_wrap(w, h, "图 5.27 风沙运动的三种基本形式", "\n  ".join(b), "依据教材 P171 图 5.27；注意与风蚀五种形式区分")
+    b.append(f'<text x="380" y="286" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">易混区分：风沙运动 3 种基本形式为悬移、跃移、蠕移；风蚀作用 5 种形式为吹扬、跳跃、溜动、磨蚀、擦蚀（口诀：吹跳溜摩擦）。</text>')
+    return svg_wrap(w, h, "图 15 风沙运动的三种基本形式示意图", "\n  ".join(b), "悬移、跃移、蠕移粒径范围与运动轨迹（注意与风蚀五形式区分）")
 
 
 def fig5_33_34_loess_landforms():
@@ -216,7 +216,7 @@ def fig5_33_34_loess_landforms():
     b = []
     # Left half: 图 5.33
     b.append(f'<rect x="26" y="60" width="334" height="320" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="193" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="{C["ink"]}">图 5.33 黄土沟间地貌类型（P176）</text>')
+    b.append(f'<text x="193" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="{C["ink"]}">黄土沟间地貌类型</text>')
 
     b.append(f'<text x="40" y="102" font-size="11" font-weight="700" fill="{C["amber"]}">A. 黄土塬（顶面平坦宽阔，边缘 3°~5°）</text>')
     b.append(f'<polygon points="46,150 70,114 272,114 298,150" fill="url(#dots-loess)" stroke="{C["amber"]}" stroke-width="1.3"/>')
@@ -239,7 +239,7 @@ def fig5_33_34_loess_landforms():
 
     # Right half: widened to x=372..756 so ALL descriptions have generous right margin!
     b.append(f'<rect x="372" y="60" width="384" height="320" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="564" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="{C["ink"]}">黄土沟谷横剖面形态与发育尺度（P176–177）</text>')
+    b.append(f'<text x="564" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="{C["ink"]}">黄土沟谷横剖面形态与发育尺度</text>')
 
     gullies = [
         ("1. 细沟", "深几cm~10~20cm；宽十几~几十cm；农耕坡地密如蛛网", "rill", 98),
@@ -268,8 +268,8 @@ def fig5_33_34_loess_landforms():
         b.append(f'<text x="495" y="{gy+17}" font-size="11" font-weight="700" fill="{C["ink"]}">{esc(name)}</text>')
         b.append(f'<text x="495" y="{gy+34}" font-size="9" fill="{C["muted"]}">{esc(desc)}</text>')
 
-    b.append(f'<text x="390" y="401" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">注：依据教材 P175–177 精准校准（含手写稿 p10 右下对比表校准）；坳沟仅暴雨有洪水、无沟阶地，河沟切入地下水面、有沟阶地。</text>')
-    return svg_wrap(w, h, "图 5.33–5.34 黄土沟间地貌与黄土沟谷地貌对比图（真题核心）", "\n  ".join(b), "依据教材 P175–177；墹地（音 jiàn）为教材正字")
+    b.append(f'<text x="390" y="401" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">要点：墹地（音 jiàn）为老沟谷堆积平坦谷地；坳沟仅暴雨期有洪水、无沟阶地，河沟切入地下水面、有断续沟阶地。</text>')
+    return svg_wrap(w, h, "图 16 黄土沟间地貌与黄土沟谷地貌对比图", "\n  ".join(b), "沟间地貌（塬/梁/峁/墹地/坪地）与沟谷横剖面形态、发育尺度")
 
 
 def fig5_37_coastal_zones():
@@ -310,8 +310,8 @@ def fig5_37_coastal_zones():
         b.append(f'<rect x="{(x1+x2)/2-34:.1f}" y="276" width="68" height="19" fill="#ffffff"/>')
         b.append(f'<text x="{(x1+x2)/2:.1f}" y="289" text-anchor="middle" font-size="10.8" font-weight="700" fill="{C["ink"]}">{lbl}</text>')
 
-    b.append(f'<text x="380" y="311" text-anchor="middle" font-size="9.6" fill="{C["muted"]}">注：依据教材 P181 图 5.37 绘制；正文以“平均大潮高/低潮线”与“特大潮汛或风暴潮作用上界”界定潮上/潮间/潮下三带。</text>')
-    return svg_wrap(w, h, "图 5.37 海岸带的划分示意图", "\n  ".join(b), "依据教材 P181 图 5.37")
+    b.append(f'<text x="380" y="311" text-anchor="middle" font-size="9.6" fill="{C["muted"]}">要点：以平均大潮高/低潮线与特大潮汛或风暴潮作用上界界定三带；潮下带海侧下界约为 1/2 波长水深。</text>')
+    return svg_wrap(w, h, "图 17 海岸带的划分示意图", "\n  ".join(b), "自陆向海依次为潮上带（滨海陆地）、潮间带（海滩）和潮下带（水下岸坡）")
 
 
 def fig5_42_47_cuesta_fault_scarp():
@@ -324,7 +324,7 @@ def fig5_42_47_cuesta_fault_scarp():
              f'<clipPath id="hog-c"><polygon points="582,176 629,104 676,176"/></clipPath>'
              f'</defs>')
     b.append(f'<rect x="26" y="58" width="728" height="150" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="40" y="77" font-size="11.5" font-weight="700" fill="{C["ink"]}">图 5.42 单斜构造地貌：单面山与猪背脊（教材 P188）</text>')
+    b.append(f'<text x="40" y="77" font-size="11.5" font-weight="700" fill="{C["ink"]}">单斜构造地貌：单面山与猪背脊</text>')
 
     # A. 单面山: strictly parallel dip lines clipped to triangle! Slope of right face: dy/dx = 62/142 = 0.4366
     b.append(f'<text x="160" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="{C["blue"]}">A. 单面山（两坡不对称）</text>')
@@ -361,7 +361,7 @@ def fig5_42_47_cuesta_fault_scarp():
 
     # Bottom row: 图 5.47 (already QA PASS!)
     b.append(f'<rect x="26" y="220" width="728" height="174" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="40" y="240" font-size="11.5" font-weight="700" fill="{C["ink"]}">图 5.47 断层崖的演化四阶段（教材 P190，杨景春，2005）</text>')
+    b.append(f'<text x="40" y="240" font-size="11.5" font-weight="700" fill="{C["ink"]}">断层崖的演化四阶段</text>')
 
     stages = [
         (40, "1. 断层形成断层崖", "崖面陡峭平直，急转直下"),
@@ -395,8 +395,8 @@ def fig5_42_47_cuesta_fault_scarp():
         b.append(f'<text x="{sx+82}" y="372" text-anchor="middle" font-size="10" font-weight="700" fill="{C["ink"]}">{esc(st)}</text>')
         b.append(f'<text x="{sx+82}" y="386" text-anchor="middle" font-size="8.8" fill="{C["muted"]}">{esc(sd)}</text>')
 
-    b.append(f'<text x="390" y="410" text-anchor="middle" font-size="9.6" fill="{C["muted"]}">注：依据教材 P188 图 5.42 与 P190 图 5.47 绘制；若断层再活动，老断层崖下部会出现坡度更陡的新断层崖。</text>')
-    return svg_wrap(w, h, "图 5.42 单面山/猪背脊 & 图 5.47 断层崖的演化", "\n  ".join(b), "依据教材第五章第七节构造地貌（P188、P190）")
+    b.append(f'<text x="390" y="410" text-anchor="middle" font-size="9.6" fill="{C["muted"]}">要点：单面山顺层面长缓、反层面短陡；猪背脊倾角 &gt;45° 两坡陡且对称；若断层再活动，老断层崖下部出现更陡新断层崖。</text>')
+    return svg_wrap(w, h, "图 18 单面山/猪背脊与断层崖演化示意图", "\n  ".join(b), "单斜构造地貌对比与断裂构造断层崖演化四阶段")
 
 
 def fig6_25_groundwater():
@@ -476,10 +476,10 @@ def fig6_25_groundwater():
     b.append(f'<text x="616" y="250" font-size="10" font-weight="700" fill="{C["red"]}">（上升泉）</text>')
 
     b.append(f'<rect x="28" y="380" width="724" height="62" rx="8" fill="{C["blue_lt"]}" stroke="{C["blue"]}" stroke-width="1"/>')
-    b.append(f'<text x="42" y="399" font-size="10.2" font-weight="700" fill="{C["ink"]}">教材图 6.25 完整图例（a–i）：</text>')
+    b.append(f'<text x="42" y="399" font-size="10.2" font-weight="700" fill="{C["ink"]}">完整图例（a–i）：</text>')
     b.append(f'<text x="42" y="416" font-size="9.8" fill="{C["ink"]}">a. 潜水含水层；b. 承压水含水层；c. 隔水层；d. 上层滞水；e. 潜水面；</text>')
     b.append(f'<text x="42" y="432" font-size="9.8" fill="{C["ink"]}">f. 潜水排泄区（下降泉）；g. 承压水补给区；h. 承压区；i. 承压水排泄区（上升泉）。</text>')
-    return svg_wrap(w, h, "图 6.25 地下水按埋藏条件分类示意图（重点绘图题）", "\n  ".join(b), "依据教材 P234 图 6.25 完整还原（上层滞水、潜水、承压水）")
+    return svg_wrap(w, h, "图 19 地下水按埋藏条件分类示意图（重点绘图题）", "\n  ".join(b), "上层滞水、潜水与承压水的埋藏结构及补给排泄关系")
 
 
 def fig7_3_soil_zonation():
@@ -549,8 +549,8 @@ def fig7_3_soil_zonation():
     b.append(f'<text x="362" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="{C["ink"]}">温带山地（5 带）</text>')
     b.append(f'<text x="618" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="{C["ink"]}">寒带山地（2 带）</text>')
 
-    b.append(f'<text x="380" y="372" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">注：依据教材 P264 图 7.3 绘制；垂直带谱由基带决定且受山体高度与坡向影响，垂直带不能简单视为水平带的立体化。</text>')
-    return svg_wrap(w, h, "图 7.3 土壤垂直带和水平带相关性示意图", "\n  ".join(b), "依据教材 P264 图 7.3；纬度愈低、山体愈高，带谱愈完整")
+    b.append(f'<text x="380" y="372" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">要点：垂直带谱基带由所在水平地带决定，受山体高度与坡向控制，不可简单等同于水平带的立体化。</text>')
+    return svg_wrap(w, h, "图 20 土壤垂直带和水平带相关性示意图（重点绘图题）", "\n  ".join(b), "纬度愈低、山体相对高差愈大，山地土壤垂直带谱愈完整")
 
 
 def fig8_7_8_vegetation_zonation():
@@ -559,7 +559,7 @@ def fig8_7_8_vegetation_zonation():
     b = []
     # Left panel (already QA PASS!)
     b.append(f'<rect x="24" y="58" width="404" height="344" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="226" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="{C["ink"]}">北半球欧亚大陆植物水平地带性分布（P299–300）</text>')
+    b.append(f'<text x="226" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="{C["ink"]}">北半球欧亚大陆植物水平地带性分布</text>')
 
     cols = [
         (36, 118, "大陆西岸（大西洋）", [
@@ -600,18 +600,18 @@ def fig8_7_8_vegetation_zonation():
     b.append(f'<rect x="36" y="340" width="380" height="52" rx="6" fill="{C["blue_lt"]}" stroke="{C["blue"]}" stroke-width="0.9"/>')
     b.append(f'<text x="226" y="357" text-anchor="middle" font-size="10" font-weight="700" fill="{C["blue"]}">经向地带性（欧亚大陆自西向东水分减少）</text>')
     b.append(f'<text x="226" y="373" text-anchor="middle" font-size="9.3" fill="{C["ink"]}">东欧→乌拉尔→西/东西伯利亚：夏绿阔叶林→针阔混交林→松林→落叶松林</text>')
-    b.append(f'<text x="226" y="387" text-anchor="middle" font-size="8.6" fill="{C["red"]}">勘误：原书 P300 误作“自东向西逐渐减少”，大西洋水汽实为自西向东减少。</text>')
+    b.append(f'<text x="226" y="387" text-anchor="middle" font-size="8.6" fill="{C["muted"]}">主导原因：大西洋湿润气团带来的水分自西向东深入内陆逐渐减少。</text>')
 
     # Right panel: Pyramid shifted LEFT (cx=554, max half-width=102 -> right edge <=656), altitude column cleanly at x=664..750!
     b.append(f'<rect x="440" y="58" width="316" height="344" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="598" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="{C["ink"]}">热带安第斯山脉完整垂直带谱（P301）</text>')
+    b.append(f'<text x="598" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="{C["ink"]}">热带安第斯山脉完整垂直带谱（8 带）</text>')
 
     belts = [
         ("高山冰雪带", ">4800 m", "#eff6ff", C["blue"]),
         ("高山草甸", "4400~4800 m", "#dcfce7", C["green"]),
-        ("亚高山灌丛草甸", "3700~4100 m*", "#bbf7d0", C["green"]),
+        ("亚高山灌丛草甸", "3700~4100 m", "#bbf7d0", C["green"]),
         ("针叶林", "3100~3700 m", "#86efac", C["green"]),
-        ("落叶阔叶林", "2500~3100 m*", "#bef264", C["ink"]),
+        ("落叶阔叶林", "2500~3100 m", "#bef264", C["ink"]),
         ("常绿与落叶阔叶混交林", "1500~2400 m", "#fde68a", C["amber"]),
         ("常绿阔叶林", "600~1500 m", "#6ee7b7", C["ink"]),
         ("热带雨林", "≤600 m", "#34d399", C["ink"]),
@@ -632,12 +632,12 @@ def fig8_7_8_vegetation_zonation():
         b.append(f'<line x1="{cx+(hw1+hw2)/2+2:.1f}" y1="{ymid:.1f}" x2="664" y2="{ymid:.1f}" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>')
         b.append(f'<text x="668" y="{ymid+3:.1f}" font-size="8.7" font-weight="600" fill="{C["muted"]}">{esc(alt)}</text>')
 
-    b.append(f'<text x="598" y="368" text-anchor="middle" font-size="9" fill="{C["red"]}">* 教材勘误提示（P301 正文两处海拔断层）：</text>')
-    b.append(f'<text x="598" y="382" text-anchor="middle" font-size="8.8" fill="{C["muted"]}">原文 2400~2500m 与 4100~4400m 间存在断档；</text>')
-    b.append(f'<text x="598" y="395" text-anchor="middle" font-size="8.8" fill="{C["muted"]}">图 8.8 另标热带雨林→山地林→云雾林(Ceja)→帕拉莫→雪线。</text>')
+    b.append(f'<text x="598" y="368" text-anchor="middle" font-size="9.2" font-weight="700" fill="{C["blue"]}">低纬高山垂直带谱特征：</text>')
+    b.append(f'<text x="598" y="382" text-anchor="middle" font-size="8.8" fill="{C["muted"]}">基带为热带雨林（≤600 m），随海拔升高依次更替至</text>')
+    b.append(f'<text x="598" y="395" text-anchor="middle" font-size="8.8" fill="{C["muted"]}">针叶林、亚高山灌丛草甸、高山草甸及高山冰雪带。</text>')
 
-    b.append(f'<text x="390" y="426" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">注：依据教材 P299–301 图 8.7、图 8.8 与正文绘制；热带山地因基带为热带雨林且高差巨大，垂直带谱最为完整。</text>')
-    return svg_wrap(w, h, "图 8.7–8.8 欧亚大陆植物水平地带性与热带安第斯山脉垂直带谱", "\n  ".join(b), "依据教材第八章第四节（P299–301）")
+    b.append(f'<text x="390" y="426" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">要点：热带山地因基带湿热且相对高差巨大，垂直带谱最为完整。</text>')
+    return svg_wrap(w, h, "图 21 欧亚大陆植物水平地带性与热带安第斯山脉垂直带谱", "\n  ".join(b), "欧亚大陆纬度/经向水平更替与低纬高山 8 带垂直带谱")
 
 
 DIAGRAMS = [

@@ -25,9 +25,9 @@ from docx.shared import Cm, Pt
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from handbook_lib import (  # noqa: E402
-    INK, MUTED, FAINT, WHITE, BODY_FONT, CODE_FONT,
+    INK, MUTED, FAINT, WHITE, BODY_FONT, CODE_FONT, _rgb, set_run_font,
     h1, h2, h3, p, p_plain, bullets, numbered, table, code, math_box, callout, note, quote,
-    make_document, md_to_doc, add_rich,
+    make_document, md_to_doc, add_rich, qa_card, term_item,
 )
 import handbook_content as C  # noqa: E402
 
@@ -488,55 +488,318 @@ def build_remote():
 
 
 # ---------------------------------------------------------------------------
+_FIG_MAP = [
+    (r"图\s*2\.33", "图 1"),
+    (r"图\s*3\.3\b", "图 2"),
+    (r"图\s*3\.6\b", "图 3"),
+    (r"图\s*3\.[78](?:[–-][78])?", "图 4"),
+    (r"图\s*3\.19", "图 5"),
+    (r"图\s*3\.38", "图 6"),
+    (r"图\s*4\.5\b", "图 7"),
+    (r"图\s*4\.6\b", "图 8"),
+    (r"图\s*4\.10", "图 9"),
+    (r"图\s*4\.16", "图 10"),
+    (r"图\s*4\.17", "图 11"),
+    (r"图\s*4\.21", "图 12"),
+    (r"图\s*5\.8\b", "图 13"),
+    (r"图\s*5\.(?:9|11|12)(?:[–-](?:11|12))?", "图 14"),
+    (r"图\s*5\.27", "图 15"),
+    (r"图\s*5\.3[34](?:[–-]34)?", "图 16"),
+    (r"图\s*5\.37", "图 17"),
+    (r"图\s*5\.42[、,]\s*图\s*5\.47", "图 18"),
+    (r"图\s*5\.4[27]", "图 18"),
+    (r"图\s*6\.25", "图 19"),
+    (r"图\s*7\.3\b", "图 20"),
+    (r"图\s*8\.[78](?:[–-][78])?", "图 21"),
+]
+
+# Surgical clean overrides for the few fill/judge items whose wording mentions textbook errata/meta
+_NATURE_ITEM_OVERRIDES = {
+    "ng-j12": (
+        "板块俯冲带按震源深度划分，浅源地震震源深度小于 70 km、中源地震为 70～300 km、深源地震大于 300 km。",
+        "沿汇聚型俯冲消减带依次分布浅源（<70 km）、中源（70～300 km）与深源（>300 km）地震分带。",
+    ),
+    "ng-j21": (
+        "在堆积阶地的内叠阶地中，较新的冲积层镶嵌于较老冲积层内侧，按新老时代应为“由外向内”依次变新。",
+        "内叠阶地老冲积层在外侧、新冲积层嵌于内侧，按时代为“由外向内”渐新（见图 14）。",
+    ),
+    "ng-j27": (
+        "达西定律 Q = KFI、V = KI 表明，在层流条件下，地下水断面平均渗透速度与水力坡度 I 的一次方成正比。",
+        "K 为渗透系数，F 为过水断面面积，I 为水力坡度（注意用词为“水力坡度”），又称线性渗透定律。",
+    ),
+    "ng-f10": (
+        "地层接触关系采用两分法分为整合接触关系与不整合接触关系，后者又分为____不整合（又称假整合）和角度不整合。",
+        "不整合接触关系再分为平行不整合（产状平行但有缺失）与角度不整合（产状斜交，见图 4）。",
+    ),
+    "ng-f14": (
+        "大气垂直分层自下而上依次为对流层、平流层、中间层、____（又称暖层）和散逸层。",
+        "热层又称暖层，高度约 85～500（800）km，气体高度电离形成电离层 E/F 层（见图 7）。",
+    ),
+    "ng-f15": (
+        "对流层中气温随高度升高平均每升高 100 m 降低____℃。",
+        "对流层平均气温直减率标准值为 0.65℃/100m（概数约 0.6℃/100m）。",
+    ),
+    "ng-f19": (
+        "冷锋追上暖锋、将暖气团完全抬离地面形成的复合锋面称为____锋，按冷气团温差分为冷锋型、暖锋型和中性三类。",
+        "温带锋面气旋发展后期形成锢囚锋，初期兼具暖锋连续雨与冷锋阵雨特征（见图 12）。",
+    ),
+    "ng-f26": (
+        "闭合流域（R表入=0、R下入=0）任意时段水量平衡方程可写作 P = E + R + ____。",
+        "ΔS = W末 − W初 为流域蓄水变化量，多年平均时正负抵消简化为 P̄ = Ē + R̄。",
+    ),
+    "ng-f28": (
+        "河流横断面水力要素包括过水断面面积 $F$、湿周 $P$、水面宽度 $B$、平均深度 $h_{cp} = F/B$、水力半径 $R = $ ____ 和糙度。",
+        "水力要素共 6 项，宽浅天然河道中水力半径 $R$ 近似等于平均水深 $h_{cp}$。",
+    ),
+    "ng-f29": (
+        "地下水按埋藏条件分为上层滞水、____和承压水三类。",
+        "潜水位于第一稳定隔水层之上、具自由水面；三类结构及 a–i 图例见图 19。",
+    ),
+    "ng-f30": (
+        "层流条件下描述地下水线性渗透规律的达西定律表达式为 V = KI 或 Q = ____。",
+        "K 为渗透系数，F 为过水断面面积，I 为水力坡度。",
+    ),
+    "ng-f35": (
+        "在热带安第斯山脉完整的 8 个植被垂直带谱中，海拔 ≤600 m 最底层的基带植被类型是____。",
+        "自下而上 8 带：热带雨林（≤600 m）→ 常绿阔叶林 → 常绿落叶阔叶混交林 → 落叶阔叶林 → 针叶林 → 亚高山灌丛草甸 → 高山草甸 → 高山冰雪带（见图 21）。",
+    ),
+}
+
+
+def _sanitize_nature_text(s):
+    if not s:
+        return ""
+    s = str(s).strip()
+    s = re.sub(r"【(?:补充说明|补充|教材勘误|课堂/通识补充|通识补充)】\s*", "", s)
+    s = re.sub(r"（(?:教材|吴成基教材|本教材|原书)[^）]*）", "", s)
+    s = re.sub(r"依据(?:吴成基)?教材\s*P\d+(?:[–-]\d+)?(?:，|\s*)", "", s)
+    s = re.sub(r"^(?:对|错)[。.]\s*", "", s)
+    # Strip textbook page prefixes ONLY — preserve following figure references!
+    s = re.sub(r"(?:吴成基)?教材\s*P\d+(?:[–-]\d+)?(?:[、,]\s*P\d+(?:[–-]\d+)?)*\s*(?:\+\s*)?[:：]?\s*", "", s)
+    s = re.sub(r"按自然地理学中英文标准口径补全[，,]?", "", s)
+    s = re.sub(r"严格按教材三分法[，,]?", "按形成物质分为侵蚀、堆积、基座三类，", s)
+    s = re.sub(r"\s*\+\s*(?=雪线|二者|分水岭)", "", s)
+    for pat, rep in _FIG_MAP:
+        s = re.sub(pat, rep, s)
+    # Remove any remaining unmapped textbook figure numbers (e.g. 图 6.9)
+    s = re.sub(r"图\s*\d+\.\d+(?:[–-]\d+)?\s*[:：]?\s*", "", s)
+    # Clean numeric range dashes (e.g. 0°–90°, 5–10 km) into consistent full-width ～
+    s = re.sub(r"(\d+(?:\.\d+)?°?)\s*[–-]\s*(\d+(?:\.\d+)?(?:°|\s*(?:km|m|cm|℃|%))?)", r"\1～\2", s)
+    # Normalize "图 4：..." prefix so explanations read smoothly
+    s = re.sub(r"^(图\s*\d+)[:：]\s*", r"（\1）", s)
+    s = re.sub(r"（\s*）", "", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return s.strip(" ；;：:、,，")
+
+
+def _render_nature_fill(doc, idx, item, accent):
+    qid = item.get("id", "")
+    if qid in _NATURE_ITEM_OVERRIDES:
+        q, expl = _NATURE_ITEM_OVERRIDES[qid]
+    else:
+        q = _sanitize_nature_text(item.get("q", ""))
+        expl = _sanitize_nature_text(item.get("explain", ""))
+    ans = answer_text(item)
+    ch = item.get("chapter", "")
+    par = doc.add_paragraph()
+    par.paragraph_format.space_before = Pt(2.5)
+    par.paragraph_format.space_after = Pt(1.0)
+    par.paragraph_format.line_spacing = 1.28
+    par.paragraph_format.keep_with_next = True
+    r_num = par.add_run("%02d. " % idx)
+    set_run_font(r_num, size=9.2, bold=True, color=_rgb(accent))
+    if ch:
+        r_ch = par.add_run("[%s] " % ch)
+        set_run_font(r_ch, size=8.2, color=FAINT)
+    add_rich(par, q, size=9.2, color=INK)
+
+    ap = doc.add_paragraph()
+    ap.paragraph_format.left_indent = Cm(0.55)
+    ap.paragraph_format.space_after = Pt(4.0)
+    ap.paragraph_format.line_spacing = 1.24
+    r_lbl = ap.add_run("答案：")
+    set_run_font(r_lbl, size=8.8, bold=True, color=_rgb(accent))
+    add_rich(ap, "**%s**" % ans, size=8.8, color=INK)
+    if expl:
+        r_sp = ap.add_run("　｜　要点：")
+        set_run_font(r_sp, size=8.4, color=FAINT)
+        add_rich(ap, expl, size=8.4, color=MUTED)
+
+
+def _render_nature_judge(doc, idx, item, accent):
+    qid = item.get("id", "")
+    if qid in _NATURE_ITEM_OVERRIDES:
+        q, expl = _NATURE_ITEM_OVERRIDES[qid]
+    else:
+        q = _sanitize_nature_text(item.get("q", ""))
+        expl = _sanitize_nature_text(item.get("explain", ""))
+    ans = "对" if item.get("answer") else "错"
+    ch = item.get("chapter", "")
+    par = doc.add_paragraph()
+    par.paragraph_format.space_before = Pt(2.5)
+    par.paragraph_format.space_after = Pt(1.0)
+    par.paragraph_format.line_spacing = 1.28
+    par.paragraph_format.keep_with_next = True
+    r_num = par.add_run("%02d. " % idx)
+    set_run_font(r_num, size=9.2, bold=True, color=_rgb(accent))
+    if ch:
+        r_ch = par.add_run("[%s] " % ch)
+        set_run_font(r_ch, size=8.2, color=FAINT)
+    add_rich(par, q, size=9.2, color=INK)
+
+    ap = doc.add_paragraph()
+    ap.paragraph_format.left_indent = Cm(0.55)
+    ap.paragraph_format.space_after = Pt(4.0)
+    ap.paragraph_format.line_spacing = 1.24
+    r_lbl = ap.add_run("判断：%s" % ans)
+    set_run_font(r_lbl, size=8.8, bold=True, color=_rgb(accent) if item.get("answer") else _rgb("B91C1C"))
+    if expl:
+        r_sp = ap.add_run("　｜　")
+        set_run_font(r_sp, size=8.4, color=FAINT)
+        add_rich(ap, expl, size=8.4, color=MUTED)
+
+
 def build_nature():
     meta = C.NATURE_META
+    accent = meta["accent"]
     bank = load("nature_bank.json")["items"]
-    doc = make_document(meta["title"], meta["en"], meta["subtitle"], meta["accent"], [
-        ("科目", "自然地理学 · 大二上（吴成基 2008 第 1 版，PDF 页 = 印刷页 + 8）"),
-        ("题型与范围", "填空、名词解释、简答、判断、选择、论述；绪论 + 第 2 章§4 + 第 3–8 章（第 9 章不考）"),
-        ("数据", "Orbit nature-geo.html；14 页手写稿权威精校版；21 张教材同步矢量图；%d 题全章自测" % len(bank)),
-        ("版本", "v2.0 · " + C.TODAY),
-    ], meta["running"])
-    part_exam(doc, C.NATURE_EXAM)
+    fills = [x for x in bank if x.get("type") == "fill"]
+    judges = [x for x in bank if x.get("type") == "judge"]
 
-    h1(doc, "第二部分 知识体系：权威手写稿与教材精编版")
-    p(doc, "以下以 14 页课堂手写复习稿为核心脉络，全部答案严格核对唯一教材吴成基《自然地理学》（2008 年第 1 版），融合全部补充关键词与 21 张教材同步示意图，并逐处标注【教材勘误】与【课堂/通识补充】。",
-      size=9.4)
-    note(doc, "页码口径：全文标注均为吴成基《自然地理学》（2008 第 1 版）印刷页码 Pxx，配套扫描电子书恒定满足 PDF 页码 = 印刷页码 + 8。", size=8.2)
-    md_to_doc(doc, read("nature_notes.md"), meta["accent"])
+    doc = make_document(
+        meta["title"],
+        meta["en"],
+        meta["subtitle"],
+        accent,
+        [
+            ("科目", "自然地理学 · 大二上（极简清爽高分版）"),
+            ("考查范围", "绪论 + 第二章第四节（地球圈层与表层特征）+ 第三至八章（第九章不考）"),
+            ("题型顺序", "填空题 → 名词解释 → 简答题 → [选择见网站] → 判断题 → 论述与绘图题"),
+            ("版本", meta["version"]),
+        ],
+        meta["running"],
+        toc_levels="1-3",
+        cover_term=meta["cover_term"],
+        header_right=meta["header_right"],
+        compact_toc=True,
+        cover_footer="Orbit 地信复习系统 · 极简清爽高分版；仅供个人期末复习使用，请勿商业传播。",
+    )
 
-    h1(doc, "第三部分 题型模板与核心对比表")
-    h2(doc, "3.1 六大题型答题模板")
+    # Part 1: Exam Intelligence & Question-Type Templates
+    h1(doc, "第一部分 考试情报与答题策略")
+    h2(doc, "1.1 考试范围与各章重点权重")
+    table(doc, ["项目", "内容"], C.NATURE_EXAM["brief"], widths=[3.2, 13.8], size=9.0, first_col_bold=True)
+    table(doc, ["章节 / 模块", "重点等级", "核心高频考点"], C.NATURE_EXAM["weights"],
+          widths=[4.4, 2.0, 10.6], size=8.6, first_col_bold=True, align_center={1})
+
+    h2(doc, "1.2 考场高频易错避坑")
+    bullets(doc, C.NATURE_EXAM["pitfalls"], size=9.4)
+
+    h2(doc, "1.3 六大题型答题模板（按考卷题型顺序）")
     for title, items in C.NATURE_TEMPLATES:
-        h3(doc, title)
+        p(doc, title, size=9.8, bold=True, color=_rgb(accent), space_after=1.5, keep=True)
         bullets(doc, items, size=9.1)
-    h2(doc, "3.2 核心对比表：简答/选择/判断得分骨架")
-    p(doc, "自然地理的对比题极多。先记维度，再记唯一教材精确口径与勘误避坑点；考场上先把表头写出来，分数就稳了一半。", size=9.5)
+
+    # Part 2: Core Focus Quick-Glance (Expanded Exam-Ready Q&A + Live PAGEREF Page Numbers)
+    h1(doc, "第二部分 核心重点速览与必背绘图详解")
+    note(doc, "以下 11 道【核心重点】为期末最高频必背与必绘核心，每道直接给出考场完整分条答案（核心关键词加粗），并自动标明正文详解与配图在本手册中的确切页码，一册在手无需翻书。", size=8.8)
+    for item in C.NATURE_CORE_FOCUS:
+        locators = [("正文详解：见本手册第 ", item["text_bm"], " 页")]
+        if item.get("fig_bm"):
+            locators.append(("配图（%s）：见本手册第 " % item["fig_label"], item["fig_bm"], " 页"))
+        qa_card(
+            doc,
+            "【核心重点 %s】%s" % (item["num"], item["title"]),
+            item["points"],
+            accent=accent,
+            locator_refs=locators,
+            draw_tip=item.get("draw_tip"),
+            heading_level=2,
+            size=9.4,
+        )
+
+    # Part 3: Full Clean Knowledge System (8 Chapters -> H2, 88 Knowledge Points -> H3 in 1-3 TOC)
+    h1(doc, "第三部分 知识体系精编（全 8 章 + 21 张矢量图）")
+    md_to_doc(
+        doc,
+        read("nature_notes.md"),
+        accent,
+        skip_title=True,
+        no_break=("六、海洋和陆地水",),
+        heading_shift=1,
+        skip_quick_focus=True,
+    )
+
+    # Part 4: 12 Comparison Tables
+    h1(doc, "第四部分 核心对比表（12 组高频辨析）")
+    note(doc, "自然地理对比题极多：先记左侧维度，再按关键词横扫得分点。", size=8.8)
     for title, headers, rows in C.NATURE_TABLES:
         h2(doc, title)
-        table(doc, headers, rows, size=8.3)
+        table(doc, headers, rows, size=8.4)
 
-    h1(doc, "第四部分 高频名词解释 %d 条" % len(C.NATURE_TERMS))
-    table(doc, ["名词", "教材权威释义（含出处与勘误注）"], [[a, b] for a, b in C.NATURE_TERMS], widths=[3.6, 13.4], size=8.4)
+    # === STRICT EXAM QUESTION-TYPE ORDER: 填空 → 名词解释 → 简答 → [选择略] → 判断 → 论述 ===
 
-    h1(doc, "第五部分 %d 题全章自测（附答案与解析）" % len(bank))
-    p(doc, "全覆盖绪论、地球圈层与表层、矿物岩石、地质与板块构造、气候、地貌、水文、土壤、植被全部 8 章重点，严格校订自唯一教材（已剔除非教材地震要素题）。", size=9.4)
-    for typ, label in (("single", "一、单项选择题"), ("multi", "二、多项选择题"),
-                       ("fill", "三、填空题"), ("judge", "四、判断题")):
-        items = [x for x in bank if x.get("type") == typ]
-        if not items:
-            continue
-        h2(doc, "%s（%d 题）" % (label, len(items)))
-        for i, q in enumerate(items, 1):
-            mcq(doc, i, q, size=8.6)
+    # Part 5: Exam Type 1 — Fill-in-the-blank (35)
+    h1(doc, "第五部分 填空题专项（%d 题）" % len(fills))
+    note(doc, "考卷第 1 题型：遮住下方答案默填关键词、分类名与精确数值，答错立即回看对应知识模块。", size=8.8)
+    for i, item in enumerate(fills, 1):
+        _render_nature_fill(doc, i, item, accent)
 
-    h1(doc, "第六部分 简答与论述高频自测 %d 问（全章主观题）" % len(C.NATURE_SELFTEST))
-    note(doc, "以下 %d 问紧扣手写稿、补充关键词与去年回忆版难度自编，答案严格对照吴成基教材（2008 第 1 版）逐字核定；非教材通识补充均已标出。" % len(C.NATURE_SELFTEST), size=8.5)
-    table(doc, ["#", "问题", "权威参考答案"],
-          [[str(i), q, a] for i, (tag, q, a) in enumerate(C.NATURE_SELFTEST, 1)],
-          widths=[1.0, 6.8, 9.2], size=8.0)
+    # Part 6: Exam Type 2 — Glossary / Term Explanations (45)
+    h1(doc, "第六部分 名词解释精选（%d 条）" % len(C.NATURE_TERMS))
+    note(doc, "考卷第 2 题型：按章分组编排，每条均以考场得分口径提炼，加粗部分为必写核心得分词。", size=8.8)
+    t_idx = 0
+    for grp_title, items in C.NATURE_TERMS_GROUPS:
+        h2(doc, grp_title)
+        for term, defn in items:
+            t_idx += 1
+            term_item(doc, t_idx, term, defn, accent=accent, size=9.2)
 
-    part_checklist(doc, "第七部分 考前必背与绘图清单", C.NATURE_CHECKLIST, meta["accent"])
+    # Part 7: Exam Type 3 — Short-Answer Questions (30, Exam-Scoring Format)
+    short_total = sum(len(items) for _, items in C.NATURE_SHORT_GROUPS)
+    h1(doc, "第七部分 简答题考场得分体（%d 题）" % short_total)
+    note(doc, "考卷第 3 题型：每题直接给出考场分条作答范本，核心关键词加粗，零废话可直接背诵输出。", size=8.8)
+    s_idx = 0
+    for grp_title, items in C.NATURE_SHORT_GROUPS:
+        h2(doc, grp_title)
+        for q, pts in items:
+            s_idx += 1
+            qa_card(doc, q, pts, accent=accent, badge="简答 %02d" % s_idx, size=9.3)
+
+    # Part 8: Exam Type 5 — True/False (35; Exam Type 4 MCQs omitted from clean PDF, hosted on web)
+    h1(doc, "第八部分 判断题专项（%d 题）" % len(judges))
+    note(doc, "考卷第 5 题型（说明：考卷第 4 题型“选择题”共 80 道单/多选已移出本清爽手册，请前往 Orbit 网站交互刷题与错题复练：https://bw448.github.io/Bw_Orbit/nature-geo.html）。", size=8.8)
+    for i, item in enumerate(judges, 1):
+        _render_nature_judge(doc, i, item, accent)
+
+    # Part 9: Exam Type 6 — Essay & Diagram Analysis (12, Exam-Scoring Format)
+    h1(doc, "第九部分 论述与绘图分析题考场得分体（%d 题）" % len(C.NATURE_ESSAY_ANS))
+    note(doc, "考卷第 6 题型：按总—分结构拆解高分采分点，绘图题均附【绘图必标】核对要素，考前闭卷默写默画即可稳拿高分。", size=8.8)
+    for tag, q, pts, dtip in C.NATURE_ESSAY_ANS:
+        qa_card(
+            doc,
+            tag,
+            pts,
+            accent=accent,
+            draw_tip=dtip,
+            heading_level=2,
+            sub_prompt=q,
+            size=9.4,
+        )
+
+    # Part 10: Pre-Exam Sprint Checklist
+    h1(doc, "第十部分 考前闭卷冲刺清单")
+    p(doc, "考前 24 小时逐条打勾核验；答不顺或画不全的条目，直接通过目录或核心重点页码回查攻克。", size=9.5, space_after=4)
+    for i, it in enumerate(C.NATURE_CHECKLIST, 1):
+        par = doc.add_paragraph()
+        par.paragraph_format.left_indent = Cm(0.78)
+        par.paragraph_format.first_line_indent = Cm(-0.78)
+        par.paragraph_format.space_after = Pt(3.5)
+        par.paragraph_format.line_spacing = 1.32
+        rbox = par.add_run("□  %02d. " % i)
+        set_run_font(rbox, size=9.6, bold=True, color=_rgb(accent))
+        add_rich(par, it, size=9.6, color=INK)
+
     return meta, doc
 
 
@@ -1090,7 +1353,9 @@ def _decode_win(raw):
 
 def convert(docx_path, pdf_path):
     import base64
-    ps_bin = "powershell" if os.name == "nt" else "powershell.exe"
+    ps_bin = "powershell" if os.name == "nt" else (
+        shutil.which("powershell.exe") or "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+    )
     tmp_dir = "/mnt/c/Users/Lenovo/AppData/Local/Temp" if os.name != "nt" and os.path.isdir("/mnt/c/Users/Lenovo/AppData/Local/Temp") else os.path.dirname(docx_path)
     tag = "orbit_hb_%d" % os.getpid()
     tmp_docx = os.path.join(tmp_dir, tag + ".docx")
@@ -1107,8 +1372,12 @@ def convert(docx_path, pdf_path):
         '$word.DisplayAlerts = 0\n'
         'try {\n'
         f'  $doc = $word.Documents.Open("{win_docx}", $false, $true, $false)\n'
+        '  try { if ($doc.TablesOfContents.Count -gt 0) { $doc.TablesOfContents.Item(1).Update() | Out-Null } } catch {}\n'
+        '  try { $doc.Repaginate() } catch {}\n'
         '  try { $doc.Fields.Update() | Out-Null } catch {}\n'
         '  try { if ($doc.TablesOfContents.Count -gt 0) { $doc.TablesOfContents.Item(1).Update() | Out-Null } } catch {}\n'
+        '  try { $doc.Repaginate() } catch {}\n'
+        '  try { $doc.Fields.Update() | Out-Null } catch {}\n'
         '  $pages = $doc.ComputeStatistics(2)\n'
         f'  $doc.SaveAs2("{win_pdf}", 17)\n'
         '  $doc.Close($false)\n'

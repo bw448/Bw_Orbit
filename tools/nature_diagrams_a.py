@@ -80,8 +80,8 @@ def fig2_33_earth_layers():
     b.append(f'<text x="524" y="266" font-size="9.5" font-weight="600" fill="{C["red"]}">横波在古登堡面</text>')
     b.append(f'<text x="524" y="280" font-size="9.5" font-weight="600" fill="{C["red"]}">完全消失（0 km/s）</text>')
 
-    b.append(f'<text x="380" y="390" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：据吴成基《自然地理学》P34–38 及表 2.3/图 2.33 绘制；莫霍面划分地壳与地幔，古登堡面划分地幔与地核。</text>')
-    return svg_wrap(w, h, "图 2.33 地球内部圈层结构与地震波速变化示意图", "\n  ".join(b), "依据教材 P34–38；莫霍面（33 km）与古登堡面（2900 km）波速突变特征")
+    b.append(f'<text x="380" y="390" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：莫霍面分隔地壳与地幔（P、S 波速陡增），古登堡面分隔地幔与地核（P 波骤降、S 波消失，指示外核呈液态）。</text>')
+    return svg_wrap(w, h, "图 1 地球内部圈层结构与地震波速变化示意图", "\n  ".join(b), "莫霍面（33 km）与古登堡面（2900 km）地震波速突变特征")
 
 
 def fig3_3_weathering_crust():
@@ -111,8 +111,8 @@ def fig3_3_weathering_crust():
     b.append(f'<text x="424" y="142" text-anchor="end" font-size="10.5" font-weight="700" fill="{C["red"]}">Al·Fe ↓</text>')
     b.append(f'<text x="424" y="200" text-anchor="end" font-size="10.5" font-weight="700" fill="{C["amber"]}">Si·Al·Fe ↓</text>')
 
-    b.append(f'<text x="380" y="340" text-anchor="middle" font-size="10" fill="{C["muted"]}">勘误说明：教材 P51 图 3.3 标明第 4 层 Si 淋失、Al·Fe 残留（正确）；同页正文误将“硅”写为砖红土残积层难溶残留元素。</text>')
-    return svg_wrap(w, h, "图 3.3 风化壳剖面示意图（自下而上五层）", "\n  ".join(b), "依据教材 P51 图 3.3 完整还原")
+    b.append(f'<text x="380" y="340" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：第 3 层淋失 K、Na、Ca、Mg 残留 Si、Al、Fe；第 4 层进一步淋失 Si，残留富集 Al、Fe（铝土矿、赤铁矿）。</text>')
+    return svg_wrap(w, h, "图 2 风化壳剖面示意图（自下而上五层）", "\n  ".join(b), "自下而上风化程度递增与元素淋溶残留序列")
 
 
 def fig3_6_rock_cycle():
@@ -177,8 +177,8 @@ def fig3_6_rock_cycle():
     b.append(f'<path d="{q2c(471, 335, 380, 358, 291, 335)}" fill="none" stroke="{C["red"]}" stroke-width="2" marker-end="url(#arr-red)"/>')
     b.append(f'<text x="380" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="{C["red"]}">熔融</text>')
 
-    b.append(f'<text x="380" y="434" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：完整还原教材 P58 图 3.6 全部 9 条箭头（6 互转 + 3 自循环）；勘误补注：沉积岩形成还经搬运与成岩，熔融须生成岩浆再冷凝成岩浆岩。</text>')
-    return svg_wrap(w, h, "图 3.6 三大类岩石循环图（全部 9 条转化路径）", "\n  ".join(b), "依据教材 P58 图 3.6；纵轴低温→高温，横虚线示地表")
+    b.append(f'<text x="380" y="434" text-anchor="middle" font-size="10" fill="{C["muted"]}">绘图要点：标明低温/高温纵轴、地表虚线与全部 9 条箭头；沉积岩形成经风化搬运沉积成岩，岩浆岩经熔融成岩浆再冷凝结晶。</text>')
+    return svg_wrap(w, h, "图 3 三大类岩石循环图（全部 9 条转化路径）", "\n  ".join(b), "纵轴低温→高温，横虚线示地表；含 6 条互转与 3 条自循环")
 
 
 def fig3_7_8_transgression_contact():
@@ -187,7 +187,7 @@ def fig3_7_8_transgression_contact():
     b = []
     # Left half: Fig 3.7
     b.append(f'<rect x="28" y="60" width="328" height="256" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="192" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="{C["ink"]}">图 3.7 海侵层位（A）与海退层位（B）</text>')
+    b.append(f'<text x="192" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="{C["ink"]}">A. 海侵层位与海退层位</text>')
 
     b.append(f'<text x="112" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="{C["blue"]}">A. 海侵（地壳↓）</text>')
     for y1, y2, fill, lbl in [
@@ -217,7 +217,7 @@ def fig3_7_8_transgression_contact():
 
     # Right half: Fig 3.8
     b.append(f'<rect x="374" y="60" width="358" height="256" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="553" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="{C["ink"]}">图 3.8 地层接触关系（整合 / 不整合）</text>')
+    b.append(f'<text x="553" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="{C["ink"]}">B. 地层接触关系（整合 / 不整合）</text>')
 
     # 1) 整合
     b.append(f'<text x="438" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="{C["green"]}">整合接触</text>')
@@ -260,8 +260,8 @@ def fig3_7_8_transgression_contact():
     b.append(f'<text x="668" y="274" text-anchor="middle" font-size="9.5" fill="{C["muted"]}">上下产状斜交</text>')
     b.append(f'<text x="668" y="290" text-anchor="middle" font-size="9.5" fill="{C["muted"]}">升降+褶皱运动</text>')
 
-    b.append(f'<text x="380" y="338" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：红波浪线为剥蚀面（沉积间断）；依据教材 P61–62 图 3.7、图 3.8 绘制。</text>')
-    return svg_wrap(w, h, "图 3.7 & 图 3.8 海侵海退层位与地层接触关系", "\n  ".join(b), "依据教材 P61–62；教材将不整合分为平行不整合与角度不整合两类")
+    b.append(f'<text x="380" y="338" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：红波浪线为剥蚀面（沉积间断）；不整合接触关系分为平行不整合（又称假整合）与角度不整合两类。</text>')
+    return svg_wrap(w, h, "图 4 海侵海退层位与地层接触关系示意图", "\n  ".join(b), "海侵下粗上细、海退下细上粗；地层接触关系分整合与不整合")
 
 
 def fig3_19_nappe_window_klippe():
@@ -306,8 +306,8 @@ def fig3_19_nappe_window_klippe():
     b.append(f'<text x="664" y="173" text-anchor="middle" font-size="9" font-weight="600" fill="{C["amber"]}">上盘残留</text>')
     b.append(f'<text x="561" y="252" text-anchor="middle" font-size="10.5" fill="{C["muted"]}">原地系统（下盘新岩层）</text>')
 
-    b.append(f'<text x="380" y="326" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：依据教材 P69 图 3.19 绘制；老岩层覆于新岩层之上，差异侵蚀露下盘为构造窗（W），强烈侵蚀残上盘为飞来峰（K）。</text>')
-    return svg_wrap(w, h, "图 3.19 推覆构造、构造窗与飞来峰示意图", "\n  ".join(b), "依据教材 P69 图 3.19；岩层 1~8 由老到新")
+    b.append(f'<text x="380" y="326" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：外来老岩层（1~5）覆于原地新岩层（6~8）之上；侵蚀穿孔露下盘为构造窗（W），上盘孤立残留为飞来峰（K）。</text>')
+    return svg_wrap(w, h, "图 5 推覆构造、构造窗与飞来峰示意图", "\n  ".join(b), "逆冲推覆体经差异侵蚀形成构造窗（W）与飞来峰（K）")
 
 
 def fig3_38_transform_fault():
@@ -315,7 +315,7 @@ def fig3_38_transform_fault():
     w, h = 760, 345
     b = []
     b.append(f'<rect x="36" y="64" width="442" height="236" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    b.append(f'<text x="257" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="{C["ink"]}">图 3.38 转换断层（教材 P82 原图还原）</text>')
+    b.append(f'<text x="257" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="{C["ink"]}">转换断层结构与两侧运动方向</text>')
 
     b.append(f'<rect x="92" y="106" width="330" height="156" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>')
     for dx in (-26, -14, 14, 26):
@@ -364,8 +364,8 @@ def fig3_38_transform_fault():
         b.append(f'<text x="510" y="{yy}" font-size="10.5" font-weight="{wt}" fill="{col}">{esc(txt)}</text>')
         yy += 20
 
-    b.append(f'<text x="380" y="325" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：依据教材 P82 图 3.38 完整还原（手写稿 p03 仅裁贴上半截）；转换断层错开的是正在扩张的洋中脊。</text>')
-    return svg_wrap(w, h, "图 3.38 转换断层结构与平移断层区分示意图", "\n  ".join(b), "依据教材 P82；剪切性板块边缘与海底扩张机制")
+    b.append(f'<text x="380" y="325" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：转换断层错开的是正在扩张的洋中脊；两段中脊间距不变，相对错动与地震仅集中于两中脊之间。</text>')
+    return svg_wrap(w, h, "图 6 转换断层结构与平移断层区分示意图", "\n  ".join(b), "剪切性板块边缘与海底扩张机制")
 
 
 def fig4_5_atmosphere_layers():
@@ -377,8 +377,8 @@ def fig4_5_atmosphere_layers():
         (312, 356, "#e0f2fe", "对流层", "0~12(17~18) km", "气温递减 0.65℃/100m；可有逆温层"),
         (218, 312, "#fef3c7", "平流层", "对流层顶~55 km", "臭氧吸紫外线，30 km 上显著增温"),
         (144, 218, "#e0e7ff", "中间层", "55~85 km", "无臭氧，气温急降；含 D 层"),
-        (82, 144, "#fee2e2", "热层（图称暖层）", "85~500 km（图至800）", "原子氧吸紫外急增温；E/F 层"),
-        (64, 82, "#f3e8ff", "散逸层（外层）", ">500 km（图>800）", "粒子散逸至星际空间"),
+        (82, 144, "#fee2e2", "热层（暖层）", "85~500(800) km", "原子氧吸紫外急增温；E/F 层"),
+        (64, 82, "#f3e8ff", "散逸层（外层）", ">500(800) km", "粒子散逸至星际空间"),
     ]
     for y1, y2, fill, name, alt, desc in bands:
         b.append(f'<rect x="95" y="{y1}" width="405" height="{y2-y1}" fill="{fill}" opacity="0.65"/>')
@@ -431,8 +431,8 @@ def fig4_5_atmosphere_layers():
     b.append(f'<line x1="112" y1="95" x2="136" y2="95" stroke="{C["blue"]}" stroke-width="2" stroke-dasharray="5,3"/>')
     b.append(f'<text x="142" y="99" font-size="9.5" fill="{C["ink"]}">高纬气温随高度变化线</text>')
 
-    b.append(f'<text x="380" y="410" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">图文差异注：教材 P106–107 正文写热层至 500 km、散逸层 &gt;500 km，而图 4.5 标“暖层”至 800 km；逆温层见 P105 对流层正文。</text>')
-    return svg_wrap(w, h, "图 4.5 大气垂直分层与气温随高度变化示意图", "\n  ".join(b), "依据教材 P105–107 与图 4.5（自下而上五层）")
+    b.append(f'<text x="380" y="410" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">要点：对流层集中约 75% 大气质量与 90% 以上水汽（可有逆温层）；平流层臭氧吸紫外增温；热层电离层反射无线电波。</text>')
+    return svg_wrap(w, h, "图 7 大气垂直分层与气温随高度变化示意图", "\n  ".join(b), "自下而上分为对流层、平流层、中间层、热层与散逸层")
 
 
 def fig4_6_precipitation():
@@ -480,8 +480,8 @@ def fig4_6_precipitation():
     b.append(f'<rect x="28" y="228" width="94" height="46" rx="8" fill="{C["blue"]}" stroke="{C["blue"]}" stroke-width="1.5"/>')
     b.append(f'<text x="75" y="256" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">雨、雪</text>')
 
-    b.append(f'<text x="380" y="298" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：依据教材 P110 图 4.6 逐字还原；云滴增长两大机制为“凝结（或凝华）增长”与“相互冲并增长”。</text>')
-    return svg_wrap(w, h, "图 4.6 从云滴的增长到降水发生的过程", "\n  ".join(b), "依据教材 P109–110；注意原文为“大小云滴共存等”")
+    b.append(f'<text x="380" y="298" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：云滴增长两大核心机制为“凝结（或凝华）增长（以冰晶效应最关键）”与“相互冲并增长（重力冲并）”。</text>')
+    return svg_wrap(w, h, "图 8 从云滴增长到降水发生的过程示意图", "\n  ".join(b), "云滴须克服上升气流且落地前不被蒸发才能形成降水")
 
 
 def fig4_10_geostrophic_wind():
@@ -538,8 +538,8 @@ def fig4_10_geostrophic_wind():
             b.append(f'<text x="528" y="{yy}" font-size="10.8" font-weight="{bold}" fill="{col}">{esc(ln)}</text>')
         yy += 17
 
-    b.append(f'<text x="380" y="308" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：依据教材 P114–115 图 4.10 绘制；公式 G = -(1/ρ)(ΔP/ΔN)，单位质量地转偏向力 2Vgωsinφ。</text>')
-    return svg_wrap(w, h, "图 4.10 地转风形成（北半球）与风压律示意图", "\n  ".join(b), "依据教材 P114–115 图 4.10")
+    b.append(f'<text x="380" y="308" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：水平气压梯度力 G = -(1/ρ)(ΔP/ΔN)，单位质量地转偏向力 A = 2Vgωsinφ；G = A 时地转风平行于等压线。</text>')
+    return svg_wrap(w, h, "图 9 地转风形成（北半球）与风压律示意图", "\n  ".join(b), "自由大气中气压梯度力与地转偏向力平衡机制")
 
 
 def fig4_16_three_cells():
@@ -605,8 +605,8 @@ def fig4_16_three_cells():
     b.append(f'<text x="72" y="344" text-anchor="middle" font-size="10" font-weight="700" fill="{C["red"]}">辐合上升</text>')
     b.append(f'<text x="201" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="{C["ink"]}">高空 ←  经向三圈剖面  → 地面</text>')
 
-    b.append(f'<text x="380" y="374" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：依据教材 P118–119 图 4.16 绘制（北半球示意，南半球对称）；原手写稿 p04 在赤道低压带旁注“辐合上”。</text>')
-    return svg_wrap(w, h, "图 4.16 大气基本环流模式（三圈环流与气压带风带）", "\n  ".join(b), "依据教材 P118–119 图 4.16")
+    b.append(f'<text x="380" y="374" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：哈德莱与极地环流为热力直接环流，费雷尔环流为动力间接环流；赤道低压带辐合上升，副热带高压带辐合下沉。</text>')
+    return svg_wrap(w, h, "图 10 大气基本环流模式（三圈环流与气压带风带）", "\n  ".join(b), "北半球经向三圈剖面与近地面气压带、风带分布（南半球对称）")
 
 
 def fig4_17_walker_circulation():
@@ -667,8 +667,8 @@ def fig4_17_walker_circulation():
     b.append(f'<text x="356" y="306" text-anchor="middle" font-size="10.5" font-weight="700" fill="{C["amber"]}">偏东信风（东北与东南信风）驱动表层暖水西流</text>')
     b.append(f'<text x="52" y="328" font-size="10" fill="{C["muted"]}">环流显著异常 → 引发厄尔尼诺（El Niño）或拉尼娜（La Niña）现象。</text>')
 
-    b.append(f'<text x="380" y="364" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">注：上图依据教材 P119 图 4.17；下图保留手写稿 p05 机制简图并按确认口径将“东北信风”订正为“偏东信风（东北与东南信风）”。</text>')
-    return svg_wrap(w, h, "图 4.17 沃克环流与赤道太平洋海气机制示意图", "\n  ".join(b), "依据教材 P119 图 4.17 及手写稿机制简图")
+    b.append(f'<text x="380" y="364" text-anchor="middle" font-size="9.8" fill="{C["muted"]}">要点：偏东信风（东北与东南信风）驱动赤道表层暖水西移，形成西太平洋高 T 低 P 上升多雨、东太平洋低 T 高 P 下沉少雨。</text>')
+    return svg_wrap(w, h, "图 11 沃克环流与赤道太平洋海气机制示意图", "\n  ".join(b), "赤道纬向热力直接环流与太平洋海气耦合机制")
 
 
 def fig4_21_fronts():
@@ -676,10 +676,10 @@ def fig4_21_fronts():
     w, h = 760, 330
     b = []
     panels = [
-        (28, 62, 170, 224, "冷锋（教材 P124）", C["blue"], "cold"),
-        (206, 62, 170, 224, "暖锋（教材 P124）", C["red"], "warm"),
-        (384, 62, 170, 224, "准静止锋（教材 P124）", C["green"], "stat"),
-        (562, 62, 170, 224, "锢囚锋【通识补充】", C["purple"], "occl"),
+        (28, 62, 170, 224, "冷锋", C["blue"], "cold"),
+        (206, 62, 170, 224, "暖锋", C["red"], "warm"),
+        (384, 62, 170, 224, "准静止锋", C["green"], "stat"),
+        (562, 62, 170, 224, "锢囚锋", C["purple"], "occl"),
     ]
     for x, y, pw, ph, title, col, kind in panels:
         b.append(f'<rect x="{x}" y="{y}" width="{pw}" height="{ph}" rx="8" fill="{C["panel"]}" stroke="{col}" stroke-width="1.3"/>')
@@ -730,8 +730,8 @@ def fig4_21_fronts():
             b.append(f'<text x="{x+pw/2:.1f}" y="{gy+36}" text-anchor="middle" font-size="9.2" fill="{C["muted"]}">暖气团完全抬至高空</text>')
             b.append(f'<text x="{x+pw/2:.1f}" y="{gy+50}" text-anchor="middle" font-size="9.2" fill="{C["muted"]}">冷锋型/暖锋型/中性</text>')
 
-    b.append(f'<text x="380" y="310" text-anchor="middle" font-size="10" fill="{C["muted"]}">注：吴成基教材 P124 只列冷锋、暖锋、准静止锋 3 类；“锢囚锋”按考纲关键词以气象学通识补充并单独标注。</text>')
-    return svg_wrap(w, h, "锋面系统剖面与类型对比示意图", "\n  ".join(b), "依据教材 P123–125（冷/暖/准静止锋）+ 锢囚锋补充")
+    b.append(f'<text x="380" y="310" text-anchor="middle" font-size="10" fill="{C["muted"]}">要点：锋是冷暖气团交汇的狭窄倾斜过渡带；冷锋坡度陡、暖锋坡度缓、准静止锋阴雨连绵、锢囚锋为冷锋追上暖锋合并。</text>')
+    return svg_wrap(w, h, "图 12 锋面系统剖面与类型对比示意图", "\n  ".join(b), "冷锋、暖锋、准静止锋与锢囚锋结构及天气特征对比")
 
 
 DIAGRAMS = [
